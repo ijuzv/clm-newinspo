@@ -1,0 +1,100 @@
+{
+  "eyebrow": "Control panel",
+  "loadFailed": "Could not load control panel data.",
+  "overview": {
+    "title": "Tenant usage & billing",
+    "description": "Unified view of consumption, billing, and licence entitlements for every tenant.",
+    "tenantCount_one": "{{count}} tenant",
+    "tenantCount_other": "{{count}} tenants",
+    "manageTenant": "Manage tenant",
+    "lastPayment": "Last payment",
+    "seatUtilization": "Seat utilization",
+    "storageUtilization": "Storage utilization",
+    "modulesActive": "Active modules",
+    "statusTitle": "Usage, billing & licences",
+    "statusDescription": "Live consumption, invoice status, and feature entitlements."
+  },
+  "segments": {
+    "usage": "Usage",
+    "billing": "Billing",
+    "licence": "Licence"
+  },
+  "dashboard": {
+    "title": "Admin dashboard",
+    "description": "Live counts for tenants, onboarding, and operations. Filter the cards, then open a metric to drill in.",
+    "totalTenants": "Total tenants",
+    "activeTenants": "Active tenants",
+    "invitedTenants": "Invited tenants",
+    "suspendedTenants": "Suspended tenants",
+    "focus": "Focus",
+    "focusAll": "All areas",
+    "focusTenants": "Tenants",
+    "focusOnboarding": "Onboarding",
+    "focusOps": "Operations",
+    "statusAll": "All statuses",
+    "statusTitle": "Tenant status",
+    "statusHint": "Open tenants to drill into a status.",
+    "pendingRegistrations": "Pending registrations",
+    "pendingRegistrationsHint": "Awaiting review",
+    "readyToActivate": "Ready to activate",
+    "readyToActivateHint": "Provisioned tenants",
+    "provisioningOpen": "Provisioning open",
+    "provisioningOpenHint": "Jobs in progress",
+    "provisioningBlocked": "Provisioning blocked",
+    "provisioningBlockedHint": "Needs attention",
+    "provisioningCompleted": "Provisioning completed",
+    "activeAdminUsers": "Active admin users",
+    "allOrganizations": "All organizations",
+    "liveTenants": "Live tenants",
+    "mrr": "MRR (USD)",
+    "usageTitle": "Platform usage",
+    "usageHint": "Seats consumed and billing exceptions across tenants.",
+    "seatsUsed": "Seats used",
+    "overduePayments": "Overdue / due invoices",
+    "platformTitle": "Platform health",
+    "platformHint": "Admin API and tenant status snapshot."
+  },
+  "usage": {
+    "title": "Tenant usage",
+    "description": "Active users, storage, and API volume per tenant."
+  },
+  "payments": {
+    "title": "Tenant payments",
+    "description": "Billing cycle, invoice status, and amounts per tenant."
+  },
+  "licenses": {
+    "title": "Tenant licences",
+    "description": "Seats, modules, and storage entitlements per tenant.",
+    "featuresSummary": "Client features",
+    "showFeatures": "Show module details",
+    "hideFeatures": "Hide module details",
+    "featureEnabled": "Included",
+    "featureDisabled": "Not in plan"
+  },
+  "columns": {
+    "tenant": "Tenant",
+    "status": "Status",
+    "plan": "Plan",
+    "seats": "Seats",
+    "storage": "Storage",
+    "apiCalls": "API calls (30d)",
+    "lastActive": "Last active",
+    "billingCycle": "Billing",
+    "amount": "Amount",
+    "paymentStatus": "Payment",
+    "nextInvoice": "Next invoice",
+    "licensedSeats": "Licensed seats",
+    "modules": "Modules",
+    "contractEnds": "Contract ends"
+  },
+  "billing": {
+    "monthly": "Monthly",
+    "annual": "Annual"
+  },
+  "paymentStatus": {
+    "paid": "Paid",
+    "due": "Due",
+    "overdue": "Overdue",
+    "trial": "Trial"
+  }
+}

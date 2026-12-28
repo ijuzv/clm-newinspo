@@ -1,0 +1,65 @@
+{
+  "title": "Contract Finance",
+  "description": "Map contracts to purchase orders and invoices to evaluate budget and cash flow.",
+  "mockNotice": "Mock data only — finance API integration is not wired yet.",
+  "empty": "No finance records yet.",
+  "viewRepository": "View in repository",
+  "stats": {
+    "contracts": "Contracts",
+    "budget": "Total budget",
+    "committed": "PO committed",
+    "paid": "Paid"
+  },
+  "list": {
+    "searchPlaceholder": "Search contracts…",
+    "openDetail": "View POs & invoices",
+    "utilizationBadge": "{{pct}}% utilized",
+    "noMatches": "No contracts match your search.",
+    "reference": "Reference",
+    "contract": "Contract",
+    "vendor": "Vendor",
+    "utilization": "Utilization"
+  },
+  "fields": {
+    "budget": "Budget",
+    "committed": "Committed (POs)",
+    "invoiced": "Invoiced",
+    "paid": "Paid",
+    "remaining": "Remaining budget",
+    "utilized": "utilized"
+  },
+  "detail": {
+    "budgetEvaluation": "Budget evaluation",
+    "budgetHint": "Compare approved budget against PO commitment, invoicing, and payments.",
+    "utilization": "{{pct}}% of budget paid out",
+    "poMapping": "Purchase orders & invoices",
+    "searchPoPlaceholder": "Search POs or invoices…",
+    "noPoMatches": "No purchase orders match your search."
+  },
+  "po": {
+    "label": "Purchase order",
+    "empty": "No purchase orders on this contract.",
+    "invoicedVsPo": "Invoiced {{invoiced}} of {{total}} PO value",
+    "status": {
+      "open": "Open",
+      "partially_invoiced": "Partially invoiced",
+      "closed": "Closed"
+    }
+  },
+  "invoices": {
+    "label": "Invoices",
+    "empty": "No invoices against this PO yet.",
+    "issued": "Issued",
+    "paid": "Paid"
+  },
+  "invoiceStatus": {
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "paid": "Paid",
+    "overdue": "Overdue"
+  },
+  "errors": {
+    "loadFailed": "Could not load contract finance data",
+    "notFound": "Finance record not found"
+  }
+}

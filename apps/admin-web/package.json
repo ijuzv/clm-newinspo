@@ -1,0 +1,42 @@
+{
+  "name": "@clm/admin-web",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "admin-web",
+    "tags": [
+      "type:app",
+      "scope:admin"
+    ]
+  },
+  "dependencies": {
+    "@clm/auth-ui": "workspace:*",
+    "@clm/guide-content": "workspace:*",
+    "@tiptap/extension-color": "^3.29.2",
+    "@tiptap/extension-highlight": "^3.29.2",
+    "@tiptap/extension-link": "^3.29.2",
+    "@tiptap/extension-placeholder": "^3.29.2",
+    "@tiptap/extension-text-align": "^3.29.2",
+    "@tiptap/extension-text-style": "^3.29.2",
+    "@tiptap/extension-underline": "^3.29.2",
+    "@tiptap/pm": "^3.29.2",
+    "@tiptap/react": "^3.29.2",
+    "@tiptap/starter-kit": "^3.29.2",
+    "@clm/language": "workspace:*",
+    "@clm/notification-ui": "workspace:*",
+    "@clm/onboarding-simulation": "workspace:*",
+    "@heroicons/react": "^2.2.0",
+    "@heroui/react": "*",
+    "@heroui/styles": "*",
+    "@tanstack/react-form": "^1.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@tanstack/react-router": "^1.0.0",
+    "@tanstack/react-table": "^8.0.0",
+    "better-auth": "^1.6.20",
+    "boneyard-js": "^1.8.2",
+    "i18next": "*",
+    "i18next-browser-languagedetector": "*",
+    "react-i18next": "*",
+    "recharts": "^2.15.0"
+  }
+}

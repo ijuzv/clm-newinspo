@@ -1,0 +1,1007 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
+  binaryTargets   = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["adminAccess", "auth", "clients", "connectors", "guides", "master", "public"]
+}
+
+model Client {
+  id              String                 @id @default(cuid())
+  slug            String                 @unique
+  name            String
+  status          String                 @default("active")
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  region          String                 @default("ap-southeast-2")
+  stacks          ClientStack[]
+  featureFlags    FeatureFlag[]
+  metadata        Metadata[]
+  costs           TenantAwsCostDaily[]
+  infrastructures TenantInfrastructure[]
+
+  @@schema("public")
+}
+
+model Application {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  name         String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  stacks       ClientStack[]
+  featureFlags FeatureFlag[]
+  metadata     Metadata[]
+
+  @@schema("public")
+}
+
+model ClientStack {
+  id            String      @id @default(cuid())
+  clientId      String
+  applicationId String
+  stage         String
+  stackName     String
+  apiUrl        String?
+  webUrl        String?
+  region        String?
+  status        String      @default("active")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  client        Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, applicationId, stage])
+  @@index([clientId])
+  @@schema("public")
+}
+
+model FeatureFlag {
+  id            String      @id @default(cuid())
+  clientId      String
+  applicationId String
+  key           String
+  value         Json        @default("{}")
+  enabled       Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  client        Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, applicationId, key])
+  @@index([clientId, applicationId])
+  @@schema("public")
+}
+
+model Metadata {
+  id            String      @id @default(cuid())
+  clientId      String
+  applicationId String
+  key           String
+  value         Json        @default("{}")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  client        Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, applicationId, key])
+  @@index([clientId, applicationId])
+  @@schema("public")
+}
+
+model TestAdmin {
+  id        String   @id @default(cuid())
+  task      String
+  category  String
+  priority  String   @default("normal")
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("testAdmin")
+  @@schema("public")
+}
+
+model Notification {
+  id         String                  @id @default(cuid())
+  type       String
+  title      String
+  body       String
+  status     String                  @default("pending")
+  priority   String                  @default("normal")
+  metadata   Json                    @default("{}")
+  createdAt  DateTime                @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+  deliveries NotificationDelivery[]
+  outbox     NotificationOutbox?
+  recipients NotificationRecipient[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@schema("public")
+}
+
+model NotificationRecipient {
+  id             String       @id @default(cuid())
+  notificationId String
+  recipientType  String
+  recipientRef   String
+  resolvedAt     DateTime?    @db.Timestamptz(6)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+  notification   Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([notificationId])
+  @@schema("public")
+}
+
+model NotificationOutbox {
+  id             String       @id @default(cuid())
+  notificationId String       @unique
+  status         String       @default("pending")
+  idempotencyKey String       @unique
+  attemptCount   Int          @default(0)
+  lastError      String?
+  processedAt    DateTime?    @db.Timestamptz(6)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+  notification   Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([status])
+  @@schema("public")
+}
+
+model NotificationDelivery {
+  id              String            @id @default(cuid())
+  notificationId  String
+  channel         String
+  resolvedAddress String
+  status          String            @default("pending")
+  externalId      String?
+  createdAt       DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime          @default(now()) @updatedAt @db.Timestamptz(6)
+  attempts        DeliveryAttempt[]
+  notification    Notification      @relation(fields: [notificationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([notificationId])
+  @@index([status])
+  @@schema("public")
+}
+
+model DeliveryAttempt {
+  id            String               @id @default(cuid())
+  deliveryId    String
+  attemptNumber Int
+  status        String
+  error         String?
+  durationMs    Int?
+  attemptedAt   DateTime             @default(now()) @db.Timestamptz(6)
+  delivery      NotificationDelivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([deliveryId])
+  @@schema("public")
+}
+
+model NotificationPreference {
+  id        String   @id @default(cuid())
+  userId    String
+  eventType String?
+  channel   String
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@unique([userId, eventType, channel])
+  @@index([userId])
+  @@schema("public")
+}
+
+model flyway_schema_history {
+  installed_rank Int      @id(map: "flyway_schema_history_pk")
+  version        String?  @db.VarChar(50)
+  description    String   @db.VarChar(200)
+  type           String   @db.VarChar(20)
+  script         String   @db.VarChar(1000)
+  checksum       Int?
+  installed_by   String   @db.VarChar(100)
+  installed_on   DateTime @default(now()) @db.Timestamp(6)
+  execution_time Int
+  success        Boolean
+
+  @@index([success], map: "flyway_schema_history_s_idx")
+  @@schema("public")
+}
+
+model TenantInfrastructure {
+  id                         String   @id @default(cuid())
+  clientId                   String
+  stage                      String   @default("prod")
+  awsRegion                  String   @default("ap-southeast-2")
+  ecsClusterName             String?
+  ecsServiceName             String?
+  apiGatewayId               String?
+  apiGatewayStage            String?  @default("$default")
+  apiFunctionName            String?
+  dbClusterIdentifier        String?
+  s3BucketName               String?
+  sqsQueueName               String?
+  sqsDlqName                 String?
+  cloudfrontDistributionId   String?
+  bedrockInferenceProfileArn String?
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @default(now()) @updatedAt
+  databaseSecretArn          String?
+  applicationSecretArn       String?
+  client                     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, stage])
+  @@index([clientId])
+  @@schema("public")
+}
+
+model TenantAwsCostDaily {
+  id         String   @id @default(cuid())
+  clientId   String
+  tenantSlug String
+  usageDate  DateTime @db.Date
+  service    String   @db.VarChar(255)
+  amount     Decimal  @db.Decimal(14, 6)
+  currency   String   @default("USD") @db.VarChar(10)
+  syncedAt   DateTime @default(now()) @db.Timestamptz(6)
+  client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantSlug, usageDate, service])
+  @@index([clientId, usageDate])
+  @@index([tenantSlug, usageDate])
+  @@schema("public")
+}
+
+model AuthUser {
+  id            String        @id
+  name          String
+  email         String        @unique
+  emailVerified Boolean
+  image         String?
+  createdAt     DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime      @default(now()) @db.Timestamptz(6)
+  accounts      AuthAccount[]
+  sessions      AuthSession[]
+  userProfile   UserProfile   @relation(fields: [email], references: [email], map: "fk_auth_user_admin_profile_email")
+
+  @@map("user")
+  @@schema("auth")
+}
+
+model AuthAccount {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime? @db.Timestamptz(6)
+  refreshTokenExpiresAt DateTime? @db.Timestamptz(6)
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime  @db.Timestamptz(6)
+  user                  AuthUser  @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId])
+  @@map("account")
+  @@schema("auth")
+}
+
+model AuthSession {
+  id        String   @id
+  expiresAt DateTime @db.Timestamptz(6)
+  token     String   @unique
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @db.Timestamptz(6)
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId])
+  @@map("session")
+  @@schema("auth")
+}
+
+model AuthVerification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @db.Timestamptz(6)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([identifier])
+  @@map("verification")
+  @@schema("auth")
+}
+
+model UserProfile {
+  id                String           @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  firstName         String           @db.VarChar(100)
+  lastName          String           @db.VarChar(100)
+  email             String           @unique @db.VarChar(100)
+  phone             String?          @db.VarChar(20)
+  isActive          Boolean          @default(true)
+  avatarUrl         String?
+  createdAt         DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime         @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy         String?          @db.Uuid
+  updatedBy         String?          @db.Uuid
+  componentsCreated Component[]      @relation("ComponentCreatedBy")
+  componentsUpdated Component[]      @relation("ComponentUpdatedBy")
+  featuresCreated   Feature[]        @relation("FeatureCreatedBy")
+  featuresUpdated   Feature[]        @relation("FeatureUpdatedBy")
+  modulesCreated    Module[]         @relation("ModuleCreatedBy")
+  modulesUpdated    Module[]         @relation("ModuleUpdatedBy")
+  rolePermsCreated  RolePermission[] @relation("RolePermissionCreatedBy")
+  rolePermsUpdated  RolePermission[] @relation("RolePermissionUpdatedBy")
+  rolesCreated      Role[]           @relation("RoleCreatedBy")
+  rolesUpdated      Role[]           @relation("RoleUpdatedBy")
+  mappingsCreated   UserMapping[]    @relation("UserMappingCreatedBy")
+  mappingsUpdated   UserMapping[]    @relation("UserMappingUpdatedBy")
+  userMappings      UserMapping[]
+  user              AuthUser?
+
+  @@map("userProfiles")
+  @@schema("adminAccess")
+}
+
+model Role {
+  id               String           @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name             String           @db.VarChar(100)
+  code             String           @unique @db.VarChar(50)
+  description      String?
+  isActive         Boolean          @default(true)
+  isSystemRole     Boolean          @default(false)
+  createdAt        DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime         @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy        String?          @db.Uuid
+  updatedBy        String?          @db.Uuid
+  rolePermissions  RolePermission[]
+  createdByProfile UserProfile?     @relation("RoleCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict, map: "fk_roles_created_by")
+  updatedByProfile UserProfile?     @relation("RoleUpdatedBy", fields: [updatedBy], references: [id], onDelete: Restrict, map: "fk_roles_updated_by")
+  userMappings     UserMapping[]
+
+  @@map("roles")
+  @@schema("adminAccess")
+}
+
+model Feature {
+  id               String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name             String       @db.VarChar(100)
+  code             String       @unique @db.VarChar(50)
+  description      String?
+  isActive         Boolean      @default(true)
+  order            Int          @default(0)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime     @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy        String?      @db.Uuid
+  updatedBy        String?      @db.Uuid
+  createdByProfile UserProfile? @relation("FeatureCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict, map: "fk_features_created_by")
+  updatedByProfile UserProfile? @relation("FeatureUpdatedBy", fields: [updatedBy], references: [id], onDelete: Restrict, map: "fk_features_updated_by")
+  modules          Module[]
+
+  @@map("features")
+  @@schema("adminAccess")
+}
+
+model Module {
+  id               String           @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  featureId        String?          @db.Uuid
+  name             String           @db.VarChar(100)
+  code             String           @unique @db.VarChar(50)
+  description      String?
+  isActive         Boolean          @default(true)
+  order            Int              @default(0)
+  logoUrl          String?
+  pageUrl          String?
+  createdAt        DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime         @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy        String?          @db.Uuid
+  updatedBy        String?          @db.Uuid
+  components       Component[]
+  createdByProfile UserProfile?     @relation("ModuleCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict, map: "fk_modules_created_by")
+  feature          Feature?         @relation(fields: [featureId], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "fk_modules_feature_id")
+  updatedByProfile UserProfile?     @relation("ModuleUpdatedBy", fields: [updatedBy], references: [id], onDelete: Restrict, map: "fk_modules_updated_by")
+  rolePermissions  RolePermission[]
+
+  @@index([featureId], map: "idx_modules_feature")
+  @@map("modules")
+  @@schema("adminAccess")
+}
+
+model Component {
+  id               String           @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  moduleId         String           @db.Uuid
+  name             String           @db.VarChar(100)
+  code             String           @unique @db.VarChar(50)
+  description      String?
+  isActive         Boolean          @default(true)
+  order            Int              @default(0)
+  createdAt        DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime         @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy        String?          @db.Uuid
+  updatedBy        String?          @db.Uuid
+  createdByProfile UserProfile?     @relation("ComponentCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict, map: "fk_components_created_by")
+  module           Module           @relation(fields: [moduleId], references: [id], onUpdate: NoAction, map: "fk_components_module_id")
+  updatedByProfile UserProfile?     @relation("ComponentUpdatedBy", fields: [updatedBy], references: [id], onDelete: Restrict, map: "fk_components_updated_by")
+  rolePermissions  RolePermission[]
+
+  @@index([moduleId], map: "idx_components_module")
+  @@map("components")
+  @@schema("adminAccess")
+}
+
+model UserMapping {
+  id               String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId           String       @db.Uuid
+  roleId           String       @db.Uuid
+  effectiveFrom    DateTime     @default(dbgenerated("CURRENT_DATE")) @db.Date
+  effectiveTo      DateTime?    @db.Date
+  isActive         Boolean      @default(true)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime     @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy        String?      @db.Uuid
+  updatedBy        String?      @db.Uuid
+  createdByProfile UserProfile? @relation("UserMappingCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict, map: "fk_user_mappings_created_by")
+  role             Role         @relation(fields: [roleId], references: [id], onUpdate: NoAction, map: "fk_user_mappings_role_id")
+  updatedByProfile UserProfile? @relation("UserMappingUpdatedBy", fields: [updatedBy], references: [id], onDelete: Restrict, map: "fk_user_mappings_updated_by")
+  user             UserProfile  @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_user_mappings_user_id")
+
+  @@unique([userId, roleId, effectiveFrom], map: "uq_user_role_effective")
+  @@index([userId, isActive, effectiveFrom, effectiveTo], map: "idx_user_mappings_active")
+  @@index([roleId], map: "idx_user_mappings_role")
+  @@index([userId], map: "idx_user_mappings_user")
+  @@map("userMappings")
+  @@schema("adminAccess")
+}
+
+model RolePermission {
+  id               String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  roleId           String       @db.Uuid
+  moduleId         String       @db.Uuid
+  componentId      String       @db.Uuid
+  isActive         Boolean      @default(true)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime     @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy        String?      @db.Uuid
+  updatedBy        String?      @db.Uuid
+  component        Component    @relation(fields: [componentId], references: [id], onUpdate: NoAction, map: "fk_role_permissions_component_id")
+  createdByProfile UserProfile? @relation("RolePermissionCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict, map: "fk_role_permissions_created_by")
+  module           Module       @relation(fields: [moduleId], references: [id], onUpdate: NoAction, map: "fk_role_permissions_module_id")
+  role             Role         @relation(fields: [roleId], references: [id], onUpdate: NoAction, map: "fk_role_permissions_role_id")
+  updatedByProfile UserProfile? @relation("RolePermissionUpdatedBy", fields: [updatedBy], references: [id], onDelete: Restrict, map: "fk_role_permissions_updated_by")
+
+  @@unique([roleId, moduleId, componentId], map: "uq_role_module_component")
+  @@index([roleId, moduleId, componentId, isActive], map: "idx_role_permissions_active")
+  @@index([roleId], map: "idx_role_permissions_role")
+  @@map("rolePermissions")
+  @@schema("adminAccess")
+}
+
+model Region {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  code      String   @unique @db.VarChar(50)
+  name      String   @db.VarChar(150)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+  createdBy String?  @db.Uuid
+  updatedBy String?  @db.Uuid
+  tenants   Tenant[]
+
+  @@index([isActive], map: "idx_admin_regions_active")
+  @@map("regions")
+  @@schema("master")
+}
+
+/// Product feature catalog in master.features (distinct from adminAccess.Feature)
+model CatalogFeature {
+  id             String           @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  featureName    String           @map("featureName") @db.VarChar(150)
+  featureCode    String           @unique @map("featureCode") @db.VarChar(50)
+  description    String?
+  isActive       Boolean          @default(true) @map("isActive")
+  createdAt      DateTime         @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt      DateTime         @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy      String?          @map("createdBy") @db.Uuid
+  updatedBy      String?          @map("updatedBy") @db.Uuid
+  order          Int              @default(0)
+  tenantFeatures TenantFeatures[]
+  modules        CatalogModule[]
+
+  @@index([isActive], map: "idx_admin_features_active")
+  @@index([featureCode], map: "idx_admin_features_code")
+  @@index([createdBy], map: "idx_admin_features_created_by")
+  @@index([featureName], map: "idx_admin_features_name")
+  @@index([updatedBy], map: "idx_admin_features_updated_by")
+  @@map("features")
+  @@schema("master")
+}
+
+/// Product modules in master.modules (distinct from adminAccess.Module)
+model CatalogModule {
+  id             String          @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  featureId      String          @map("featureId") @db.Uuid
+  name           String          @db.VarChar(150)
+  code           String          @unique @db.VarChar(50)
+  description    String?
+  order          Int             @default(0)
+  isActive       Boolean         @default(true) @map("isActive")
+  isAddon        Boolean         @default(false) @map("isAddon")
+  parentModuleId String?         @map("parentModuleId") @db.Uuid
+  createdAt      DateTime        @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt      DateTime        @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy      String?         @map("createdBy") @db.Uuid
+  updatedBy      String?         @map("updatedBy") @db.Uuid
+  tenantModules  TenantModules[]
+  feature        CatalogFeature  @relation(fields: [featureId], references: [id], map: "fk_master_modules_feature_id")
+  parentModule   CatalogModule?  @relation("ModuleParent", fields: [parentModuleId], references: [id], onDelete: Restrict, map: "fk_master_modules_parent_module_id")
+  childAddons    CatalogModule[] @relation("ModuleParent")
+
+  @@index([featureId], map: "idx_master_modules_feature")
+  @@index([isActive], map: "idx_master_modules_active")
+  @@index([isAddon], map: "idx_master_modules_addon")
+  @@map("modules")
+  @@schema("master")
+}
+
+/// Materialized tenant feature picks (clients.tenantFeatures)
+model TenantFeatures {
+  id         String         @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  tenantId   String         @map("tenantId") @db.Uuid
+  featureId  String         @map("featureId") @db.Uuid
+  isEnabled  Boolean        @default(true) @map("isEnabled")
+  enabledAt  DateTime?      @map("enabledAt") @db.Timestamptz(6)
+  disabledAt DateTime?      @map("disabledAt") @db.Timestamptz(6)
+  remarks    String?        @db.VarChar(1000)
+  createdAt  DateTime       @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt  DateTime       @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy  String?        @map("createdBy") @db.Uuid
+  updatedBy  String?        @map("updatedBy") @db.Uuid
+  feature    CatalogFeature @relation(fields: [featureId], references: [id], map: "fk_tenant_features_feature_id")
+  tenant     Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade, map: "fk_tenant_features_tenant_id")
+
+  @@unique([tenantId, featureId], map: "uq_tenant_features_tenant_feature")
+  @@index([tenantId], map: "idx_tenant_features_tenant")
+  @@index([tenantId, isEnabled], map: "idx_tenant_features_tenant_enabled")
+  @@index([createdBy], map: "idx_tenant_features_created_by")
+  @@index([isEnabled], map: "idx_tenant_features_enabled")
+  @@index([featureId], map: "idx_tenant_features_feature")
+  @@index([updatedBy], map: "idx_tenant_features_updated_by")
+  @@map("tenantFeatures")
+  @@schema("clients")
+}
+
+model TenantModules {
+  id         String        @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  tenantId   String        @map("tenantId") @db.Uuid
+  moduleId   String        @map("moduleId") @db.Uuid
+  isEnabled  Boolean       @default(true) @map("isEnabled")
+  enabledAt  DateTime?     @map("enabledAt") @db.Timestamptz(6)
+  disabledAt DateTime?     @map("disabledAt") @db.Timestamptz(6)
+  createdAt  DateTime      @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt  DateTime      @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy  String?       @map("createdBy") @db.Uuid
+  updatedBy  String?       @map("updatedBy") @db.Uuid
+  module     CatalogModule @relation(fields: [moduleId], references: [id], map: "fk_tenant_modules_module_id")
+  tenant     Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade, map: "fk_tenant_modules_tenant_id")
+
+  @@unique([tenantId, moduleId], map: "uq_tenant_modules_tenant_module")
+  @@index([tenantId], map: "idx_tenant_modules_tenant")
+  @@index([moduleId], map: "idx_tenant_modules_module")
+  @@index([tenantId, isEnabled], map: "idx_tenant_modules_enabled")
+  @@map("tenantModules")
+  @@schema("clients")
+}
+
+model Tenant {
+  id                      String                @id(map: "tenantAdmins_pkey") @default(dbgenerated("uuidv7()")) @db.Uuid
+  displayId               String                @unique(map: "tenantAdmins_displayId_key") @map("displayId") @db.VarChar(32)
+  name                    String                @db.VarChar(200)
+  email                   String                @unique(map: "uq_tenants_email") @db.VarChar(150)
+  slug                    String                @unique(map: "tenantAdmins_slug_key") @db.VarChar(100)
+  domain                  String?               @db.VarChar(255)
+  logoId                  String?               @map("logoId") @db.VarChar(500)
+  regionId                String                @map("regionId") @db.Uuid
+  userSeats               Int                   @default(0) @map("userSeats")
+  blobStorageGb           Int                   @default(0) @map("blobStorageGb")
+  status                  String                @default("draft") @db.VarChar(30)
+  termsAcceptedAt         DateTime?             @map("termsAcceptedAt") @db.Timestamptz(6)
+  rejectionReason         String?               @map("rejectionReason") @db.VarChar(1000)
+  invitedBy               String?               @map("invitedBy") @db.Uuid
+  invitedAt               DateTime?             @map("invitedAt") @db.Timestamptz(6)
+  actionBy                String?               @map("actionBy") @db.Uuid
+  actionAt                DateTime?             @map("actionAt") @db.Timestamptz(6)
+  isActive                Boolean               @default(true) @map("isActive")
+  createdAt               DateTime              @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt               DateTime              @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy               String?               @map("createdBy") @db.Uuid
+  updatedBy               String?               @map("updatedBy") @db.Uuid
+  description             String?
+  businessUseCase         String?               @map("businessUseCase")
+  expectedUserCount       Int?                  @map("expectedUserCount")
+  entitlementsPendingSync Boolean               @default(false) @map("entitlementsPendingSync")
+  lastSyncedEntitlements  Json?                 @map("lastSyncedEntitlements")
+  guideSyncPending        Boolean               @default(false) @map("guideSyncPending")
+  supportTickets          SupportTicket[]
+  tenantFeatures          TenantFeatures[]
+  tenantModules           TenantModules[]
+  provisioning            TenantProvisioning?
+  statusHistory           TenantStatusHistory[]
+  region                  Region                @relation(fields: [regionId], references: [id], map: "fk_tenant_admins_region_id")
+  connectors              AdminConnector[]
+
+  @@index([isActive], map: "idx_tenant_admins_active")
+  @@index([regionId], map: "idx_tenant_admins_region")
+  @@index([status], map: "idx_tenant_admins_status")
+  @@map("tenants")
+  @@schema("clients")
+}
+
+model AdminConnectorType {
+  id               String           @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  code             String           @unique(map: "uq_connector_types_code") @db.VarChar(100)
+  category         String           @db.VarChar(100)
+  label            String           @db.VarChar(200)
+  description      String?
+  hasDefaultConfig Boolean          @default(false) @map("hasDefaultConfig")
+  isIntegrated     Boolean          @default(false) @map("isIntegrated")
+  isActive         Boolean          @default(true) @map("isActive")
+  sortOrder        Int              @default(0) @map("sortOrder")
+  createdAt        DateTime         @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt        DateTime         @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  connectors       AdminConnector[]
+
+  @@index([category], map: "idx_connector_types_category")
+  @@index([isActive], map: "idx_connector_types_active")
+  @@index([isIntegrated], map: "idx_connector_types_integrated")
+  @@map("connectorTypes")
+  @@schema("connectors")
+}
+
+model AdminConnector {
+  id                   String             @id @default(cuid())
+  clientId             String             @map("clientId") @db.Uuid
+  connectorTypeId      String             @map("connectorTypeId") @db.Uuid
+  name                 String
+  category             String
+  description          String?
+  config               Json               @default("{}")
+  isDefault            Boolean            @default(false) @map("isDefault")
+  isActive             Boolean            @default(false) @map("isActive")
+  isSynced             Boolean            @default(false) @map("isSynced")
+  useHostedCredentials Boolean            @default(false) @map("useHostedCredentials")
+  createdAt            DateTime           @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt            DateTime           @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdById          String?            @map("createdById")
+  updatedById          String?            @map("updatedById")
+  client               Tenant             @relation(fields: [clientId], references: [id], onDelete: Cascade, map: "fk_connectors_client")
+  connectorType        AdminConnectorType @relation(fields: [connectorTypeId], references: [id], map: "fk_connectors_type")
+
+  @@unique([clientId, connectorTypeId], map: "uq_connectors_active_per_tenant_type", where: raw("(\"isActive\" = true)"))
+  @@index([clientId], map: "idx_connectors_client")
+  @@index([connectorTypeId], map: "idx_connectors_type")
+  @@index([isActive], map: "idx_connectors_active")
+  @@map("connectors")
+  @@schema("connectors")
+}
+
+model SupportTicket {
+  id             String                 @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  tenantId       String                 @map("tenantId") @db.Uuid
+  subject        String                 @db.VarChar(300)
+  description    String
+  status         SupportTicketStatus    @default(RAISED)
+  raisedBy       String?                @map("raisedBy") @db.Uuid
+  claimedBy      String?                @map("claimedBy") @db.Uuid
+  claimedAt      DateTime?              @map("claimedAt") @db.Timestamptz(6)
+  escalatedBy    String?                @map("escalatedBy") @db.Uuid
+  escalatedAt    DateTime?              @map("escalatedAt") @db.Timestamptz(6)
+  escalateReason String?                @map("escalateReason") @db.VarChar(2000)
+  resolvedBy     String?                @map("resolvedBy") @db.Uuid
+  resolvedAt     DateTime?              @map("resolvedAt") @db.Timestamptz(6)
+  createdAt      DateTime               @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt      DateTime               @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  comments       SupportTicketComment[]
+  tenant         Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade, map: "fk_support_tickets_tenant")
+
+  @@index([tenantId], map: "idx_support_tickets_tenant")
+  @@index([status], map: "idx_support_tickets_status")
+  @@map("supportTickets")
+  @@schema("clients")
+}
+
+model SupportTicketComment {
+  id        String        @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  ticketId  String        @map("ticketId") @db.Uuid
+  authorId  String?       @map("authorId") @db.Uuid
+  body      String
+  createdAt DateTime      @default(now()) @map("createdAt") @db.Timestamptz(6)
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade, map: "fk_support_ticket_comments_ticket")
+
+  @@index([ticketId], map: "idx_support_ticket_comments_ticket")
+  @@map("supportTicketComments")
+  @@schema("clients")
+}
+
+model TenantStatusHistory {
+  id         String   @id(map: "tenantAdminStatusHistory_pkey") @default(dbgenerated("uuidv7()")) @db.Uuid
+  tenantId   String   @map("tenantId") @db.Uuid
+  fromStatus String?  @map("fromStatus") @db.VarChar(30)
+  toStatus   String   @map("toStatus") @db.VarChar(30)
+  actedBy    String?  @map("actedBy") @db.Uuid
+  actedAt    DateTime @default(now()) @map("actedAt") @db.Timestamptz(6)
+  reason     String?  @db.VarChar(1000)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade, map: "fk_tenant_admin_status_history_tenant")
+
+  @@index([actedAt], map: "idx_tenant_admin_status_history_acted")
+  @@index([tenantId], map: "idx_tenant_admin_status_history_tenant")
+  @@map("tenantStatusHistory")
+  @@schema("clients")
+}
+
+model ProvisioningStepDef {
+  id          String                   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  code        String                   @unique @db.VarChar(50)
+  name        String                   @db.VarChar(150)
+  description String?
+  sortOrder   Int                      @default(0) @map("sortOrder")
+  isActive    Boolean                  @default(true) @map("isActive")
+  createdAt   DateTime                 @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt   DateTime                 @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy   String?                  @map("createdBy") @db.Uuid
+  updatedBy   String?                  @map("updatedBy") @db.Uuid
+  steps       TenantProvisioningStep[]
+
+  @@index([isActive, sortOrder], map: "idx_provisioning_step_defs_active")
+  @@map("provisioningStepDefs")
+  @@schema("clients")
+}
+
+model TenantProvisioning {
+  id          String                      @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  tenantId    String                      @unique(map: "tenantProvisionings_tenantAdminId_key") @map("tenantId") @db.Uuid
+  status      String                      @default("pending") @db.VarChar(30)
+  claimedBy   String?                     @map("claimedBy") @db.Uuid
+  claimedAt   DateTime?                   @map("claimedAt") @db.Timestamptz(6)
+  canComplete Boolean                     @default(false) @map("canComplete")
+  completedAt DateTime?                   @map("completedAt") @db.Timestamptz(6)
+  createdAt   DateTime                    @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt   DateTime                    @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy   String?                     @map("createdBy") @db.Uuid
+  updatedBy   String?                     @map("updatedBy") @db.Uuid
+  stepLogs    TenantProvisioningStepLog[]
+  steps       TenantProvisioningStep[]
+  tenant      Tenant                      @relation(fields: [tenantId], references: [id], onDelete: Cascade, map: "fk_tenant_provisionings_tenant")
+
+  @@index([claimedBy], map: "idx_tenant_provisionings_claimed")
+  @@index([status], map: "idx_tenant_provisionings_status")
+  @@map("tenantProvisionings")
+  @@schema("clients")
+}
+
+model TenantProvisioningStep {
+  id             String                      @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  provisioningId String                      @map("provisioningId") @db.Uuid
+  stepDefId      String                      @map("stepDefId") @db.Uuid
+  status         String                      @default("pending") @db.VarChar(30)
+  issueNote      String?                     @map("issueNote") @db.VarChar(2000)
+  completedAt    DateTime?                   @map("completedAt") @db.Timestamptz(6)
+  completedBy    String?                     @map("completedBy") @db.Uuid
+  createdAt      DateTime                    @default(now()) @map("createdAt") @db.Timestamptz(6)
+  updatedAt      DateTime                    @default(now()) @updatedAt @map("updatedAt") @db.Timestamptz(6)
+  createdBy      String?                     @map("createdBy") @db.Uuid
+  updatedBy      String?                     @map("updatedBy") @db.Uuid
+  logs           TenantProvisioningStepLog[]
+  stepDef        ProvisioningStepDef         @relation(fields: [stepDefId], references: [id], map: "fk_tenant_provisioning_steps_def")
+  provisioning   TenantProvisioning          @relation(fields: [provisioningId], references: [id], onDelete: Cascade, map: "fk_tenant_provisioning_steps_job")
+
+  @@unique([provisioningId, stepDefId], map: "uq_tenant_provisioning_steps_job_def")
+  @@index([provisioningId], map: "idx_tenant_provisioning_steps_job")
+  @@index([status], map: "idx_tenant_provisioning_steps_status")
+  @@map("tenantProvisioningSteps")
+  @@schema("clients")
+}
+
+model TenantProvisioningStepLog {
+  id             String                 @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  stepId         String                 @map("stepId") @db.Uuid
+  provisioningId String                 @map("provisioningId") @db.Uuid
+  fromStatus     String?                @map("fromStatus") @db.VarChar(30)
+  toStatus       String                 @map("toStatus") @db.VarChar(30)
+  actedBy        String?                @map("actedBy") @db.Uuid
+  reason         String?                @db.VarChar(2000)
+  createdAt      DateTime               @default(now()) @map("createdAt") @db.Timestamptz(6)
+  provisioning   TenantProvisioning     @relation(fields: [provisioningId], references: [id], onDelete: Cascade, map: "fk_tenant_provisioning_step_logs_job")
+  step           TenantProvisioningStep @relation(fields: [stepId], references: [id], onDelete: Cascade, map: "fk_tenant_provisioning_step_logs_step")
+
+  @@index([provisioningId, createdAt], map: "idx_tenant_provisioning_step_logs_job")
+  @@index([stepId], map: "idx_tenant_provisioning_step_logs_step")
+  @@map("tenantProvisioningStepLogs")
+  @@schema("clients")
+}
+
+model cities {
+  id        String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  stateId   String?   @db.Uuid
+  countryId String    @db.Uuid
+  name      String    @db.VarChar(150)
+  code      String?   @db.VarChar(50)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @default(now()) @db.Timestamptz(6)
+  createdBy String?   @db.Uuid
+  updatedBy String?   @db.Uuid
+  countries countries @relation(fields: [countryId], references: [id], map: "fk_admin_cities_country_id")
+  states    states?   @relation(fields: [stateId], references: [id], map: "fk_admin_cities_state_id")
+  clients   clients[]
+
+  @@index([isActive], map: "idx_admin_cities_active")
+  @@index([countryId], map: "idx_admin_cities_country")
+  @@index([stateId], map: "idx_admin_cities_state")
+  @@schema("master")
+}
+
+model clients {
+  id                String     @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  Name              String     @db.VarChar(200)
+  Code              String     @unique @db.VarChar(50)
+  legalName         String?    @db.VarChar(250)
+  tradeName         String?    @db.VarChar(200)
+  email             String?    @db.VarChar(150)
+  phone             String?    @db.VarChar(30)
+  websiteUrl        String?    @db.VarChar(500)
+  contactPersonName String?    @db.VarChar(150)
+  countryId         String?    @db.Uuid
+  stateId           String?    @db.Uuid
+  cityId            String?    @db.Uuid
+  addressLine1      String?    @db.VarChar(255)
+  addressLine2      String?    @db.VarChar(255)
+  zipCode           String?    @db.VarChar(20)
+  dbHost            String?    @db.VarChar(255)
+  dbPort            Int?       @default(5432)
+  dbName            String?    @db.VarChar(100)
+  dbRegion          String?    @db.VarChar(50)
+  dbUrl             String?    @db.VarChar(1000)
+  dbStatus          String?    @default("provisioning") @db.VarChar(30)
+  isActive          Boolean    @default(true)
+  createdAt         DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime   @default(now()) @db.Timestamptz(6)
+  createdBy         String?    @db.Uuid
+  updatedBy         String?    @db.Uuid
+  cities            cities?    @relation(fields: [cityId], references: [id], map: "fk_clients_city_id")
+  countries         countries? @relation(fields: [countryId], references: [id], map: "fk_clients_country_id")
+  states            states?    @relation(fields: [stateId], references: [id], map: "fk_clients_state_id")
+
+  @@index([isActive], map: "idx_clients_active")
+  @@index([cityId], map: "idx_clients_city")
+  @@index([Code], map: "idx_clients_code")
+  @@index([countryId], map: "idx_clients_country")
+  @@index([createdBy], map: "idx_clients_created_by")
+  @@index([dbStatus], map: "idx_clients_db_status")
+  @@index([Name], map: "idx_clients_name")
+  @@index([stateId], map: "idx_clients_state")
+  @@index([updatedBy], map: "idx_clients_updated_by")
+  @@schema("master")
+}
+
+model countries {
+  id        String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  code      String    @unique @db.VarChar(50)
+  name      String    @db.VarChar(150)
+  iso3      String?   @db.VarChar(50)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @default(now()) @db.Timestamptz(6)
+  createdBy String?   @db.Uuid
+  updatedBy String?   @db.Uuid
+  cities    cities[]
+  clients   clients[]
+  states    states[]
+
+  @@index([isActive], map: "idx_admin_countries_active")
+  @@index([name], map: "idx_admin_countries_name")
+  @@schema("master")
+}
+
+model states {
+  id        String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  countryId String    @db.Uuid
+  code      String    @db.VarChar(50)
+  name      String    @db.VarChar(150)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @default(now()) @db.Timestamptz(6)
+  createdBy String?   @db.Uuid
+  updatedBy String?   @db.Uuid
+  cities    cities[]
+  clients   clients[]
+  countries countries @relation(fields: [countryId], references: [id], map: "fk_admin_states_country_id")
+
+  @@unique([countryId, name], map: "uq_admin_states_country_name")
+  @@index([isActive], map: "idx_admin_states_active")
+  @@index([countryId], map: "idx_admin_states_country")
+  @@schema("master")
+}
+
+model GuideCollection {
+  id          String         @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  title       String         @db.VarChar(200)
+  slug        String         @unique(map: "uq_guide_collections_slug", where: raw("(\"isActive\" = true)")) @db.VarChar(200)
+  description String?
+  status      String         @default("draft") @db.VarChar(20)
+  publishedAt DateTime?      @db.Timestamptz(6)
+  sortOrder   Int            @default(0)
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime       @default(now()) @db.Timestamptz(6)
+  createdBy   String?        @db.Uuid
+  updatedBy   String?        @db.Uuid
+  version     Int            @default(1)
+  articles    GuideArticle[]
+
+  @@index([status], map: "idx_guide_collections_status", where: raw("(\"isActive\" = true)"))
+  @@map("guideCollections")
+  @@schema("guides")
+}
+
+model GuideArticle {
+  id           String              @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  collectionId String              @db.Uuid
+  title        String              @db.VarChar(200)
+  slug         String              @db.VarChar(200)
+  summary      String?
+  sortOrder    Int                 @default(0)
+  version      Int                 @default(1)
+  isActive     Boolean             @default(true)
+  createdAt    DateTime            @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime            @default(now()) @db.Timestamptz(6)
+  createdBy    String?             @db.Uuid
+  updatedBy    String?             @db.Uuid
+  moduleCode   String?             @db.VarChar(50)
+  blocks       GuideArticleBlock[]
+  collection   GuideCollection     @relation(fields: [collectionId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "guideArticles_collectionId_fkey")
+
+  @@unique([collectionId, slug], map: "uq_guide_articles_collection_slug", where: raw("(\"isActive\" = true)"))
+  @@index([collectionId, sortOrder], map: "idx_guide_articles_collection")
+  @@index([moduleCode], map: "idx_guide_articles_module_code", where: raw("(\"isActive\" = true)"))
+  @@map("guideArticles")
+  @@schema("guides")
+}
+
+model GuideArticleBlock {
+  id        String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  articleId String       @db.Uuid
+  blockType String       @db.VarChar(20)
+  sortOrder Int          @default(0)
+  body      String?
+  config    Json         @default("{}")
+  isActive  Boolean      @default(true)
+  createdAt DateTime     @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime     @default(now()) @db.Timestamptz(6)
+  article   GuideArticle @relation(fields: [articleId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "guideArticleBlocks_articleId_fkey")
+
+  @@index([articleId, sortOrder], map: "idx_guide_article_blocks_article")
+  @@map("guideArticleBlocks")
+  @@schema("guides")
+}
+
+enum SupportTicketStatus {
+  RAISED
+  CLAIMED
+  ESCALATED
+  RESOLVED
+
+  @@map("support_ticket_status")
+  @@schema("clients")
+}

@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+
+commit_msg=$(sed -n '1p' "$1")
+
+# merge / fixup commits keep git defaults
+case "$commit_msg" in
+  Merge\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+# type: [TAG-123] description  (optional conventional scope)
+pattern='^(feat|fix|chore|docs|style|refactor|test|ci|build|perf|revert)(\([a-z0-9.-]+\))?: \[[A-Za-z][A-Za-z0-9]*-[0-9]+\] .+$'
+
+if ! printf '%s\n' "$commit_msg" | grep -qE "$pattern"; then
+  cat <<'EOF'
+commit-msg: invalid format
+
+  type: [TAG-N] description
+
+Types: feat | fix | chore | docs | style | refactor | test | ci | build | perf | revert
+Optional scope: feat(api): [SST-5] ...
+
+Examples:
+  feat: [SST-5] add user login
+  fix: [SST-12] handle null session
+  chore: [SST-1] update readme
+EOF
+  exit 1
+fi

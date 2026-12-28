@@ -1,0 +1,27 @@
+services:
+  postgres:
+    # pgvector required by V84 ai.documentChunks embeddings
+    image: pgvector/pgvector:pg18
+    ports:
+      - '6080:5432'
+    environment:
+      POSTGRES_USER: clm
+      POSTGRES_PASSWORD: clm
+      POSTGRES_DB: clm
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  postgres-admin:
+    image: postgres:18-alpine
+    ports:
+      - '6081:5432'
+    environment:
+      POSTGRES_USER: clm
+      POSTGRES_PASSWORD: clm
+      POSTGRES_DB: clm_admin
+    volumes:
+      - postgres_admin_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
+  postgres_admin_data:

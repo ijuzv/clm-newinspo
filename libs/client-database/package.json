@@ -1,0 +1,99 @@
+{
+  "name": "@clm/client-database",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@clm/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "nx": {
+    "name": "client-database",
+    "tags": [
+      "type:lib",
+      "scope:database"
+    ],
+    "targets": {
+      "build": {
+        "dependsOn": [
+          "prisma-generate"
+        ]
+      },
+      "typecheck": {
+        "dependsOn": [
+          "prisma-generate",
+          "build",
+          "^typecheck"
+        ]
+      },
+      "prisma-generate": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "outputs": [
+          "{projectRoot}/src/generated"
+        ],
+        "inputs": [
+          "{projectRoot}/prisma/schema.prisma",
+          "{projectRoot}/prisma.config.ts",
+          "{projectRoot}/flyway/sql/**/*"
+        ],
+        "options": {
+          "cwd": "libs/client-database",
+          "command": "prisma generate"
+        }
+      },
+      "flyway-migrate": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "node scripts/run-flyway.js libs/client-database migrate"
+        }
+      },
+      "flyway-info": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "node scripts/run-flyway.js libs/client-database info"
+        }
+      },
+      "flyway-baseline": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "node scripts/run-flyway.js libs/client-database baseline -baselineVersion=4"
+        }
+      },
+      "db-pull": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "libs/client-database",
+          "command": "prisma db pull"
+        }
+      },
+      "prisma-studio": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "libs/client-database",
+          "command": "prisma studio"
+        }
+      },
+      "seed-user": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "node scripts/seed-client-user.mjs"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "tslib": "^2.3.0"
+  }
+}

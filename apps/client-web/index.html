@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ContractOS by TruFyre</title>
+    <base href="/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="application-name" content="ContractOS by TruFyre" />
+    <meta
+      name="description"
+      content="ContractOS by TruFyre — contract lifecycle management for teams."
+    />
+    <meta property="og:title" content="ContractOS by TruFyre" />
+    <meta
+      property="og:description"
+      content="ContractOS by TruFyre — contract lifecycle management for teams."
+    />
+    <link rel="icon" type="image/png" href="/trufyre-mark.png" />
+    <link rel="apple-touch-icon" href="/trufyre-mark.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      /* Apply session theme before paint to avoid a light flash. */
+      (function () {
+        try {
+          var stored = sessionStorage.getItem('clm-theme-preference');
+          var theme =
+            stored === 'light' || stored === 'dark' || stored === 'system'
+              ? stored
+              : 'light';
+          var resolved =
+            theme === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : theme;
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          root.classList.toggle('dark', resolved === 'dark');
+          root.style.colorScheme = resolved;
+          var brandRaw = localStorage.getItem('clm-brand');
+          if (brandRaw) {
+            var brand = JSON.parse(brandRaw);
+            var primary = brand && brand.primaryColor;
+            var secondary = brand && brand.secondaryColor;
+            if (typeof primary === 'string' && /^#[0-9a-fA-F]{6}$/.test(primary)) {
+              root.style.setProperty('--clm-brand', primary);
+              root.style.setProperty('--color-brand', primary);
+              root.style.setProperty('--accent', primary);
+              root.style.setProperty('--heroui-primary', primary);
+              root.style.setProperty('--clm-sidebar-accent', primary);
+              root.style.setProperty('--focus', primary);
+              root.style.setProperty('--link', primary);
+            }
+            if (
+              typeof secondary === 'string' &&
+              /^#[0-9a-fA-F]{6}$/.test(secondary)
+            ) {
+              root.style.setProperty('--clm-brand-hover', secondary);
+              root.style.setProperty('--color-brand-accent', secondary);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "title": "AI Insights",
+  "subtitle": "Vendor renewal feedback intelligence across your organization",
+  "loadError": "Failed to load AI Insights dashboard",
+  "advisoryBadge": "AI-generated · Advisory only",
+  "reanalyze": "Re-analyze with AI",
+  "analyzing": "Analyzing…",
+  "analyzeError": "AI analysis failed — check Vertex/GCP config or GEMINI_API_KEY and client-api logs",
+  "sourceLabel": "Source",
+  "cachedLabel": "cached",
+  "liveLabel": "live",
+  "vendorRenewal": "Renewal recommendation",
+  "healthRing": "Positive",
+  "healthRingTitle": "Contract health",
+  "atRisk": "Vendor Renewal Outlook",
+  "confidence": "Confidence",
+  "daysToExpiry": "Expires in",
+  "concerns": "Concerns",
+  "noConcerns": "No concerns raised",
+  "outlook": {
+    "decision": "Recommendation",
+    "avgRating": "Avg rating",
+    "avgConfidence": "Avg confidence",
+    "totalForms": "Total forms",
+    "renewalStrengths": "Renewal strengths",
+    "criticalRisks": "Critical risk signals",
+    "none": "None",
+    "noneShort": "NO",
+    "rationale": "Why this recommendation"
+  },
+  "pulse": {
+    "positive": "Positive",
+    "neutral": "Neutral",
+    "negative": "Negative",
+    "needsReview": "Needs review"
+  },
+  "filters": {
+    "vendor": "Vendor",
+    "department": "Department",
+    "sentiment": "Sentiment",
+    "category": "Category",
+    "all": "All",
+    "search": "Search…"
+  },
+  "widgets": {
+    "satisfaction": "User satisfaction score",
+    "topRequests": "Top user requests",
+    "openIssues": "Open issues by category",
+    "backlog": "AI-recommended backlog",
+    "themes": "Themes identified",
+    "rootCauses": "Root-cause suggestions",
+    "comingSoon": "Coming soon",
+    "featureAdoption": "Feature adoption",
+    "manualEffort": "Manual effort reduction",
+    "avgProcessing": "Avg processing time"
+  },
+  "charts": {
+    "byVendor": "Sentiment by vendor",
+    "byDepartment": "Sentiment by department",
+    "category": "Category"
+  },
+  "table": {
+    "contract": "Contract",
+    "vendor": "Vendor",
+    "submittedBy": "Submitted by",
+    "rating": "Rating",
+    "sentiment": "Sentiment",
+    "confidence": "Confidence",
+    "loadMore": "Load more",
+    "status": "Status",
+    "analyzed": "Analyzed"
+  },
+  "drawer": {
+    "title": "Submission details",
+    "formResponses": "Form responses",
+    "aiAnalysis": "AI sentiment analysis",
+    "rationale": "Rationale",
+    "keyPhrases": "Key phrases",
+    "category": "Category",
+    "confidence": "Confidence",
+    "advisory": "Advisory",
+    "close": "Close",
+    "redacted": "[Redacted — not sent to AI]"
+  }
+}

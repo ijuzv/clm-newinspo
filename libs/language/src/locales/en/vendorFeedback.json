@@ -1,0 +1,114 @@
+{
+  "title": "Vendor feedback",
+  "description": "Collect renewal feedback from internal reviewers, mapped by client and vendor.",
+  "mockNotice": "Mock data only — feedback campaigns and notifications are simulated in this browser session.",
+  "openAiInsights": "Open AI Insights",
+  "tabs": {
+    "aria": "Vendor feedback sections",
+    "responses": "Responses",
+    "sentiment": "Sentiment"
+  },
+  "stats": {
+    "responses": "Responses",
+    "vendors": "Vendors reviewed",
+    "openCampaigns": "Active campaigns",
+    "positive": "Positive share"
+  },
+  "form": {
+    "title": "Trigger feedback campaign",
+    "description": "Map a client organization, vendor, and internal reviewers. Assigned users receive a popup to submit feedback.",
+    "client": "Client organization",
+    "clientPlaceholder": "Legal entity receiving the service",
+    "vendor": "Vendor",
+    "contract": "Contract reference",
+    "campaignTitle": "Campaign title",
+    "campaignPlaceholder": "e.g. Q2 performance review",
+    "dueDate": "Due date",
+    "reviewers": "Internal reviewers",
+    "reviewersPlaceholder": "Select reviewers…",
+    "reviewersHint": "You are automatically included so you can test the popup notification.",
+    "reviewersLoadError": "Could not load users. Refresh and try again.",
+    "trigger": "Send feedback requests",
+    "validation": "Select a vendor, title, and at least one reviewer.",
+    "sent": "Feedback campaign created — reviewers will be prompted."
+  },
+  "list": {
+    "title": "Submitted feedback",
+    "description": "Responses grouped by vendor with mock sentiment scoring.",
+    "empty": "No feedback yet. Trigger a campaign or complete the popup prompt.",
+    "viewDetail": "View form & analysis"
+  },
+  "fields": {
+    "overallSatisfaction": "Overall Satisfaction",
+    "vendorResponsiveness": "Vendor responsiveness",
+    "areasOfConcern": "Areas of concern",
+    "areasPlaceholder": "Select areas…",
+    "responsivenessPlaceholder": "Select responsiveness…",
+    "comment": "Comment"
+  },
+  "options": {
+    "responsiveness": {
+      "1": "1 — Very poor",
+      "2": "2 — Poor",
+      "3": "3 — Fair",
+      "4": "4 — Good",
+      "5": "5 — Excellent"
+    },
+    "areas": {
+      "delays": "Delays",
+      "support": "Support",
+      "pricing": "Pricing",
+      "quality": "Quality",
+      "reporting": "Reporting",
+      "integration": "Integration",
+      "security": "Security",
+      "contract_terms": "Contract terms"
+    }
+  },
+  "preview": {
+    "empty": "Enter a comment to preview mock AI sentiment analysis."
+  },
+  "filters": {
+    "vendor": "Filter by vendor",
+    "allVendors": "All vendors"
+  },
+  "table": {
+    "vendor": "Vendor / client",
+    "reviewer": "Reviewer",
+    "rating": "Rating",
+    "sentiment": "Sentiment",
+    "comment": "Comment"
+  },
+  "sentiment": {
+    "title": "Sentiment snapshot",
+    "description": "Mock analysis for this page only — full model-driven AI Insights live separately.",
+    "advisory": "Advisory mock scoring for demo UI. Use AI Insights for organization-wide AI analysis.",
+    "openAiInsights": "View AI Insights →"
+  },
+  "pulse": {
+    "positive": "Positive",
+    "neutral": "Neutral",
+    "negative": "Negative",
+    "needsReview": "Needs review",
+    "health": "Positive share"
+  },
+  "notifications": {
+    "label": "Notifications, {{count}} pending",
+    "title": "Notifications",
+    "subtitle": "Pending vendor feedback requests",
+    "empty": "You’re all caught up."
+  },
+  "prompt": {
+    "title": "Feedback requested",
+    "due": "Due {{date}}",
+    "rating": "Overall rating",
+    "comment": "Your feedback",
+    "commentPlaceholder": "Delivery quality, responsiveness, issues, renewal recommendation…",
+    "submit": "Submit feedback",
+    "thanks": "Thank you — your feedback was recorded."
+  },
+  "errors": {
+    "loadFailed": "Failed to load vendor feedback.",
+    "saveFailed": "Could not save feedback."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "output": {
+    "filePath": "repomix-output.md",
+    "style": "markdown",
+    "compress": true,
+    "removeComments": true,
+    "removeEmptyLines": true,
+    "directoryStructure": true,
+    "fileSummary": true
+  },
+  "ignore": {
+    "useGitignore": true,
+    "customPatterns": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/.nx/**",
+      "**/coverage/**",
+      "**/cdk.out/**",
+      "repomix-output.md"
+    ]
+  },
+  "security": {
+    "enableSecurityCheck": true
+  }
+}

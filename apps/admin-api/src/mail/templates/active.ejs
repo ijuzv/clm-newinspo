@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /><title>Tenant activated</title></head>
+  <body style="font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.5;">
+    <h1 style="font-size: 20px;">Your tenant is active</h1>
+    <p>Hi <%= name %>,</p>
+    <p>
+      <strong><%= displayId %></strong> (<%= slug %>) is now active.
+    </p>
+    <% if (actionUrl) { %>
+      <p><a href="<%= actionUrl %>" style="color: #2563eb;">Sign in</a></p>
+    <% } %>
+  </body>
+</html>

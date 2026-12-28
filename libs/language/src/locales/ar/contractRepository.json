@@ -1,0 +1,68 @@
+{
+  "title": "مستودع العقود",
+  "description": "كتالوج العقود المنفذة — نشط، قادم، منتهٍ، موقوف، ملغى، تجديد، أو معدّل.",
+  "empty": "لا توجد عقود في المستودع بعد.",
+  "viewFinance": "عرض المالية",
+  "list": {
+    "title": "كتالوج العقود",
+    "description": "حالة دورة الحياة من سجل مستودع العقود.",
+    "searchPlaceholder": "ابحث بالمرجع أو العنوان أو المورد…",
+    "filterAll": "كل الحالات",
+    "noMatches": "لا توجد عقود مطابقة للمرشحات.",
+    "openDetail": "عرض سجل العقد"
+  },
+  "tabs": {
+    "myContracts": "عقودي",
+    "teamContracts": "عقود الفريق"
+  },
+  "status": {
+    "active": "نشط",
+    "expired": "منتهٍ",
+    "amended": "معدّل",
+    "suspended": "موقوف",
+    "cancelled": "ملغى",
+    "renewal": "تجديد",
+    "upcoming": "قادم"
+  },
+  "fields": {
+    "budget": "الميزانية",
+    "expiry": "تاريخ الانتهاء",
+    "vendor": "المورد",
+    "department": "القسم",
+    "owner": "مقدم الطلب",
+    "term": "المدة",
+    "reference": "المرجع",
+    "title": "العنوان",
+    "status": "الحالة"
+  },
+  "detail": {
+    "summary": "سجل العقد"
+  },
+  "errors": {
+    "loadFailed": "تعذر تحميل مستودع العقود",
+    "notFound": "سجل العقد غير موجود"
+  },
+  "suspend": "إيقاف",
+  "suspendSuccess": "تم إيقاف العقد.",
+  "suspendFailed": "تعذر إيقاف العقد.",
+  "cancel": "إلغاء",
+  "cancelSuccess": "تم إلغاء العقد.",
+  "renewal": "تجديد",
+  "amend": "تعديل",
+  "openAmend": "فتح التعديل",
+  "upcomingHint": "تاريخ بدء قادم",
+  "linkedContracts": "العقود المرتبطة",
+  "hasLinked": "مرتبط",
+  "suspendModalTitle": "إيقاف العقد",
+  "suspendModalHint": "قدّم سببًا لإيقاف هذا العقد.",
+  "cancelModalTitle": "إلغاء العقد",
+  "cancelModalHint": "قدّم سببًا لإلغاء هذا العقد.",
+  "suspendComments": "السبب",
+  "suspendCommentsPlaceholder": "أدخل سبب الإيقاف.",
+  "cancelCommentsPlaceholder": "أدخل سبب الإلغاء.",
+  "suspendCommentsInvalid": "أدخل جملة قصيرة من كلمتين على الأقل.",
+  "suspendConfirm": "إيقاف",
+  "cancelConfirm": "إلغاء العقد",
+  "renewals": "التجديدات",
+  "renewalsEmpty": "لا توجد عقود مرتبطة بعد."
+}

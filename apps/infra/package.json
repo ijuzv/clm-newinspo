@@ -1,0 +1,307 @@
+{
+  "name": "@clm/infra",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "name": "infra",
+    "tags": [
+      "type:app",
+      "scope:infra"
+    ],
+    "targets": {
+      "synth": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          {
+            "projects": "admin-web",
+            "target": "build"
+          },
+          {
+            "projects": "admin-api",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "client-web",
+            "target": "build"
+          },
+          {
+            "projects": "client-api",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "db-migrate-lambda",
+            "target": "build-image"
+          },
+          {
+            "projects": "notification-worker",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "scheduled-jobs-worker",
+            "target": "build-lambda"
+          }
+        ],
+        "options": {
+          "cwd": "apps/infra",
+          "command": "DEPLOY_TARGET=all cdk synth"
+        }
+      },
+      "deploy-oidc": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "apps/infra",
+          "command": "DEPLOY_TARGET=oidc CDK_APP=bin/app.ts node scripts/cdk-deploy.mjs"
+        },
+        "configurations": {
+          "dev": {
+            "env": {
+              "ENV": "dev",
+              "REGION": "ap-southeast-2"
+            }
+          },
+          "qa": {
+            "env": {
+              "ENV": "qa",
+              "REGION": "ap-southeast-2"
+            }
+          },
+          "prod": {
+            "env": {
+              "ENV": "prod",
+              "REGION": "ap-southeast-2"
+            }
+          }
+        }
+      },
+      "deploy-shared": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "apps/infra",
+          "command": "DEPLOY_TARGET=shared CDK_APP=bin/shared.ts node scripts/cdk-deploy.mjs"
+        },
+        "configurations": {
+          "dev": {
+            "env": {
+              "ENV": "dev",
+              "REGION": "ap-southeast-2"
+            }
+          },
+          "qa": {
+            "env": {
+              "ENV": "qa",
+              "REGION": "ap-southeast-2"
+            }
+          },
+          "prod": {
+            "env": {
+              "ENV": "prod",
+              "REGION": "ap-southeast-2"
+            }
+          }
+        }
+      },
+      "deploy-all": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          {
+            "projects": "admin-web",
+            "target": "build"
+          },
+          {
+            "projects": "admin-api",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "client-web",
+            "target": "build"
+          },
+          {
+            "projects": "client-api",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "db-migrate-lambda",
+            "target": "build-image"
+          },
+          {
+            "projects": "notification-worker",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "scheduled-jobs-worker",
+            "target": "build-lambda"
+          }
+        ],
+        "options": {
+          "cwd": "apps/infra",
+          "command": "DEPLOY_TARGET=all CDK_APP=bin/app.ts node scripts/cdk-deploy.mjs"
+        },
+        "configurations": {
+          "dev": {
+            "env": {
+              "ENV": "dev"
+            }
+          },
+          "qa": {
+            "env": {
+              "ENV": "qa"
+            }
+          },
+          "prod": {
+            "env": {
+              "ENV": "prod"
+            }
+          }
+        }
+      },
+      "deploy-admin": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          {
+            "projects": "admin-web",
+            "target": "build"
+          },
+          {
+            "projects": "admin-api",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "db-migrate-lambda",
+            "target": "build-image"
+          },
+          {
+            "projects": "notification-worker",
+            "target": "build-lambda"
+          }
+        ],
+        "options": {
+          "cwd": "apps/infra",
+          "command": "DEPLOY_TARGET=admin CDK_APP=bin/admin.ts node scripts/cdk-deploy.mjs"
+        },
+        "configurations": {
+          "dev": {
+            "env": {
+              "ENV": "dev",
+              "REGION": "ap-southeast-2"
+            }
+          },
+          "qa": {
+            "env": {
+              "ENV": "qa",
+              "REGION": "ap-southeast-2"
+            }
+          },
+          "prod": {
+            "env": {
+              "ENV": "prod",
+              "REGION": "ap-southeast-2"
+            }
+          }
+        }
+      },
+      "deploy-client": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          {
+            "projects": "client-web",
+            "target": "build"
+          },
+          {
+            "projects": "client-api",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "db-migrate-lambda",
+            "target": "build-image"
+          },
+          {
+            "projects": "notification-worker",
+            "target": "build-lambda"
+          },
+          {
+            "projects": "scheduled-jobs-worker",
+            "target": "build-lambda"
+          }
+        ],
+        "options": {
+          "cwd": "apps/infra",
+          "command": "DEPLOY_TARGET=client CDK_APP=bin/clients/${CLIENT}.ts node scripts/cdk-deploy.mjs"
+        },
+        "configurations": {
+          "dev": {
+            "env": {
+              "ENV": "dev"
+            }
+          },
+          "qa": {
+            "env": {
+              "ENV": "qa"
+            }
+          },
+          "prod": {
+            "env": {
+              "ENV": "prod"
+            }
+          },
+          "acme": {
+            "env": {
+              "CLIENT": "acme"
+            },
+            "command": "DEPLOY_TARGET=client CLIENT=acme CDK_APP=bin/clients/acme.ts node scripts/cdk-deploy.mjs"
+          },
+          "globex": {
+            "env": {
+              "CLIENT": "globex"
+            },
+            "command": "DEPLOY_TARGET=client CLIENT=globex CDK_APP=bin/clients/globex.ts node scripts/cdk-deploy.mjs"
+          }
+        }
+      },
+      "diff": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "apps/infra",
+          "command": "cdk diff"
+        }
+      },
+      "deploy-acme-dev": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "apps/infra",
+          "command": "node scripts/deploy.mjs acme-dev"
+        },
+        "configurations": {
+          "skip-shared": {
+            "command": "node scripts/deploy.mjs acme-dev --skip-shared"
+          }
+        }
+      },
+      "deploy": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "apps/infra",
+          "command": "node scripts/deploy.mjs"
+        },
+        "configurations": {
+          "build": {
+            "command": "node scripts/deploy.mjs build"
+          },
+          "shared": {
+            "command": "node scripts/deploy.mjs shared"
+          },
+          "admin": {
+            "command": "node scripts/deploy.mjs admin"
+          },
+          "client": {
+            "command": "node scripts/deploy.mjs client --client acme"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.260.0",
+    "constructs": "^10.6.0"
+  }
+}

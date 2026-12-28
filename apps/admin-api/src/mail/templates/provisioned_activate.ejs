@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /><title>Ready to activate</title></head>
+  <body style="font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.5;">
+    <h1 style="font-size: 20px;">Provisioning complete — ready to activate</h1>
+    <p>
+      DevOps finished provisioning for <strong><%= displayId %></strong>
+      (<%= name %> / <%= slug %>). The tenant is ready to activate.
+    </p>
+    <% if (actionUrl) { %>
+      <p><a href="<%= actionUrl %>" style="color: #2563eb;">Activate Tenant</a></p>
+    <% } %>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "eyebrow": "Client portal",
+  "title": "Register your tenant",
+  "progress": "Registration progress",
+  "steps": {
+    "invite": "Open registration",
+    "domain": "Domain",
+    "registration": "Registration",
+    "profile": "Profile",
+    "terms": "Terms",
+    "completion": "Done"
+  },
+  "invite": {
+    "title": "Invitation received",
+    "hint": "You received an email with a secure registration link. Your invite token has been validated.",
+    "tokenLabel": "Invite token"
+  },
+  "domain": {
+    "title": "Domain availability",
+    "hint": "Check whether your primary domain is available before registering.",
+    "label": "Primary domain",
+    "check": "Check availability",
+    "available": "Domain is available.",
+    "unavailable": "Domain is not available. Try another."
+  },
+  "form": {
+    "title": "Registration form",
+    "contactEmail": "Contact email"
+  },
+  "profile": {
+    "title": "Company profile",
+    "hint": "Review your tenant details before submitting."
+  },
+  "terms": {
+    "title": "Terms & conditions",
+    "body": "By registering you agree to the platform terms of service, data processing agreement, and acceptable use policy. Your request will be reviewed by a super administrator before provisioning begins.",
+    "accept": "I accept the terms and conditions"
+  },
+  "completion": {
+    "title": "Registration submitted",
+    "body": "Your registration has been queued for review. We will contact {{email}} when your tenant is approved."
+  },
+  "actions": {
+    "continue": "Continue",
+    "submit": "Submit registration"
+  }
+}

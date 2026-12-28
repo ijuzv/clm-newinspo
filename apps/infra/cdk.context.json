@@ -1,0 +1,26 @@
+{
+  "availability-zones:account=324711057136:region=ap-southeast-2": [
+    "ap-southeast-2a",
+    "ap-southeast-2b"
+  ],
+  "availability-zones:account=881004720704:region=ap-southeast-2": [
+    "ap-southeast-2a",
+    "ap-southeast-2b"
+  ],
+  "availability-zones:account=763307544314:region=ap-southeast-2": [
+    "ap-southeast-2a",
+    "ap-southeast-2b"
+  ],
+  "availability-zones:account=324711057136:region=eu-west-1": [
+    "eu-west-1a",
+    "eu-west-1b"
+  ],
+  "availability-zones:account=881004720704:region=eu-west-1": [
+    "eu-west-1a",
+    "eu-west-1b"
+  ],
+  "availability-zones:account=763307544314:region=eu-west-1": [
+    "eu-west-1a",
+    "eu-west-1b"
+  ]
+}

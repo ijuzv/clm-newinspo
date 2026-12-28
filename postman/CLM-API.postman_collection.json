@@ -1,0 +1,5375 @@
+{
+  "info": {
+    "_postman_id": "clm-api-collection-2026",
+    "name": "CLM - Contract Lifecycle Management",
+    "description": "Complete REST API collection for the CLM application with full query params and request bodies.\n\n**Client API** (port 3000): Tenant-facing contract lifecycle operations.\n**Admin API** (port 3001): Multi-tenant administration.\n\n### Authentication\nMost routes require a Better Auth session cookie. Sign in via `Auth > Sign In Email` first.\n\n### Query params\nOptional params are included but disabled — enable them in Postman as needed.\n\n### Swagger (live schemas)\n- Client: `http://localhost:3000/api/swagger`\n- Admin: `http://localhost:3001/api/swagger`",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "clientApiBaseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "adminApiBaseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "clientSlug",
+      "value": "demo",
+      "type": "string"
+    },
+    {
+      "key": "cronSecret",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "docusealSignature",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "formTemplateId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "formId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workflowRunId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "vendorId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "slug",
+      "value": "demo",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notificationTemplateId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notificationTypeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "channel",
+      "value": "email",
+      "type": "string"
+    },
+    {
+      "key": "key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "levelKey",
+      "value": "level1",
+      "type": "string"
+    },
+    {
+      "key": "role",
+      "value": "approver",
+      "type": "string"
+    },
+    {
+      "key": "block",
+      "value": "level",
+      "type": "string"
+    },
+    {
+      "key": "kind",
+      "value": "signed",
+      "type": "string"
+    },
+    {
+      "key": "countryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "stateId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cityId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "formTypeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "departmentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "roleId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "moduleId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "featureId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailVerificationToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resetToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Client API",
+      "description": "Tenant-facing API — default port 3000",
+      "item": [
+        {
+          "name": "Health & Config",
+          "item": [
+            {
+              "name": "Hello API",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api"
+                  ]
+                },
+                "description": "Root health message\n\n**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Health Check",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/health",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "health"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Auth Metadata",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth-meta",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth-meta"
+                  ]
+                },
+                "description": "OAuth provider and session path info\n\n**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Tenant Config",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/config",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "config"
+                  ]
+                },
+                "description": "Feature flags and metadata for SPA\n\n**Auth:** Public (no session required)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auth (Better Auth)",
+          "item": [
+            {
+              "name": "Sign In (Email)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth/sign-in/email",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "sign-in",
+                    "email"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Sign Up (Email)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth/sign-up/email",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "sign-up",
+                    "email"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password\",\n  \"name\": \"Test User\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Sign Out",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth/sign-out",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "sign-out"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Session",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth/get-session",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "get-session"
+                  ]
+                },
+                "description": "Returns session if cookie present\n\n**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Forget Password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth/forget-password",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "forget-password"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Reset Password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth/reset-password",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "reset-password"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"newPassword\": \"newpassword\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Verify Email",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/auth/verify-email?token=%7B%7BemailVerificationToken%7D%7D",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "verify-email"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{emailVerificationToken}}",
+                      "description": "Email verification token"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "item": [
+            {
+              "name": "Get Profile",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/profile",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                },
+                "description": "Current user profile, permissions, nav\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Presign Avatar Upload",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/profile/presign-upload",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile",
+                    "presign-upload"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"filename\": \"avatar.png\",\n  \"contentType\": \"image/png\",\n  \"purpose\": \"avatar\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Profile",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/profile",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"phone\": \"+15551234567\",\n  \"avatar\": {\n    \"fileKey\": \"profiles/u1/avatar.png\",\n    \"originalFileName\": \"avatar.png\",\n    \"contentType\": \"image/png\",\n    \"sizeBytes\": 12345\n  },\n  \"delegateUserId\": null,\n  \"delegateUserType\": null,\n  \"delegateFrom\": null,\n  \"delegateTo\": null,\n  \"delegateIsActive\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dashboard",
+          "item": [
+            {
+              "name": "Dashboard Overview",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/dashboard/overview?days=30",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "overview"
+                  ],
+                  "query": [
+                    {
+                      "key": "days",
+                      "value": "30",
+                      "description": "Lookback days: 7 | 30 | 90 | 365 (default: 30)"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Natural Language Query",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/dashboard/nlq",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard",
+                    "nlq"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"prompt\": \"How many contracts are pending approval?\",\n  \"locale\": \"en\",\n  \"intent\": \"INTENT_CONTRACT_COUNT\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Form Templates",
+          "item": [
+            {
+              "name": "List Form Templates",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-templates?page=1&limit=9",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-templates"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "draft | submitted | published | inactive | working",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "9",
+                      "description": "Page size (default: 9, max: 100)"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Form Template",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-templates/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-templates",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Form Template",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-templates",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-templates"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Contract Request Form\",\n  \"description\": null,\n  \"schema\": {\n    \"fields\": [\n      {\n        \"id\": \"f1\",\n        \"type\": \"text\",\n        \"label\": \"Title\",\n        \"required\": true\n      }\n    ],\n    \"settings\": {\n      \"layoutMode\": \"grid\",\n      \"columnCount\": 2\n    },\n    \"formType\": \"contract\"\n  },\n  \"approver_id\": null,\n  \"form_type\": \"contract\",\n  \"status\": \"draft\",\n  \"form_code\": \"CRF-001\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Form Template",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-templates/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-templates",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Contract Request Form\",\n  \"description\": null,\n  \"schema\": {\n    \"fields\": [\n      {\n        \"id\": \"f1\",\n        \"type\": \"text\",\n        \"label\": \"Title\",\n        \"required\": true\n      }\n    ],\n    \"settings\": {\n      \"layoutMode\": \"grid\",\n      \"columnCount\": 2\n    },\n    \"formType\": \"contract\"\n  },\n  \"approver_id\": null,\n  \"form_type\": \"contract\",\n  \"status\": \"draft\",\n  \"form_code\": \"CRF-001\",\n  \"id\": \"{{id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Form Template",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-templates/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-templates",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Reactivate Form Template",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-templates/{{id}}/reactivate",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-templates",
+                    "{{id}}",
+                    "reactivate"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Copy Form Template",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-templates/{{id}}/copy",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-templates",
+                    "{{id}}",
+                    "copy"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Form Submissions",
+          "item": [
+            {
+              "name": "List Form Submissions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions?tabType=view_contract_my_request_tab&limit=10&offset=1",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions"
+                  ],
+                  "query": [
+                    {
+                      "key": "tabType",
+                      "value": "view_contract_my_request_tab",
+                      "description": "Required. Tab component code"
+                    },
+                    {
+                      "key": "formTemplateId",
+                      "value": "",
+                      "description": "Filter by form template ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "formTemplateVersion",
+                      "value": "",
+                      "description": "Filter by template version",
+                      "disabled": true
+                    },
+                    {
+                      "key": "contractStartDate",
+                      "value": "",
+                      "description": "YYYY-MM-DD — start date >= this",
+                      "disabled": true
+                    },
+                    {
+                      "key": "contractEndDate",
+                      "value": "",
+                      "description": "YYYY-MM-DD — end date <= this",
+                      "disabled": true
+                    },
+                    {
+                      "key": "budgetCurrency",
+                      "value": "",
+                      "description": "Budget currency code",
+                      "disabled": true
+                    },
+                    {
+                      "key": "budgetValue",
+                      "value": "",
+                      "description": "Exact budget match (legacy)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "budgetMin",
+                      "value": "",
+                      "description": "Minimum budget",
+                      "disabled": true
+                    },
+                    {
+                      "key": "budgetMax",
+                      "value": "",
+                      "description": "Maximum budget",
+                      "disabled": true
+                    },
+                    {
+                      "key": "organisationName",
+                      "value": "",
+                      "description": "Filter by organisation name",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departmentName",
+                      "value": "",
+                      "description": "Filter by department name",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10",
+                      "description": "Page size (default: 10, max: 100)"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "1",
+                      "description": "1-based start row (default: 1)"
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_contract_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Draft",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions/draft",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions",
+                    "draft"
+                  ]
+                },
+                "description": "**Permission:** `add_contract_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"payload\": {\n    \"fieldKey1\": \"value\",\n    \"amount\": 50000\n  },\n  \"vendorCode\": \"ACME\",\n  \"departmentCode\": \"ENG\",\n  \"attachments\": [\n    {\n      \"fileKey\": \"submissions/MSADocument/file.pdf\",\n      \"kind\": \"msa\",\n      \"fieldKey\": \"msaDoc\",\n      \"originalFileName\": \"msa.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"sizeBytes\": 1024\n    }\n  ],\n  \"requestorName\": \"Jane Doe\",\n  \"requestorEmail\": \"jane@example.com\",\n  \"contractStartDate\": \"2026-01-01\",\n  \"contractEndDate\": \"2027-01-01\",\n  \"contractValue\": {\n    \"amount\": \"50000\",\n    \"currency\": \"USD\"\n  },\n  \"msaDocumentsNeeded\": \"no\",\n  \"msaDocument\": [\n    {\n      \"path\": \"submissions/MSADocument/msa.pdf\",\n      \"name\": \"msa.pdf\",\n      \"size\": 1024,\n      \"type\": \"application/pdf\"\n    }\n  ],\n  \"signatureFormat\": \"digital\",\n  \"primaryName\": \"John Signer\",\n  \"primaryEmail\": \"john@counterparty.com\",\n  \"secondaryName\": \"Jane Witness\",\n  \"secondaryEmail\": \"jane@counterparty.com\",\n  \"parentContractId\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Presign Upload",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions/presign-upload",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions",
+                    "presign-upload"
+                  ]
+                },
+                "description": "**Permission:** `add_contract_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"filename\": \"attachment.pdf\",\n  \"contentType\": \"application/pdf\",\n  \"folder\": \"MSADocument\",\n  \"pdfOnly\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Submit New",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions"
+                  ]
+                },
+                "description": "**Permission:** `add_contract_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"payload\": {\n    \"fieldKey1\": \"value\",\n    \"amount\": 50000\n  },\n  \"vendorCode\": \"ACME\",\n  \"departmentCode\": \"ENG\",\n  \"attachments\": [\n    {\n      \"fileKey\": \"submissions/MSADocument/file.pdf\",\n      \"kind\": \"msa\",\n      \"fieldKey\": \"msaDoc\",\n      \"originalFileName\": \"msa.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"sizeBytes\": 1024\n    }\n  ],\n  \"requestorName\": \"Jane Doe\",\n  \"requestorEmail\": \"jane@example.com\",\n  \"contractStartDate\": \"2026-01-01\",\n  \"contractEndDate\": \"2027-01-01\",\n  \"contractValue\": {\n    \"amount\": \"50000\",\n    \"currency\": \"USD\"\n  },\n  \"msaDocumentsNeeded\": \"no\",\n  \"msaDocument\": [\n    {\n      \"path\": \"submissions/MSADocument/msa.pdf\",\n      \"name\": \"msa.pdf\",\n      \"size\": 1024,\n      \"type\": \"application/pdf\"\n    }\n  ],\n  \"signatureFormat\": \"digital\",\n  \"primaryName\": \"John Signer\",\n  \"primaryEmail\": \"john@counterparty.com\",\n  \"secondaryName\": \"Jane Witness\",\n  \"secondaryEmail\": \"jane@counterparty.com\",\n  \"parentContractId\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Submit Draft",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions/{{id}}/submit",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions",
+                    "{{id}}",
+                    "submit"
+                  ]
+                },
+                "description": "**Permission:** `add_contract_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"payload\": {\n    \"fieldKey1\": \"value\",\n    \"amount\": 50000\n  },\n  \"vendorCode\": \"ACME\",\n  \"departmentCode\": \"ENG\",\n  \"attachments\": [\n    {\n      \"fileKey\": \"submissions/MSADocument/file.pdf\",\n      \"kind\": \"msa\",\n      \"fieldKey\": \"msaDoc\",\n      \"originalFileName\": \"msa.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"sizeBytes\": 1024\n    }\n  ],\n  \"requestorName\": \"Jane Doe\",\n  \"requestorEmail\": \"jane@example.com\",\n  \"contractStartDate\": \"2026-01-01\",\n  \"contractEndDate\": \"2027-01-01\",\n  \"contractValue\": {\n    \"amount\": \"50000\",\n    \"currency\": \"USD\"\n  },\n  \"msaDocumentsNeeded\": \"no\",\n  \"msaDocument\": [\n    {\n      \"path\": \"submissions/MSADocument/msa.pdf\",\n      \"name\": \"msa.pdf\",\n      \"size\": 1024,\n      \"type\": \"application/pdf\"\n    }\n  ],\n  \"signatureFormat\": \"digital\",\n  \"primaryName\": \"John Signer\",\n  \"primaryEmail\": \"john@counterparty.com\",\n  \"secondaryName\": \"Jane Witness\",\n  \"secondaryEmail\": \"jane@counterparty.com\",\n  \"parentContractId\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Draft",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions/{{id}}/draft",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions",
+                    "{{id}}",
+                    "draft"
+                  ]
+                },
+                "description": "**Permission:** `add_contract_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"payload\": {\n    \"fieldKey1\": \"value\",\n    \"amount\": 50000\n  },\n  \"vendorCode\": \"ACME\",\n  \"departmentCode\": \"ENG\",\n  \"attachments\": [\n    {\n      \"fileKey\": \"submissions/MSADocument/file.pdf\",\n      \"kind\": \"msa\",\n      \"fieldKey\": \"msaDoc\",\n      \"originalFileName\": \"msa.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"sizeBytes\": 1024\n    }\n  ],\n  \"requestorName\": \"Jane Doe\",\n  \"requestorEmail\": \"jane@example.com\",\n  \"contractStartDate\": \"2026-01-01\",\n  \"contractEndDate\": \"2027-01-01\",\n  \"contractValue\": {\n    \"amount\": \"50000\",\n    \"currency\": \"USD\"\n  },\n  \"msaDocumentsNeeded\": \"no\",\n  \"msaDocument\": [\n    {\n      \"path\": \"submissions/MSADocument/msa.pdf\",\n      \"name\": \"msa.pdf\",\n      \"size\": 1024,\n      \"type\": \"application/pdf\"\n    }\n  ],\n  \"signatureFormat\": \"digital\",\n  \"primaryName\": \"John Signer\",\n  \"primaryEmail\": \"john@counterparty.com\",\n  \"secondaryName\": \"Jane Witness\",\n  \"secondaryEmail\": \"jane@counterparty.com\",\n  \"parentContractId\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update (Refer-back)",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_contract_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"payload\": {\n    \"fieldKey1\": \"value\",\n    \"amount\": 50000\n  },\n  \"vendorCode\": \"ACME\",\n  \"departmentCode\": \"ENG\",\n  \"attachments\": [\n    {\n      \"fileKey\": \"submissions/MSADocument/file.pdf\",\n      \"kind\": \"msa\",\n      \"fieldKey\": \"msaDoc\",\n      \"originalFileName\": \"msa.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"sizeBytes\": 1024\n    }\n  ],\n  \"requestorName\": \"Jane Doe\",\n  \"requestorEmail\": \"jane@example.com\",\n  \"contractStartDate\": \"2026-01-01\",\n  \"contractEndDate\": \"2027-01-01\",\n  \"contractValue\": {\n    \"amount\": \"50000\",\n    \"currency\": \"USD\"\n  },\n  \"msaDocumentsNeeded\": \"no\",\n  \"msaDocument\": [\n    {\n      \"path\": \"submissions/MSADocument/msa.pdf\",\n      \"name\": \"msa.pdf\",\n      \"size\": 1024,\n      \"type\": \"application/pdf\"\n    }\n  ],\n  \"signatureFormat\": \"digital\",\n  \"primaryName\": \"John Signer\",\n  \"primaryEmail\": \"john@counterparty.com\",\n  \"secondaryName\": \"Jane Witness\",\n  \"secondaryEmail\": \"jane@counterparty.com\",\n  \"parentContractId\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Get Form Submission",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_contract_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Delete Draft/Rejected",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-submissions/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-submissions",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `add_contract_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Form Detail",
+          "item": [
+            {
+              "name": "List Form Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-detail/list?tabType=view_contract_my_request_tab",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-detail",
+                    "list"
+                  ],
+                  "query": [
+                    {
+                      "key": "tabType",
+                      "value": "view_contract_my_request_tab",
+                      "description": "Tab component code"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Form Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-detail/{{id}}?tabType=view_contract_my_request_tab",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-detail",
+                    "{{id}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "tabType",
+                      "value": "view_contract_my_request_tab",
+                      "description": "Tab component code"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "AI Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-detail/{{id}}/ai-summary?tabType=view_contract_my_request_tab",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-detail",
+                    "{{id}}",
+                    "ai-summary"
+                  ],
+                  "query": [
+                    {
+                      "key": "tabType",
+                      "value": "view_contract_my_request_tab",
+                      "description": "Tab component code"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Confirm Signed Document",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-detail/{{id}}/confirm-signed-document",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-detail",
+                    "{{id}}",
+                    "confirm-signed-document"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileKey\": \"submissions/Signed/signed.pdf\",\n  \"originalFileName\": \"signed.pdf\",\n  \"contentType\": \"application/pdf\",\n  \"sizeBytes\": 2048\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Form Actions",
+          "item": [
+            {
+              "name": "Perform Action (approve/reject/referBack)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-actions",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-actions"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"action\": \"approve\",\n  \"formId\": \"{{formId}}\",\n  \"comments\": \"Looks good\",\n  \"witnessName\": null,\n  \"witnessEmail\": null,\n  \"questionnaire\": [\n    {\n      \"formTemplateId\": \"{{formTemplateId}}\",\n      \"fieldId\": \"f1\",\n      \"value\": \"yes\",\n      \"optionValueRef\": null\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Resend E-Sign",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-actions/resend-esign",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-actions",
+                    "resend-esign"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formId\": \"{{formId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Restart Workflow",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-actions/restart-workflow",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-actions",
+                    "restart-workflow"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formId\": \"{{formId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Retrigger Counterparty Sign",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/form-actions/retrigger-counterparty-sign",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "form-actions",
+                    "retrigger-counterparty-sign"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"formId\": \"{{formId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Workflow Setups",
+          "item": [
+            {
+              "name": "List Workflow Setups",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/workflow-setups?page=1&limit=9",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "workflow-setups"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "draft | published | inactive",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "9",
+                      "description": "Page size (default: 9, max: 100)"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Workflow Setup",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/workflow-setups",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "workflow-setups"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Standard Contract Approval\",\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"description\": null,\n  \"status\": \"draft\",\n  \"levels\": [\n    {\n      \"name\": \"Manager Approval\",\n      \"levelOrder\": 1,\n      \"roleId\": \"{{roleId}}\",\n      \"roleCode\": \"APPROVER\",\n      \"approverType\": \"role\",\n      \"businessLogicEnabled\": false,\n      \"conditionMatch\": \"all\",\n      \"delegationApproval\": false,\n      \"conditions\": [\n        {\n          \"formTemplateFieldId\": \"f1\",\n          \"operatorType\": \"eq\",\n          \"fieldValueText\": \"high\"\n        }\n      ],\n      \"options\": {\n        \"slaEnabled\": true,\n        \"slaDuration\": 2,\n        \"slaUnit\": \"days\",\n        \"esignEnabled\": true,\n        \"witnessEsignRequired\": false\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Get Workflow Setup",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/workflow-setups/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "workflow-setups",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Update Workflow Setup",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/workflow-setups/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "workflow-setups",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Standard Contract Approval\",\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"description\": null,\n  \"status\": \"draft\",\n  \"levels\": [\n    {\n      \"name\": \"Manager Approval\",\n      \"levelOrder\": 1,\n      \"roleId\": \"{{roleId}}\",\n      \"roleCode\": \"APPROVER\",\n      \"approverType\": \"role\",\n      \"businessLogicEnabled\": false,\n      \"conditionMatch\": \"all\",\n      \"delegationApproval\": false,\n      \"conditions\": [\n        {\n          \"formTemplateFieldId\": \"f1\",\n          \"operatorType\": \"eq\",\n          \"fieldValueText\": \"high\"\n        }\n      ],\n      \"options\": {\n        \"slaEnabled\": true,\n        \"slaDuration\": 2,\n        \"slaUnit\": \"days\",\n        \"esignEnabled\": true,\n        \"witnessEsignRequired\": false\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Publish New Version",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/workflow-setups/{{id}}/versions",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "workflow-setups",
+                    "{{id}}",
+                    "versions"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Standard Contract Approval\",\n  \"formTemplateId\": \"{{formTemplateId}}\",\n  \"description\": null,\n  \"status\": \"published\",\n  \"levels\": [\n    {\n      \"name\": \"Manager Approval\",\n      \"levelOrder\": 1,\n      \"roleId\": \"{{roleId}}\",\n      \"roleCode\": \"APPROVER\",\n      \"approverType\": \"role\",\n      \"businessLogicEnabled\": false,\n      \"conditionMatch\": \"all\",\n      \"delegationApproval\": false,\n      \"conditions\": [\n        {\n          \"formTemplateFieldId\": \"f1\",\n          \"operatorType\": \"eq\",\n          \"fieldValueText\": \"high\"\n        }\n      ],\n      \"options\": {\n        \"slaEnabled\": true,\n        \"slaDuration\": 2,\n        \"slaUnit\": \"days\",\n        \"esignEnabled\": true,\n        \"witnessEsignRequired\": false\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Workflow Setup",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/workflow-setups/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "workflow-setups",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Contract Repository",
+          "item": [
+            {
+              "name": "List Contracts",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/contract-management/contract-repository?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "contract-management",
+                    "contract-repository"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departmentId",
+                      "value": "",
+                      "description": "Filter by department ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "roleId",
+                      "value": "",
+                      "description": "Filter by role ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "featureId",
+                      "value": "",
+                      "description": "Filter by feature ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "active | expired | suspended | cancelled | closed | renewal",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_contract_repository_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Contract Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/contract-management/contract-repository/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "contract-management",
+                    "contract-repository",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detail_contract_repository_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Change Status",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/contract-management/contract-repository/{{id}}/status",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "contract-management",
+                    "contract-repository",
+                    "{{id}}",
+                    "status"
+                  ]
+                },
+                "description": "**Permission:** `detail_contract_repository_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"closed\",\n  \"comments\": \"Contract fulfilled\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vendors",
+          "item": [
+            {
+              "name": "List Vendors",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendors?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departmentId",
+                      "value": "",
+                      "description": "Filter by department ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "roleId",
+                      "value": "",
+                      "description": "Filter by role ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "featureId",
+                      "value": "",
+                      "description": "Filter by feature ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "countryId",
+                      "value": "",
+                      "description": "Filter by country ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "organisationType",
+                      "value": "",
+                      "description": "Filter by organisation type",
+                      "disabled": true
+                    },
+                    {
+                      "key": "industry",
+                      "value": "",
+                      "description": "Filter by industry",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_vendor_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Vendor",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendors/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `view_vendor_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Vendor",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendors",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors"
+                  ]
+                },
+                "description": "**Permission:** `add_vendor_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"organisationName\": \"Acme Corp\",\n  \"organisationCode\": \"ACME\",\n  \"legalName\": \"Acme Corporation Ltd\",\n  \"tradeName\": null,\n  \"organisationType\": null,\n  \"industry\": null,\n  \"description\": null,\n  \"logoUrl\": null,\n  \"email\": \"contact@acme.com\",\n  \"phone\": \"+15551234567\",\n  \"contactPersonName\": null,\n  \"alternatePhone\": null,\n  \"fax\": null,\n  \"websiteUrl\": null,\n  \"linkedinUrl\": null,\n  \"addressLine1\": null,\n  \"addressLine2\": null,\n  \"landmark\": null,\n  \"zipCode\": null,\n  \"countryId\": \"{{countryId}}\",\n  \"stateId\": \"{{stateId}}\",\n  \"cityId\": \"{{cityId}}\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Vendor",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendors/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `add_vendor_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"organisationName\": \"Acme Corp Updated\",\n  \"email\": \"updated@acme.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Vendor",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendors/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `add_vendor_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Reactivate Vendor",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendors/{{id}}/reactivate",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendors",
+                    "{{id}}",
+                    "reactivate"
+                  ]
+                },
+                "description": "**Permission:** `add_vendor_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vendor Sentiment",
+          "item": [
+            {
+              "name": "Sentiment Dashboard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendor-sentiment/dashboard",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendor-sentiment",
+                    "dashboard"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Run Analysis",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/vendor-sentiment/analyze",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "vendor-sentiment",
+                    "analyze"
+                  ]
+                },
+                "description": "No request body\n\n**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Connectors",
+          "item": [
+            {
+              "name": "List Categories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/connectors/categories",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "connectors",
+                    "categories"
+                  ]
+                },
+                "description": "**Permission:** `view_connectors_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "List Connector Types",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/connectors/types",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "connectors",
+                    "types"
+                  ]
+                },
+                "description": "**Permission:** `view_connectors_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "List Connectors",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/connectors?page=1&limit=20",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "connectors"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category",
+                      "value": "",
+                      "description": "Filter by category",
+                      "disabled": true
+                    },
+                    {
+                      "key": "connectorType",
+                      "value": "",
+                      "description": "Filter by connector type",
+                      "disabled": true
+                    },
+                    {
+                      "key": "active",
+                      "value": "",
+                      "description": "true | false",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_connectors_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Connector",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/connectors/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "connectors",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_connectors_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Connector",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/connectors",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "connectors"
+                  ]
+                },
+                "description": "**Permission:** `add_connectors_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Production S3\",\n  \"category\": \"storage\",\n  \"connectorType\": \"s3\",\n  \"description\": \"Main bucket\",\n  \"config\": {\n    \"bucket\": \"my-bucket\",\n    \"region\": \"us-east-1\"\n  },\n  \"isDefault\": false,\n  \"active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Connector",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/connectors/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "connectors",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_connectors_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Connector\",\n  \"description\": \"Updated description\",\n  \"config\": {\n    \"bucket\": \"my-bucket\",\n    \"region\": \"us-east-1\"\n  },\n  \"active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Connector",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/connectors/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "connectors",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_connectors_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dropdowns",
+          "item": [
+            {
+              "name": "Users",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/users",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "users"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Users With Approve Permission",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/users-with-approve-permission",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "users-with-approve-permission"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Departments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/departments",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "departments"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Vendors",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/vendors",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "vendors"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Roles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/roles",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "roles"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Form Types",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/form-types",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "form-types"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Templates",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/templates?form_type=%7B%7BformTypeId%7D%7D",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "templates"
+                  ],
+                  "query": [
+                    {
+                      "key": "form_type",
+                      "value": "{{formTypeId}}",
+                      "description": "Required. Form type ID"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Countries",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/countries",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "countries"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "States",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/states?country_id=%7B%7BcountryId%7D%7D",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "states"
+                  ],
+                  "query": [
+                    {
+                      "key": "country_id",
+                      "value": "{{countryId}}",
+                      "description": "Required. Country ID"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Cities",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/drop-down/cities?state_id=%7B%7BstateId%7D%7D",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "drop-down",
+                    "cities"
+                  ],
+                  "query": [
+                    {
+                      "key": "state_id",
+                      "value": "{{stateId}}",
+                      "description": "Required. State ID"
+                    },
+                    {
+                      "key": "country_id",
+                      "value": "{{countryId}}",
+                      "description": "Optional. Country ID",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Notifications",
+          "item": [
+            {
+              "name": "List Notifications",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notifications?unreadOnly=true",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications"
+                  ],
+                  "query": [
+                    {
+                      "key": "unreadOnly",
+                      "value": "true",
+                      "description": "Filter unread only (true | false)"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Preferences",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notifications/preferences",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "preferences"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Mark Read",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notifications/{{id}}/read",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "{{id}}",
+                    "read"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Update Preference",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notifications/preferences/{{channel}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "preferences",
+                    "{{channel}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"enabled\": true,\n  \"eventType\": \"contract_submitted\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Test Invite (Dev)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notifications/test-invite",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "test-invite"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Test Email (Dev)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notifications/test-email",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "test-email"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"to\": \"test@example.com\",\n  \"subject\": \"Test\",\n  \"body\": \"Hello\",\n  \"from\": \"noreply@example.com\",\n  \"cc\": \"manager@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Notification Templates",
+          "item": [
+            {
+              "name": "Create Template",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notification-template",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notification-template"
+                  ]
+                },
+                "description": "**Permission:** `add_notification_builder_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Contract Submitted\",\n  \"typeId\": \"{{notificationTypeId}}\",\n  \"subject\": \"New contract\",\n  \"message\": \"A contract was submitted\",\n  \"triggerType\": \"contract_submitted\",\n  \"active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "List Templates",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notification-template/list?page=1&limit=20",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notification-template",
+                    "list"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortDirection",
+                      "value": "desc",
+                      "description": "asc | desc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "typeId",
+                      "value": "",
+                      "description": "Filter by type ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "active",
+                      "value": "",
+                      "description": "Filter by active status",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_notification_builder_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Template Details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notification-template/details/{{notificationTemplateId}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notification-template",
+                    "details",
+                    "{{notificationTemplateId}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_notification_builder_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Update Template",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notification-template/{{notificationTemplateId}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notification-template",
+                    "{{notificationTemplateId}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_notification_builder_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Template\",\n  \"subject\": \"Updated subject\",\n  \"message\": \"Updated message\",\n  \"active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Template",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notification-template/{{notificationTemplateId}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notification-template",
+                    "{{notificationTemplateId}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_notification_builder_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Template Type Dropdown",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/notification-template-type/dropdown",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notification-template-type",
+                    "dropdown"
+                  ],
+                  "query": [
+                    {
+                      "key": "excludeUsed",
+                      "value": "",
+                      "description": "Exclude already-used types",
+                      "disabled": true
+                    },
+                    {
+                      "key": "keepTypeId",
+                      "value": "",
+                      "description": "Keep this type ID in list",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_notification_builder_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "User Management - Users",
+          "item": [
+            {
+              "name": "List Users",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/users?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departmentId",
+                      "value": "",
+                      "description": "Filter by department ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "roleId",
+                      "value": "",
+                      "description": "Filter by role ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "featureId",
+                      "value": "",
+                      "description": "Filter by feature ID",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_user_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "User Options",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/users/options?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "users",
+                    "options"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departmentId",
+                      "value": "",
+                      "description": "Filter by department ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "roleId",
+                      "value": "",
+                      "description": "Filter by role ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "featureId",
+                      "value": "",
+                      "description": "Filter by feature ID",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_user_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get User",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/users/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "users",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_user_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create User",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/users",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "users"
+                  ]
+                },
+                "description": "**Permission:** `add_user_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"employeeId\": \"E001\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"+15551234567\",\n  \"primaryManagerId\": \"\",\n  \"secondaryManagerId\": null,\n  \"assignments\": [\n    {\n      \"departmentId\": \"{{departmentId}}\",\n      \"roleIds\": [\n        \"{{roleId}}\"\n      ],\n      \"effectiveFrom\": \"2026-01-01\",\n      \"effectiveTo\": null\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update User",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/users/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "users",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_user_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Updated\",\n  \"lastName\": \"User\",\n  \"phone\": \"+15559876543\",\n  \"primaryManagerId\": null,\n  \"secondaryManagerId\": null,\n  \"assignments\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Validate User Import",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/users/import/validate",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "users",
+                    "import",
+                    "validate"
+                  ]
+                },
+                "description": "**Permission:** `add_user_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"firstName\": \"Jane\",\n      \"lastName\": \"Doe\",\n      \"email\": \"jane@example.com\",\n      \"phone\": \"+1\",\n      \"employeeId\": \"E001\",\n      \"departmentCode\": \"ENG\",\n      \"roleCodes\": [\n        \"APPROVER\"\n      ],\n      \"primaryManagerEmail\": \"boss@example.com\",\n      \"secondaryManagerEmail\": null\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Import Users",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/users/import",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "users",
+                    "import"
+                  ]
+                },
+                "description": "**Permission:** `add_user_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"firstName\": \"Jane\",\n      \"lastName\": \"Doe\",\n      \"email\": \"jane@example.com\",\n      \"phone\": \"+1\",\n      \"employeeId\": \"E001\",\n      \"departmentCode\": \"ENG\",\n      \"roleCodes\": [\n        \"APPROVER\"\n      ],\n      \"primaryManagerEmail\": \"boss@example.com\",\n      \"secondaryManagerEmail\": null\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "User Management - Roles",
+          "item": [
+            {
+              "name": "List Roles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/roles?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "roles"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departmentId",
+                      "value": "",
+                      "description": "Filter by department ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "roleId",
+                      "value": "",
+                      "description": "Filter by role ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "featureId",
+                      "value": "",
+                      "description": "Filter by feature ID",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_roles_tab`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Role",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/roles/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "roles",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_roles_page`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Role",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/roles",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "roles"
+                  ]
+                },
+                "description": "**Permission:** `add_roles_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"New Role\",\n  \"description\": \"Role description\",\n  \"status\": \"active\",\n  \"permissionIds\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Role",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/roles/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "roles",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_roles_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Role\",\n  \"description\": \"Updated description\",\n  \"permissionIds\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Validate Role Import",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/roles/import/validate",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "roles",
+                    "import",
+                    "validate"
+                  ]
+                },
+                "description": "**Permission:** `add_roles_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"name\": \"Approver\",\n      \"description\": \"Can approve contracts\",\n      \"permissionPreset\": \"approver\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Import Roles",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/roles/import",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "roles",
+                    "import"
+                  ]
+                },
+                "description": "**Permission:** `add_roles_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"name\": \"Approver\",\n      \"description\": \"Can approve contracts\",\n      \"permissionPreset\": \"approver\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "User Management - Departments",
+          "item": [
+            {
+              "name": "List Departments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/departments?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "departments"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departmentId",
+                      "value": "",
+                      "description": "Filter by department ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "roleId",
+                      "value": "",
+                      "description": "Filter by role ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "featureId",
+                      "value": "",
+                      "description": "Filter by feature ID",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_department_tab`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Department",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/departments",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "departments"
+                  ]
+                },
+                "description": "**Permission:** `add_department_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Engineering\",\n  \"description\": \"Engineering department\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Department",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/departments/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "departments",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `detailed_department_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Engineering Updated\",\n  \"description\": \"Updated description\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Validate Department Import",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/departments/import/validate",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "departments",
+                    "import",
+                    "validate"
+                  ]
+                },
+                "description": "**Permission:** `add_department_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"name\": \"Engineering\",\n      \"description\": \"Engineering department\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Import Departments",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/departments/import",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "departments",
+                    "import"
+                  ]
+                },
+                "description": "**Permission:** `add_department_page`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"name\": \"Engineering\",\n      \"description\": \"Engineering department\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "User Management - Permissions",
+          "item": [
+            {
+              "name": "List Permissions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/permissions?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "permissions"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_permission_tab`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Permission",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/permissions",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "permissions"
+                  ]
+                },
+                "description": "**Permission:** `view_permission_tab`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Custom Permission\",\n  \"moduleId\": \"{{moduleId}}\",\n  \"type\": \"page\",\n  \"description\": \"Custom permission\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Permission",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/permissions/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "permissions",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `view_permission_tab`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Permission\",\n  \"description\": \"Updated description\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "User Management - Modules",
+          "item": [
+            {
+              "name": "List Modules",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/modules?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "modules"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "moduleId",
+                      "value": "",
+                      "description": "Filter by module ID",
+                      "disabled": true
+                    },
+                    {
+                      "key": "featureId",
+                      "value": "",
+                      "description": "Filter by feature ID",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_modules_tab`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Module",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/modules",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "modules"
+                  ]
+                },
+                "description": "**Permission:** `view_modules_tab`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"New Module\",\n  \"code\": \"new_module\",\n  \"featureId\": \"{{featureId}}\",\n  \"description\": \"Module description\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Module",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/modules/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "modules",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `view_modules_tab`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Module\",\n  \"description\": \"Updated description\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "User Management - Features",
+          "item": [
+            {
+              "name": "List Features",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/features?page=1&pageSize=12&sortOrder=desc",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "features"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "12",
+                      "description": "Page size (default: 12, max: 100)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortOrder",
+                      "value": "desc",
+                      "description": "Sort order: asc | desc (default: desc)"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Filter by status",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Permission:** `view_feature_table`\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Feature",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/features",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "features"
+                  ]
+                },
+                "description": "**Permission:** `view_feature_table`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"New Feature\",\n  \"description\": \"Feature description\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Feature",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/user-management/features/{{id}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "user-management",
+                    "features",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Permission:** `view_feature_table`\n\n**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Feature\",\n  \"description\": \"Updated description\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "DocuSeal / E-Sign",
+          "item": [
+            {
+              "name": "Initiate Level Signing",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/initiate-level",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "initiate-level"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"contractSubmissionId\": \"{{formId}}\",\n  \"workflowRunId\": \"{{formId}}\",\n  \"workflowApprovalLevelId\": null,\n  \"levelKey\": \"level1\",\n  \"stepName\": \"Manager Approval\",\n  \"stepOrder\": 1,\n  \"requiresWitness\": true,\n  \"approver\": {\n    \"name\": \"Approver Name\",\n    \"email\": \"approver@example.com\"\n  },\n  \"witness\": {\n    \"name\": \"Witness Name\",\n    \"email\": \"witness@example.com\"\n  },\n  \"callbackUrl\": \"{{clientApiBaseUrl}}/api/docuseal/callback\",\n  \"callbackSecret\": \"\",\n  \"contractTitle\": \"Contract ABC\",\n  \"createdBy\": \"\",\n  \"requestorEmail\": \"requestor@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Initiate Final Countersignature",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/initiate-final",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "initiate-final"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"contractSubmissionId\": \"{{formId}}\",\n  \"primary\": {\n    \"name\": \"Primary Signer\",\n    \"email\": \"primary@example.com\"\n  },\n  \"secondary\": {\n    \"name\": \"Secondary Signer\",\n    \"email\": \"secondary@example.com\"\n  },\n  \"mode\": \"automatic\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Restart Signing",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/restart",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "restart"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"workflowRunId\": \"{{workflowRunId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Resend Current Signer",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}/resend-current-signer",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}",
+                    "resend-current-signer"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Workflow Callback",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Docuseal-Signature",
+                    "value": "{{docusealSignature}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/callback",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "callback"
+                  ]
+                },
+                "description": "**Auth:** DocuSeal HMAC signature",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"event\": \"level.completed\",\n  \"workflowRunId\": \"{{workflowRunId}}\",\n  \"contractSignatureId\": \"\",\n  \"attemptNumber\": 1,\n  \"overallStatus\": \"InProgress\",\n  \"block\": \"level\",\n  \"levelKey\": \"level1\",\n  \"role\": \"approver\",\n  \"timestamp\": \"2026-08-10T12:00:00.000Z\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "DocuSeal Webhook",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Docuseal-Signature",
+                    "value": "{{docusealSignature}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/webhooks",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "webhooks"
+                  ]
+                },
+                "description": "**Auth:** DocuSeal HMAC signature",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"event_type\": \"submission.completed\",\n  \"timestamp\": \"2026-08-10T12:00:00.000Z\",\n  \"data\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Resolve Signing Session",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/esign/{{token}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "esign",
+                    "{{token}}"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Open DocuSeal UI",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/esign/{{token}}/open",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "esign",
+                    "{{token}}",
+                    "open"
+                  ]
+                },
+                "description": "Redirects to DocuSeal\n\n**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Get Attempt State",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Attempt History",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}/history",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}",
+                    "history"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Resend All Invites",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}/resend",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}",
+                    "resend"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Resend Level Signer",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}/level/{{levelKey}}/resend/{{role}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}",
+                    "level",
+                    "{{levelKey}}",
+                    "resend",
+                    "{{role}}"
+                  ]
+                },
+                "description": "role: approver | witness\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Resend Final Signer",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}/final/resend/{{role}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}",
+                    "final",
+                    "resend",
+                    "{{role}}"
+                  ]
+                },
+                "description": "role: primary | secondary\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Download Document (level)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}/document/{{block}}/{{levelKey}}/{{kind}}",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}",
+                    "document",
+                    "{{block}}",
+                    "{{levelKey}}",
+                    "{{kind}}"
+                  ]
+                },
+                "description": "block: level | final; kind: signed | auditLog\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Download Document",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/docuseal/by-run/{{workflowRunId}}/document/{{block}}/{{kind}}?levelKey=level1",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "docuseal",
+                    "by-run",
+                    "{{workflowRunId}}",
+                    "document",
+                    "{{block}}",
+                    "{{kind}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "levelKey",
+                      "value": "level1",
+                      "description": "Required when block=level"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cron Jobs",
+          "item": [
+            {
+              "name": "SLA Auto Approve",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-cron-secret",
+                    "value": "{{cronSecret}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/cron/sla-auto-approve",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "cron",
+                    "sla-auto-approve"
+                  ]
+                },
+                "description": "**Auth:** `x-cron-secret` header"
+              }
+            },
+            {
+              "name": "SLA Escalate",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-cron-secret",
+                    "value": "{{cronSecret}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/cron/sla-escalate",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "cron",
+                    "sla-escalate"
+                  ]
+                },
+                "description": "**Auth:** `x-cron-secret` header"
+              }
+            },
+            {
+              "name": "Expire Delegations",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-cron-secret",
+                    "value": "{{cronSecret}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/cron/delegate-mappings/expire",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "cron",
+                    "delegate-mappings",
+                    "expire"
+                  ]
+                },
+                "description": "**Auth:** `x-cron-secret` header"
+              }
+            },
+            {
+              "name": "Expire Contracts",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-cron-secret",
+                    "value": "{{cronSecret}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/cron/contract-repository/expire",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "cron",
+                    "contract-repository",
+                    "expire"
+                  ]
+                },
+                "description": "**Auth:** `x-cron-secret` header"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin / Dev",
+          "item": [
+            {
+              "name": "Flush CLM Data",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/admin/flush-clm-data",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "flush-clm-data"
+                  ]
+                },
+                "description": "Tenant admin only — truncates CLM transactional data\n\n**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Test Client (Dev)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{clientApiBaseUrl}}/api/test-client",
+                  "host": [
+                    "{{clientApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test-client"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin API",
+      "description": "Multi-tenant admin API — default port 3001",
+      "item": [
+        {
+          "name": "Health & Auth",
+          "item": [
+            {
+              "name": "Health Check",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/health",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "health"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Auth Metadata",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/auth-meta",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth-meta"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auth (Better Auth)",
+          "item": [
+            {
+              "name": "Sign In (Email)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/auth/sign-in/email",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "sign-in",
+                    "email"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Sign Up (Email)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/auth/sign-up/email",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "sign-up",
+                    "email"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\",\n  \"name\": \"Admin User\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Sign Out",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/auth/sign-out",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "sign-out"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Session",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/auth/get-session",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "get-session"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)"
+              }
+            },
+            {
+              "name": "Forget Password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/auth/forget-password",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "forget-password"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Reset Password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/auth/reset-password",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "reset-password"
+                  ]
+                },
+                "description": "**Auth:** Public (no session required)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"newPassword\": \"newpassword\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Clients (Tenants)",
+          "item": [
+            {
+              "name": "List Clients",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/clients",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "clients"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Client",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/clients/{{slug}}",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "clients",
+                    "{{slug}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Client",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/clients",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "clients"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"slug\": \"acme\",\n  \"name\": \"Acme Corp\",\n  \"region\": \"us-east-1\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Client",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/clients/{{slug}}",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "clients",
+                    "{{slug}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Acme Corp Updated\",\n  \"region\": \"us-west-2\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Client",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/clients/{{slug}}",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "clients",
+                    "{{slug}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stacks",
+          "item": [
+            {
+              "name": "List Stacks",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/stacks",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "stacks"
+                  ],
+                  "query": [
+                    {
+                      "key": "client",
+                      "value": "{{clientSlug}}",
+                      "description": "Filter by client slug",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Create Stack",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/stacks",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "stacks"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clientSlug\": \"{{clientSlug}}\",\n  \"applicationSlug\": \"client-web\",\n  \"stage\": \"dev\",\n  \"stackName\": \"acme-dev\",\n  \"apiUrl\": \"https://api.acme.dev\",\n  \"webUrl\": \"https://app.acme.dev\",\n  \"region\": \"us-east-1\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Stack",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/stacks/{{id}}",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "stacks",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stackName\": \"acme-dev-updated\",\n  \"apiUrl\": \"https://api.acme.dev\",\n  \"webUrl\": \"https://app.acme.dev\",\n  \"region\": \"us-east-1\",\n  \"status\": \"active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Stack",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/stacks/{{id}}",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "stacks",
+                    "{{id}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Feature Flags",
+          "item": [
+            {
+              "name": "List Feature Flags",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/feature-flags?client=%7B%7BclientSlug%7D%7D&application=client-web",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "feature-flags"
+                  ],
+                  "query": [
+                    {
+                      "key": "client",
+                      "value": "{{clientSlug}}",
+                      "description": "Required. Tenant slug"
+                    },
+                    {
+                      "key": "application",
+                      "value": "client-web",
+                      "description": "Required. Application slug"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Update Feature Flag",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/feature-flags/{{key}}?client=%7B%7BclientSlug%7D%7D&application=client-web",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "feature-flags",
+                    "{{key}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "client",
+                      "value": "{{clientSlug}}",
+                      "description": "Required. Tenant slug"
+                    },
+                    {
+                      "key": "application",
+                      "value": "client-web",
+                      "description": "Required. Application slug"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"value\": true,\n  \"enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Feature Flag",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/feature-flags/{{key}}?client=%7B%7BclientSlug%7D%7D&application=client-web",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "feature-flags",
+                    "{{key}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "client",
+                      "value": "{{clientSlug}}",
+                      "description": "Required. Tenant slug"
+                    },
+                    {
+                      "key": "application",
+                      "value": "client-web",
+                      "description": "Required. Application slug"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Metadata",
+          "item": [
+            {
+              "name": "List Metadata",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/metadata?client=%7B%7BclientSlug%7D%7D&application=client-web",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "metadata"
+                  ],
+                  "query": [
+                    {
+                      "key": "client",
+                      "value": "{{clientSlug}}",
+                      "description": "Required. Tenant slug"
+                    },
+                    {
+                      "key": "application",
+                      "value": "client-web",
+                      "description": "Required. Application slug"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Update Metadata",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/metadata/{{key}}?client=%7B%7BclientSlug%7D%7D&application=client-web",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "metadata",
+                    "{{key}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "client",
+                      "value": "{{clientSlug}}",
+                      "description": "Required. Tenant slug"
+                    },
+                    {
+                      "key": "application",
+                      "value": "client-web",
+                      "description": "Required. Application slug"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"value\": \"some-config-value\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Metadata",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/metadata/{{key}}?client=%7B%7BclientSlug%7D%7D&application=client-web",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "metadata",
+                    "{{key}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "client",
+                      "value": "{{clientSlug}}",
+                      "description": "Required. Tenant slug"
+                    },
+                    {
+                      "key": "application",
+                      "value": "client-web",
+                      "description": "Required. Application slug"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Notifications",
+          "item": [
+            {
+              "name": "List Notifications",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/notifications?unreadOnly=true",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications"
+                  ],
+                  "query": [
+                    {
+                      "key": "unreadOnly",
+                      "value": "true",
+                      "description": "Filter unread only (true | false)"
+                    }
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Mark Read",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/notifications/{{id}}/read",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "{{id}}",
+                    "read"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Get Preferences",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/notifications/preferences",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "preferences"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            },
+            {
+              "name": "Update Preference",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/notifications/preferences/{{channel}}",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "notifications",
+                    "preferences",
+                    "{{channel}}"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"enabled\": true,\n  \"eventType\": \"contract_submitted\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dev",
+          "item": [
+            {
+              "name": "Test Admin (Dev)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{adminApiBaseUrl}}/api/test-admin",
+                  "host": [
+                    "{{adminApiBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test-admin"
+                  ]
+                },
+                "description": "**Auth:** Session cookie (sign in first)"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

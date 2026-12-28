@@ -1,0 +1,44 @@
+{
+  "name": "@clm/scheduled-jobs-worker",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "scheduled-jobs-worker",
+    "tags": ["type:app", "scope:infra"],
+    "targets": {
+      "build-lambda": {
+        "dependsOn": ["^prisma-generate"],
+        "executor": "nx:run-commands",
+        "outputs": ["{workspaceRoot}/dist/apps/scheduled-jobs-worker-lambda"],
+        "options": {
+          "command": "webpack-cli build --config webpack.lambda.config.js",
+          "env": { "NODE_ENV": "production" },
+          "cwd": "apps/scheduled-jobs-worker"
+        }
+      },
+      "test": {
+        "options": { "passWithNoTests": true }
+      }
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-scheduler": "^3.1075.0",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@clm/admin-database": "workspace:*",
+    "@clm/client-database": "workspace:*",
+    "@clm/notification-core": "workspace:*",
+    "@clm/notification-channels": "workspace:*",
+    "@clm/notification-providers": "workspace:*",
+    "@clm/notification-templates": "workspace:*",
+    "@clm/notification-tenant": "workspace:*",
+    "@clm/workflow": "workspace:*",
+    "@clm/esign": "workspace:*",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.162"
+  }
+}

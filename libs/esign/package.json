@@ -1,0 +1,42 @@
+{
+  "name": "@clm/esign",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@clm/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./credentials": {
+      "@clm/source": "./src/credentials.ts",
+      "types": "./dist/credentials.d.ts",
+      "import": "./dist/credentials.js",
+      "default": "./dist/credentials.js"
+    }
+  },
+  "nx": {
+    "name": "esign",
+    "tags": ["type:lib", "scope:esign", "layer:domain"]
+  },
+  "dependencies": {
+    "@clm/client-database": "workspace:*",
+    "@clm/workflow": "workspace:*",
+    "@clm/notification-core": "workspace:*",
+    "@clm/notification-tenant": "workspace:*",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@thallesp/nestjs-better-auth": "^2.6.1",
+    "docusign-esign": "^8.5.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0"
+  }
+}

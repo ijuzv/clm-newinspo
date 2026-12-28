@@ -1,0 +1,460 @@
+{
+  "features": [
+    {
+      "id": "overview",
+      "name": "Overview",
+      "description": "Dashboards and summary metrics.",
+      "enabled": true,
+      "modules": [
+        {
+          "id": "dashboard",
+          "name": "Dashboard",
+          "description": "View overview dashboards and summary metrics.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_dashboad_page",
+              "name": "viewDashboadPage",
+              "description": "View dashboard page.",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "ai_insights",
+          "name": "AI Insights",
+          "description": "Access AI-generated recommendations and business insights.",
+          "enabled": false,
+          "permissions": [
+            {
+              "id": "view_ai_insights_page",
+              "name": "View AI Insights Page",
+              "description": "View AI insights",
+              "enabled": false
+            },
+            {
+              "id": "view_ask_ai_page",
+              "name": "View Ask AI Page",
+              "description": "Open AI Dashboard via Ask AI",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement",
+      "name": "Procurement",
+      "description": "Vendor, RFP, and proposal management.",
+      "enabled": true,
+      "modules": [
+        {
+          "id": "vendor_management",
+          "name": "Vendor Management",
+          "description": "Manage vendor registration, profiles, and lifecycle.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_vendor_page",
+              "name": "View Vendor Page",
+              "description": "View vendor records",
+              "enabled": true
+            },
+            {
+              "id": "add_vendor_page",
+              "name": "Add Vendor Page",
+              "description": "Create vendor records",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "vendor_feedbacks",
+          "name": "Vendor Feedbacks",
+          "description": "Manage vendor performance reviews and feedback.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_vendor_feedback_page",
+              "name": "View Vendor Feedback Page",
+              "description": "View vendor feedback",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "rfp_management",
+          "name": "RFP Management",
+          "description": "Create, manage, and track Request for Proposal (RFP) processes.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_rfp_page",
+              "name": "View RFP Page",
+              "description": "View RFP records",
+              "enabled": true
+            },
+            {
+              "id": "add_rfp_page",
+              "name": "Add RFP Page",
+              "description": "Create RFP records",
+              "enabled": false
+            },
+            {
+              "id": "view_all_tab",
+              "name": "View All Tab",
+              "description": "View all RFPs",
+              "enabled": true
+            },
+            {
+              "id": "view_open_tab",
+              "name": "View Open Tab",
+              "description": "View open RFPs",
+              "enabled": true
+            },
+            {
+              "id": "view_closed_tab",
+              "name": "View Closed Tab",
+              "description": "View closed RFPs",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "proposals",
+          "name": "Proposals",
+          "description": "Review, evaluate, and manage vendor proposals.",
+          "enabled": false,
+          "permissions": [
+            {
+              "id": "view_proposals_page",
+              "name": "View Proposals Page",
+              "description": "View proposal records",
+              "enabled": false
+            },
+            {
+              "id": "add_winner_page",
+              "name": "Add Winner Page",
+              "description": "Assign proposal winner",
+              "enabled": false
+            },
+            {
+              "id": "award_create_contract_page",
+              "name": "Award Create Contract Page",
+              "description": "Create awarded contract",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contract_lifecycle",
+      "name": "Contract Lifecycle",
+      "description": "Create, manage, approve, and track contracts.",
+      "enabled": true,
+      "modules": [
+        {
+          "id": "contracts",
+          "name": "Contracts",
+          "description": "Create, manage, approve, and track contract lifecycle activities.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_contract_page",
+              "name": "View Contract Page",
+              "description": "View contract records",
+              "enabled": true
+            },
+            {
+              "id": "add_contract_page",
+              "name": "Add Contract Page",
+              "description": "Create contract records",
+              "enabled": true
+            },
+            {
+              "id": "detailed_contract_page",
+              "name": "Detailed Contract Page",
+              "description": "View contract details",
+              "enabled": true
+            },
+            {
+              "id": "view_contract_my_request_tab",
+              "name": "View Contract My Request Tab",
+              "description": "View my requests",
+              "enabled": true
+            },
+            {
+              "id": "view_contract_team_request_tab",
+              "name": "View Contract Team Request Tab",
+              "description": "View team requests",
+              "enabled": false
+            },
+            {
+              "id": "view_contract_approve_list_tab",
+              "name": "View Contract Approve List Tab",
+              "description": "View pending approvals",
+              "enabled": true
+            },
+            {
+              "id": "view_contract_approved_list_tab",
+              "name": "View Contract Approved List Tab",
+              "description": "View approved contracts",
+              "enabled": true
+            },
+            {
+              "id": "view_contract_esign_initiated_tab",
+              "name": "View Contract Esign Initiated Tab",
+              "description": "View e-sign status",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "description": "Purchase orders and contract finance.",
+      "enabled": true,
+      "modules": [
+        {
+          "id": "purchase_orders",
+          "name": "Purchase Orders",
+          "description": "Create and manage purchase orders for procurement.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_purchase_page",
+              "name": "View Purchase Page",
+              "description": "View purchase orders",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "contract_finance",
+          "name": "Contract Finance",
+          "description": "Manage contract-related financial information and payments.",
+          "enabled": false,
+          "permissions": [
+            {
+              "id": "view_contract_finance_page",
+              "name": "View Contract Page",
+              "description": "View contract finance",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "description": "Builders and user access administration.",
+      "enabled": true,
+      "modules": [
+        {
+          "id": "form_builder",
+          "name": "Form Builder",
+          "description": "Design and manage dynamic forms used across the application.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_form_builder_page",
+              "name": "View Form Builder Page",
+              "description": "View forms",
+              "enabled": true
+            },
+            {
+              "id": "add_form_builder_page",
+              "name": "Add Form Builder Page",
+              "description": "Create forms",
+              "enabled": true
+            },
+            {
+              "id": "detailed_form_builder_page",
+              "name": "Detailed Form Builder Page",
+              "description": "View form details",
+              "enabled": true
+            },
+            {
+              "id": "view_form_builder_published_tab",
+              "name": "View Form Builder Published Tab",
+              "description": "View published forms",
+              "enabled": true
+            },
+            {
+              "id": "view_form_builder_draft_tab",
+              "name": "View Form Builder Draft Tab",
+              "description": "View draft forms",
+              "enabled": true
+            },
+            {
+              "id": "view_form_builder_in_active_tab",
+              "name": "View Form Builder In Active Tab",
+              "description": "View inactive forms",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "workflow_builder",
+          "name": "Workflow Builder",
+          "description": "Design and manage approval workflows and business processes.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_workflow_builder_page",
+              "name": "View Workflow Builder Page",
+              "description": "View workflows",
+              "enabled": true
+            },
+            {
+              "id": "add_workflow_builder_page",
+              "name": "Add Workflow Builder Page",
+              "description": "Create workflows",
+              "enabled": false
+            },
+            {
+              "id": "detailed_workflow_builder_page",
+              "name": "Detailed Workflow Builder Page",
+              "description": "View workflow details",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "user_management",
+          "name": "User Management",
+          "description": "Manage users, roles, permissions, and access control.",
+          "enabled": true,
+          "permissions": [
+            {
+              "id": "view_user_page",
+              "name": "View User Page",
+              "description": "View user records",
+              "enabled": true
+            },
+            {
+              "id": "add_user_page",
+              "name": "Add User Page",
+              "description": "Create user records",
+              "enabled": true
+            },
+            {
+              "id": "delete_user_page",
+              "name": "Delete User Page",
+              "description": "Delete user records",
+              "enabled": false
+            },
+            {
+              "id": "detailed_user_page",
+              "name": "Detailed User Page",
+              "description": "View user details",
+              "enabled": true
+            },
+            {
+              "id": "view_user_tab",
+              "name": "View User Tab",
+              "description": "View users",
+              "enabled": true
+            },
+            {
+              "id": "view_department_tab",
+              "name": "View Department Tab",
+              "description": "View departments",
+              "enabled": true
+            },
+            {
+              "id": "add_department_page",
+              "name": "Add Department Page",
+              "description": "Create departments",
+              "enabled": false
+            },
+            {
+              "id": "delete_department_page",
+              "name": "Delete Department Page",
+              "description": "Delete departments",
+              "enabled": false
+            },
+            {
+              "id": "detailed_department_page",
+              "name": "Detailed Department Page",
+              "description": "View department details",
+              "enabled": true
+            },
+            {
+              "id": "view_roles_tab",
+              "name": "View Roles Tab",
+              "description": "View roles",
+              "enabled": true
+            },
+            {
+              "id": "add_roles_page",
+              "name": "Add Roles Page",
+              "description": "Create roles",
+              "enabled": false
+            },
+            {
+              "id": "delete_roles_page",
+              "name": "Delete Roles Page",
+              "description": "Delete roles",
+              "enabled": false
+            },
+            {
+              "id": "detailed_roles_page",
+              "name": "Detailed Roles Page",
+              "description": "View role details",
+              "enabled": true
+            },
+            {
+              "id": "view_feature_table",
+              "name": "View Feature Tab",
+              "description": "View features",
+              "enabled": true
+            },
+            {
+              "id": "view_modules_tab",
+              "name": "View Modules Tab",
+              "description": "View modules",
+              "enabled": true
+            },
+            {
+              "id": "view_permission_tab",
+              "name": "View Permission Tab",
+              "description": "View permissions",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "notification_builder",
+          "name": "Notification Builder",
+          "description": "Configure and manage system notifications and templates.",
+          "enabled": false,
+          "permissions": [
+            {
+              "id": "view_notification_builder_page",
+              "name": "View Notification Builder Page",
+              "description": "View notifications",
+              "enabled": false
+            },
+            {
+              "id": "add_notification_builder_page",
+              "name": "Add Notification Builder Page",
+              "description": "Create notifications",
+              "enabled": false
+            },
+            {
+              "id": "detailed_notification_builder_page",
+              "name": "Detailed Notification Builder Page",
+              "description": "View notification details",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

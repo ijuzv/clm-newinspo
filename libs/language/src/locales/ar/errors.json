@@ -1,0 +1,8 @@
+{
+  "loadControlPlaneTasks": "فشل تحميل مهام لوحة التحكم",
+  "loadClients": "فشل تحميل العملاء",
+  "loadTenants": "فشل تحميل المستأجرين",
+  "loadContracts": "فشل تحميل العقود",
+  "loadInsights": "فشل تحميل رؤى لوحة التحكم",
+  "loadNlq": "فشل معالجة سؤالك"
+}

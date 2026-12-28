@@ -1,0 +1,113 @@
+{
+  "trigger": "اسأل الذكاء الاصطناعي",
+  "title": "اسأل الذكاء الاصطناعي",
+  "subtitle": "اسأل عن العقود والموردين والموافقات ومؤشرات المحفظة.",
+  "close": "إغلاق اسأل الذكاء الاصطناعي",
+  "placementDock": "تثبيت بجانب الصفحة",
+  "placementFloat": "تعويم فوق الصفحة",
+  "back": "العودة إلى الأسئلة",
+  "inputPlaceholder": "اسأل عن العقود أو الموردين أو الموافقات…",
+  "addContext": "إضافة عقد أو مورد",
+  "addContextHint": "أضف عقداً أو مورداً لتقييد الإجابات",
+  "contextSearchPlaceholder": "ابحث عن عقود أو طلبات عروض أو عروض أو موردين…",
+  "contextHint": "اكتب للعثور على عقد أو طلب عروض أو عرض أو مورد.",
+  "contextLoading": "جارٍ البحث…",
+  "contextEmpty": "لا توجد نتائج.",
+  "contextLabel": "في السياق",
+  "removeContext": "إزالة من السياق",
+  "contextKind": {
+    "contract": "عقد",
+    "vendor": "مورد",
+    "proposal": "عرض",
+    "rfp": "طلب عروض"
+  },
+  "send": "إرسال",
+  "resizeHandle": "تغيير عرض اللوحة",
+  "chatEmptyHint": "اختر سؤالاً جاهزاً أو اكتب سؤالك. استخدم + لتقييد الإجابة بعقد أو مورد.",
+  "customChat": "سؤال مخصص",
+  "newChat": "محادثة جديدة",
+  "history": "السجل",
+  "historyEmpty": "ستظهر المحادثات السابقة هنا.",
+  "historyPinnedEmpty": "ستظهر المحادثات المثبتة هنا.",
+  "historyArchivedEmpty": "ستظهر المحادثات المؤرشفة هنا.",
+  "historyLoading": "جارٍ تحميل السجل…",
+  "historyDelete": "حذف",
+  "historyPin": "تثبيت",
+  "historyUnpin": "إلغاء التثبيت",
+  "historyArchive": "أرشفة",
+  "historyUnarchive": "إلغاء الأرشفة",
+  "historyShowArchived": "المحادثات المؤرشفة",
+  "historyShowActive": "المحادثات",
+  "historyBackToChats": "المحادثات",
+  "historyArchivedHeading": "المؤرشفة",
+  "historyRename": "إعادة تسمية",
+  "historyMore": "خيارات المحادثة",
+  "historyClear": "مسح السجل",
+  "historyClearConfirm": "حذف جميع المحادثات؟ ستختفي من السجل.",
+  "historyRecents": "الأخيرة",
+  "historyLoadMore": "المزيد…",
+  "historyPinnedHeading": "المثبتة",
+  "historyCount": "{{count}} محادثات",
+  "historyUntitled": "محادثة جديدة",
+  "expandFullPage": "فتح الصفحة الكاملة",
+  "collapseToPanel": "فتح اللوحة الجانبية",
+  "chatCancelled": "تم إلغاء طلب اسأل الذكاء الاصطناعي.",
+  "chatError": "حدث خطأ أثناء التواصل مع اسأل الذكاء الاصطناعي.",
+  "viz": {
+    "website": "الموقع",
+    "linkedin": "LinkedIn",
+    "logo": "الشعار",
+    "geo": "الموقع الجغرافي",
+    "industry": "القطاع",
+    "type": "النوع",
+    "vendorDataCompleteness": "اكتمال بيانات المورد",
+    "vendorsByIndustry": "الموردون حسب القطاع",
+    "contractsByStatusValue": "العقود حسب الحالة (القيمة)",
+    "activeVendors": "الموردون النشطون",
+    "inactiveVendors": "الموردون غير النشطين",
+    "contract": "العقد",
+    "vendor": "المورد",
+    "value": "القيمة",
+    "status": "الحالة"
+  },
+  "agents": {
+    "renewalRisk": {
+      "name": "مخاطر التجديد",
+      "description": "عقود المستودع التي تنتهي خلال الثلاثين يوماً القادمة.",
+      "prompt": "قدّم رؤى عن العقود التي تنتهي خلال الثلاثين يوماً القادمة."
+    },
+    "contractsAwaitingMe": {
+      "name": "عقود بانتظار موافقتي",
+      "description": "العقود التي تنتظر موافقتك.",
+      "prompt": "ما العقود التي تنتظر موافقتي؟"
+    },
+    "vendorSummary": {
+      "name": "ملخص الموردين",
+      "description": "نظرة على القطاعات ومحفظة الموردين.",
+      "prompt": "قدّم لي ملخصاً للموردين."
+    },
+    "proposalsAwaitingMe": {
+      "name": "عروض بانتظار موافقتي",
+      "description": "العروض التي ما زالت بانتظار الموافقة.",
+      "prompt": "أعطِ العروض المعلقة"
+    },
+    "proposalsAwarded": {
+      "name": "الترسية الأخيرة",
+      "description": "العروض التي تمت ترسيتها خلال آخر 30 يوماً.",
+      "prompt": "ما العروض التي تمت ترسيتها مؤخراً؟"
+    },
+    "rfpsAwaitingMe": {
+      "name": "طلبات العروض بانتظار موافقتي",
+      "description": "طلبات العروض التي تنتظر موافقتك.",
+      "prompt": "ما طلبات العروض التي تنتظر موافقتي؟"
+    }
+  },
+  "feedback": {
+    "title": "ساعدنا في تحسين اسأل الذكاء الاصطناعي",
+    "comment": "أي شيء آخر؟ (اختياري)",
+    "commentPlaceholder": "أخبرنا بما نجح أو ما يجب إصلاحه…",
+    "submit": "إرسال",
+    "remind": "ذكّرني لاحقاً",
+    "error": "تعذر حفظ الملاحظات. حاول مرة أخرى."
+  }
+}

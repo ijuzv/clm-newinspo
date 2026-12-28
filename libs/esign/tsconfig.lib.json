@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
+    "emitDeclarationOnly": false,
+    "forceConsistentCasingInFileNames": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.d.ts"],
+  "references": [
+    {
+      "path": "../notification/tenant/tsconfig.lib.json"
+    },
+    {
+      "path": "../notification/core/tsconfig.lib.json"
+    },
+    {
+      "path": "../workflow/tsconfig.lib.json"
+    },
+    {
+      "path": "../client-database/tsconfig.lib.json"
+    }
+  ]
+}

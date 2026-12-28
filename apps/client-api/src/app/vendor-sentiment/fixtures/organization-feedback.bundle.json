@@ -1,0 +1,1395 @@
+{
+  "meta": {
+    "bundleVersion": "1.0",
+    "locale": "en",
+    "organizationId": "org_acme",
+    "generatedAt": "2026-07-15T00:00:00Z"
+  },
+  "vendors": [
+    {
+      "vendorContext": {
+        "vendorId": "vnd_nexus",
+        "vendorName": "Nexus Corp",
+        "contractId": "ctr_gls_agreement",
+        "contractReference": "Global Logistics Services Agreement",
+        "expiryDate": "2026-08-01",
+        "daysUntilExpiry": 28,
+        "contractValueRange": "250k-500k"
+      },
+      "campaign": {
+        "invitedCount": 5,
+        "submittedCount": 4,
+        "targetDepartments": ["Finance", "Procurement", "Legal"],
+        "pendingCount": 0
+      },
+      "formDefinition": {
+        "formId": "form_vendor_renewal_v1",
+        "formTitle": "Vendor Renewal Feedback",
+        "fields": [
+          {
+            "fieldKey": "overall_satisfaction",
+            "type": "radio",
+            "label": "Overall Satisfaction"
+          },
+          {
+            "fieldKey": "vendor_responsiveness",
+            "type": "number",
+            "label": "Vendor responsiveness",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "fieldKey": "areas_of_concern",
+            "type": "multiselect",
+            "label": "Areas of concern"
+          },
+          {
+            "fieldKey": "comment",
+            "type": "textarea",
+            "label": "Comment"
+          }
+        ]
+      },
+      "submissions": [
+        {
+          "submissionId": "sub_nexus_001",
+          "submittedAt": "2026-06-10T10:00:00Z",
+          "submitter": {
+            "submitterId": "usr_001",
+            "displayName": "Jane Doe",
+            "jobTitle": "Procurement Manager",
+            "department": "Procurement"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "below",
+              "displayValue": "Below Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 2,
+              "displayValue": "2"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": ["delays", "support", "pricing"],
+              "displayValue": ["Delays", "Support", "Pricing"]
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Frequent delays on deliveries and slow support response times.",
+              "displayValue": "Frequent delays on deliveries and slow support response times."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_nexus_002",
+          "submittedAt": "2026-06-11T14:30:00Z",
+          "submitter": {
+            "submitterId": "usr_002",
+            "displayName": "Raj Patel",
+            "jobTitle": "Legal Executive",
+            "department": "Legal"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "meets",
+              "displayValue": "Meets Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 3,
+              "displayValue": "3"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": ["communication"],
+              "displayValue": ["Communication"]
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Contract terms are acceptable but communication could improve.",
+              "displayValue": "Contract terms are acceptable but communication could improve."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_nexus_003",
+          "submittedAt": "2026-06-12T09:15:00Z",
+          "submitter": {
+            "submitterId": "usr_003",
+            "displayName": "Sarah Chen",
+            "jobTitle": "Finance Admin",
+            "department": "Finance"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "below",
+              "displayValue": "Below Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 1,
+              "displayValue": "1"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": ["pricing", "delays"],
+              "displayValue": ["Pricing", "Delays"]
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Invoices consistently late; pricing above market.",
+              "displayValue": "Invoices consistently late; pricing above market."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_nexus_004",
+          "submittedAt": "2026-06-13T11:00:00Z",
+          "submitter": {
+            "submitterId": "usr_004",
+            "displayName": "Mike Torres",
+            "jobTitle": "Finance Consultant",
+            "department": "Finance"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "below",
+              "displayValue": "Below Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 2,
+              "displayValue": "2"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": ["delays", "support"],
+              "displayValue": ["Delays", "Support"]
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Support tickets take weeks to resolve.",
+              "displayValue": "Support tickets take weeks to resolve."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vendorContext": {
+        "vendorId": "vnd_apex",
+        "vendorName": "Apex Logistics",
+        "contractId": "ctr_apex_freight",
+        "contractReference": "Freight & Warehousing Master Agreement",
+        "expiryDate": "2026-09-15",
+        "daysUntilExpiry": 62,
+        "contractValueRange": "100k-250k"
+      },
+      "campaign": {
+        "invitedCount": 4,
+        "submittedCount": 3,
+        "targetDepartments": ["Finance", "Operations"],
+        "pendingCount": 0
+      },
+      "formDefinition": {
+        "formId": "form_vendor_financial_v1",
+        "formTitle": "Vendor Financial Review",
+        "fields": [
+          {
+            "fieldKey": "service_tier",
+            "type": "select",
+            "label": "Service tier used"
+          },
+          {
+            "fieldKey": "annual_spend",
+            "type": "currency",
+            "label": "Estimated annual spend"
+          },
+          {
+            "fieldKey": "budget_variance",
+            "type": "percentage",
+            "label": "Budget variance"
+          },
+          {
+            "fieldKey": "last_review_date",
+            "type": "date",
+            "label": "Last review date"
+          },
+          {
+            "fieldKey": "recommend_renewal",
+            "type": "checkbox",
+            "label": "Would recommend renewal"
+          },
+          {
+            "fieldKey": "vendor_responsiveness",
+            "type": "number",
+            "label": "Vendor responsiveness",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "fieldKey": "comment",
+            "type": "textarea",
+            "label": "Comment"
+          }
+        ]
+      },
+      "submissions": [
+        {
+          "submissionId": "sub_apex_001",
+          "submittedAt": "2026-06-14T08:00:00Z",
+          "submitter": {
+            "submitterId": "usr_005",
+            "displayName": "Lisa Wong",
+            "jobTitle": "Operations Lead",
+            "department": "Operations"
+          },
+          "responses": [
+            {
+              "fieldKey": "service_tier",
+              "type": "select",
+              "label": "Service tier used",
+              "value": "premium",
+              "displayValue": "Premium freight"
+            },
+            {
+              "fieldKey": "annual_spend",
+              "type": "currency",
+              "label": "Estimated annual spend",
+              "value": {
+                "currency": "USD",
+                "amount": "185000"
+              },
+              "displayValue": "USD 185000"
+            },
+            {
+              "fieldKey": "budget_variance",
+              "type": "percentage",
+              "label": "Budget variance",
+              "value": 12,
+              "displayValue": "12"
+            },
+            {
+              "fieldKey": "last_review_date",
+              "type": "date",
+              "label": "Last review date",
+              "value": "2026-03-01",
+              "displayValue": "2026-03-01"
+            },
+            {
+              "fieldKey": "recommend_renewal",
+              "type": "checkbox",
+              "label": "Would recommend renewal",
+              "value": true,
+              "displayValue": true
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 4,
+              "displayValue": "4"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Reliable freight partner with excellent on-time performance.",
+              "displayValue": "Reliable freight partner with excellent on-time performance."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_apex_002",
+          "submittedAt": "2026-06-15T10:30:00Z",
+          "submitter": {
+            "submitterId": "usr_006",
+            "displayName": "Tom Bradley",
+            "jobTitle": "Finance Manager",
+            "department": "Finance"
+          },
+          "responses": [
+            {
+              "fieldKey": "service_tier",
+              "type": "select",
+              "label": "Service tier used",
+              "value": "standard",
+              "displayValue": "Standard warehousing"
+            },
+            {
+              "fieldKey": "annual_spend",
+              "type": "currency",
+              "label": "Estimated annual spend",
+              "value": {
+                "currency": "USD",
+                "amount": "120000"
+              },
+              "displayValue": "USD 120000"
+            },
+            {
+              "fieldKey": "budget_variance",
+              "type": "percentage",
+              "label": "Budget variance",
+              "value": 8,
+              "displayValue": "8"
+            },
+            {
+              "fieldKey": "last_review_date",
+              "type": "date",
+              "label": "Last review date",
+              "value": "2026-02-15",
+              "displayValue": "2026-02-15"
+            },
+            {
+              "fieldKey": "recommend_renewal",
+              "type": "checkbox",
+              "label": "Would recommend renewal",
+              "value": true,
+              "displayValue": true
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 5,
+              "displayValue": "5"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Budget tracking is smooth; invoices match POs consistently.",
+              "displayValue": "Budget tracking is smooth; invoices match POs consistently."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_apex_003",
+          "submittedAt": "2026-06-16T15:00:00Z",
+          "submitter": {
+            "submitterId": "usr_007",
+            "displayName": "Nina Kaur",
+            "jobTitle": "Warehouse Supervisor",
+            "department": "Operations"
+          },
+          "responses": [
+            {
+              "fieldKey": "service_tier",
+              "type": "select",
+              "label": "Service tier used",
+              "value": "premium",
+              "displayValue": "Premium freight"
+            },
+            {
+              "fieldKey": "annual_spend",
+              "type": "currency",
+              "label": "Estimated annual spend",
+              "value": {
+                "currency": "USD",
+                "amount": "95000"
+              },
+              "displayValue": "USD 95000"
+            },
+            {
+              "fieldKey": "budget_variance",
+              "type": "percentage",
+              "label": "Budget variance",
+              "value": 5,
+              "displayValue": "5"
+            },
+            {
+              "fieldKey": "last_review_date",
+              "type": "date",
+              "label": "Last review date",
+              "value": "2026-04-10",
+              "displayValue": "2026-04-10"
+            },
+            {
+              "fieldKey": "recommend_renewal",
+              "type": "checkbox",
+              "label": "Would recommend renewal",
+              "value": true,
+              "displayValue": true
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 4,
+              "displayValue": "4"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Great responsiveness on warehouse coordination requests.",
+              "displayValue": "Great responsiveness on warehouse coordination requests."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vendorContext": {
+        "vendorId": "vnd_zenith",
+        "vendorName": "Zenith IT Services",
+        "contractId": "ctr_zenith_msa",
+        "contractReference": "IT Managed Services Agreement",
+        "expiryDate": "2026-10-01",
+        "daysUntilExpiry": 78,
+        "contractValueRange": "500k-1M"
+      },
+      "campaign": {
+        "invitedCount": 4,
+        "submittedCount": 3,
+        "targetDepartments": ["IT", "Procurement"],
+        "pendingCount": 0
+      },
+      "formDefinition": {
+        "formId": "form_vendor_service_v1",
+        "formTitle": "IT Vendor Service Review",
+        "fields": [
+          {
+            "fieldKey": "issue_types",
+            "type": "multicheckbox",
+            "label": "Issue types experienced"
+          },
+          {
+            "fieldKey": "sla_met",
+            "type": "toggle",
+            "label": "SLA consistently met"
+          },
+          {
+            "fieldKey": "support_period",
+            "type": "daterange",
+            "label": "Support evaluation period"
+          },
+          {
+            "fieldKey": "department",
+            "type": "department",
+            "label": "Your department"
+          },
+          {
+            "fieldKey": "vendor_responsiveness",
+            "type": "number",
+            "label": "Vendor responsiveness",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "fieldKey": "summary",
+            "type": "text",
+            "label": "Brief summary"
+          },
+          {
+            "fieldKey": "comment",
+            "type": "textarea",
+            "label": "Detailed comment"
+          }
+        ]
+      },
+      "submissions": [
+        {
+          "submissionId": "sub_zenith_001",
+          "submittedAt": "2026-06-17T09:00:00Z",
+          "submitter": {
+            "submitterId": "usr_008",
+            "displayName": "David Kim",
+            "jobTitle": "IT Director",
+            "department": "IT"
+          },
+          "responses": [
+            {
+              "fieldKey": "issue_types",
+              "type": "multicheckbox",
+              "label": "Issue types experienced",
+              "value": ["integration", "performance"],
+              "displayValue": ["Integration", "Performance"]
+            },
+            {
+              "fieldKey": "sla_met",
+              "type": "toggle",
+              "label": "SLA consistently met",
+              "value": false,
+              "displayValue": false
+            },
+            {
+              "fieldKey": "support_period",
+              "type": "daterange",
+              "label": "Support evaluation period",
+              "value": {
+                "from": "2026-01-01",
+                "to": "2026-06-01"
+              },
+              "displayValue": "2026-01-01 – 2026-06-01"
+            },
+            {
+              "fieldKey": "department",
+              "type": "department",
+              "label": "Your department",
+              "value": "IT",
+              "displayValue": "IT"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 2,
+              "displayValue": "2"
+            },
+            {
+              "fieldKey": "summary",
+              "type": "text",
+              "label": "Brief summary",
+              "value": "Oracle integration sync failures",
+              "displayValue": "Oracle integration sync failures"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Detailed comment",
+              "value": "Repeated integration issues with Oracle Fusion sync causing reporting delays.",
+              "displayValue": "Repeated integration issues with Oracle Fusion sync causing reporting delays."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_zenith_002",
+          "submittedAt": "2026-06-18T11:00:00Z",
+          "submitter": {
+            "submitterId": "usr_009",
+            "displayName": "Emma Walsh",
+            "jobTitle": "Procurement Specialist",
+            "department": "Procurement"
+          },
+          "responses": [
+            {
+              "fieldKey": "issue_types",
+              "type": "multicheckbox",
+              "label": "Issue types experienced",
+              "value": ["pricing"],
+              "displayValue": ["Pricing"]
+            },
+            {
+              "fieldKey": "sla_met",
+              "type": "toggle",
+              "label": "SLA consistently met",
+              "value": true,
+              "displayValue": true
+            },
+            {
+              "fieldKey": "support_period",
+              "type": "daterange",
+              "label": "Support evaluation period",
+              "value": {
+                "from": "2026-02-01",
+                "to": "2026-06-01"
+              },
+              "displayValue": "2026-02-01 – 2026-06-01"
+            },
+            {
+              "fieldKey": "department",
+              "type": "department",
+              "label": "Your department",
+              "value": "Procurement",
+              "displayValue": "Procurement"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 3,
+              "displayValue": "3"
+            },
+            {
+              "fieldKey": "summary",
+              "type": "text",
+              "label": "Brief summary",
+              "value": "Pricing concerns on renewal",
+              "displayValue": "Pricing concerns on renewal"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Detailed comment",
+              "value": "Renewal quote is 15% above current contract; budget impact significant.",
+              "displayValue": "Renewal quote is 15% above current contract; budget impact significant."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_zenith_003",
+          "submittedAt": "2026-06-19T14:00:00Z",
+          "submitter": {
+            "submitterId": "usr_010",
+            "displayName": "Chris Ortiz",
+            "jobTitle": "Systems Analyst",
+            "department": "IT"
+          },
+          "responses": [
+            {
+              "fieldKey": "issue_types",
+              "type": "multicheckbox",
+              "label": "Issue types experienced",
+              "value": ["integration", "bugs"],
+              "displayValue": ["Integration", "Bugs"]
+            },
+            {
+              "fieldKey": "sla_met",
+              "type": "toggle",
+              "label": "SLA consistently met",
+              "value": false,
+              "displayValue": false
+            },
+            {
+              "fieldKey": "support_period",
+              "type": "daterange",
+              "label": "Support evaluation period",
+              "value": {
+                "from": "2026-03-01",
+                "to": "2026-06-01"
+              },
+              "displayValue": "2026-03-01 – 2026-06-01"
+            },
+            {
+              "fieldKey": "department",
+              "type": "department",
+              "label": "Your department",
+              "value": "IT",
+              "displayValue": "IT"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 2,
+              "displayValue": "2"
+            },
+            {
+              "fieldKey": "summary",
+              "type": "text",
+              "label": "Brief summary",
+              "value": "API defects in production",
+              "displayValue": "API defects in production"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Detailed comment",
+              "value": "Critical API bug took 3 weeks to patch; defect impacted contract reporting.",
+              "displayValue": "Critical API bug took 3 weeks to patch; defect impacted contract reporting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vendorContext": {
+        "vendorId": "vnd_meridian",
+        "vendorName": "Meridian Supplies",
+        "contractId": "ctr_meridian_supply",
+        "contractReference": "Office & Facilities Supply Agreement",
+        "expiryDate": "2026-07-30",
+        "daysUntilExpiry": 15,
+        "contractValueRange": "50k-100k"
+      },
+      "campaign": {
+        "invitedCount": 4,
+        "submittedCount": 3,
+        "targetDepartments": ["Facilities", "Finance"],
+        "pendingCount": 0
+      },
+      "formDefinition": {
+        "formId": "form_vendor_mixed_v1",
+        "formTitle": "Facilities Vendor Review",
+        "fields": [
+          {
+            "fieldKey": "account_owner",
+            "type": "user",
+            "label": "Account owner"
+          },
+          {
+            "fieldKey": "vendor_portal",
+            "type": "url",
+            "label": "Vendor portal URL"
+          },
+          {
+            "fieldKey": "last_order_at",
+            "type": "datetime",
+            "label": "Last order timestamp"
+          },
+          {
+            "fieldKey": "terms_accepted",
+            "type": "terms",
+            "label": "Terms reviewed"
+          },
+          {
+            "fieldKey": "supporting_doc",
+            "type": "file",
+            "label": "Supporting document"
+          },
+          {
+            "fieldKey": "vendor_contact_email",
+            "type": "email",
+            "label": "Vendor contact email"
+          },
+          {
+            "fieldKey": "vendor_contact_phone",
+            "type": "phone",
+            "label": "Vendor contact phone"
+          },
+          {
+            "fieldKey": "vendor_responsiveness",
+            "type": "number",
+            "label": "Vendor responsiveness",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "fieldKey": "comment",
+            "type": "textarea",
+            "label": "Comment"
+          }
+        ]
+      },
+      "submissions": [
+        {
+          "submissionId": "sub_meridian_001",
+          "submittedAt": "2026-06-20T10:00:00Z",
+          "submitter": {
+            "submitterId": "usr_011",
+            "displayName": "Pat Rivera",
+            "jobTitle": "Facilities Manager",
+            "department": "Facilities"
+          },
+          "responses": [
+            {
+              "fieldKey": "account_owner",
+              "type": "user",
+              "label": "Account owner",
+              "value": {
+                "displayName": "Pat Rivera",
+                "department": "Facilities"
+              },
+              "displayValue": "Pat Rivera"
+            },
+            {
+              "fieldKey": "vendor_portal",
+              "type": "url",
+              "label": "Vendor portal URL",
+              "value": "https://portal.meridian-supplies.example.com",
+              "displayValue": "https://portal.meridian-supplies.example.com"
+            },
+            {
+              "fieldKey": "last_order_at",
+              "type": "datetime",
+              "label": "Last order timestamp",
+              "value": "2026-06-18T14:22:00Z",
+              "displayValue": "2026-06-18T14:22:00Z"
+            },
+            {
+              "fieldKey": "terms_accepted",
+              "type": "terms",
+              "label": "Terms reviewed",
+              "value": true,
+              "displayValue": true
+            },
+            {
+              "fieldKey": "supporting_doc",
+              "type": "file",
+              "label": "Supporting document",
+              "value": [
+                {
+                  "name": "order-summary.pdf",
+                  "size": 245000,
+                  "type": "application/pdf"
+                }
+              ],
+              "displayValue": "order-summary.pdf (application/pdf)"
+            },
+            {
+              "fieldKey": "vendor_contact_email",
+              "type": "email",
+              "label": "Vendor contact email",
+              "value": "contact@meridian.example.com",
+              "displayValue": "contact@meridian.example.com"
+            },
+            {
+              "fieldKey": "vendor_contact_phone",
+              "type": "phone",
+              "label": "Vendor contact phone",
+              "value": {
+                "iso": "US",
+                "dialCode": "+1",
+                "number": "5551234567"
+              },
+              "displayValue": "+1 5551234567"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 4,
+              "displayValue": "4"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Generally good UX on the vendor portal; easy to place recurring orders.",
+              "displayValue": "Generally good UX on the vendor portal; easy to place recurring orders."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_meridian_002",
+          "submittedAt": "2026-06-21T09:30:00Z",
+          "submitter": {
+            "submitterId": "usr_012",
+            "displayName": "Helen Park",
+            "jobTitle": "Finance Analyst",
+            "department": "Finance"
+          },
+          "responses": [
+            {
+              "fieldKey": "account_owner",
+              "type": "user",
+              "label": "Account owner",
+              "value": {
+                "displayName": "Helen Park",
+                "department": "Finance"
+              },
+              "displayValue": "Helen Park"
+            },
+            {
+              "fieldKey": "vendor_portal",
+              "type": "url",
+              "label": "Vendor portal URL",
+              "value": "https://portal.meridian-supplies.example.com",
+              "displayValue": "https://portal.meridian-supplies.example.com"
+            },
+            {
+              "fieldKey": "last_order_at",
+              "type": "datetime",
+              "label": "Last order timestamp",
+              "value": "2026-06-19T08:00:00Z",
+              "displayValue": "2026-06-19T08:00:00Z"
+            },
+            {
+              "fieldKey": "terms_accepted",
+              "type": "terms",
+              "label": "Terms reviewed",
+              "value": true,
+              "displayValue": true
+            },
+            {
+              "fieldKey": "supporting_doc",
+              "type": "file",
+              "label": "Supporting document",
+              "value": [
+                {
+                  "name": "invoice-june.pdf",
+                  "size": 128000,
+                  "type": "application/pdf"
+                }
+              ],
+              "displayValue": "invoice-june.pdf (application/pdf)"
+            },
+            {
+              "fieldKey": "vendor_contact_email",
+              "type": "email",
+              "label": "Vendor contact email",
+              "value": "billing@meridian.example.com",
+              "displayValue": "billing@meridian.example.com"
+            },
+            {
+              "fieldKey": "vendor_contact_phone",
+              "type": "phone",
+              "label": "Vendor contact phone",
+              "value": {
+                "iso": "US",
+                "dialCode": "+1",
+                "number": "5559876543"
+              },
+              "displayValue": "+1 5559876543"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 3,
+              "displayValue": "3"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Invoice processing is acceptable; credit notes are usually timely.",
+              "displayValue": "Invoice processing is acceptable; credit notes are usually timely."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_meridian_003",
+          "submittedAt": "2026-06-22T16:00:00Z",
+          "submitter": {
+            "submitterId": "usr_013",
+            "displayName": "Jordan Lee",
+            "jobTitle": "Facilities Coordinator",
+            "department": "Facilities"
+          },
+          "responses": [
+            {
+              "fieldKey": "account_owner",
+              "type": "user",
+              "label": "Account owner",
+              "value": {
+                "displayName": "Jordan Lee",
+                "department": "Facilities"
+              },
+              "displayValue": "Jordan Lee"
+            },
+            {
+              "fieldKey": "vendor_portal",
+              "type": "url",
+              "label": "Vendor portal URL",
+              "value": "https://portal.meridian-supplies.example.com",
+              "displayValue": "https://portal.meridian-supplies.example.com"
+            },
+            {
+              "fieldKey": "last_order_at",
+              "type": "datetime",
+              "label": "Last order timestamp",
+              "value": "2026-06-20T11:45:00Z",
+              "displayValue": "2026-06-20T11:45:00Z"
+            },
+            {
+              "fieldKey": "terms_accepted",
+              "type": "terms",
+              "label": "Terms reviewed",
+              "value": true,
+              "displayValue": true
+            },
+            {
+              "fieldKey": "supporting_doc",
+              "type": "file",
+              "label": "Supporting document",
+              "value": [
+                {
+                  "name": "delivery-photos.zip",
+                  "size": 512000,
+                  "type": "application/zip"
+                }
+              ],
+              "displayValue": "delivery-photos.zip (application/zip)"
+            },
+            {
+              "fieldKey": "vendor_contact_email",
+              "type": "email",
+              "label": "Vendor contact email",
+              "value": "support@meridian.example.com",
+              "displayValue": "support@meridian.example.com"
+            },
+            {
+              "fieldKey": "vendor_contact_phone",
+              "type": "phone",
+              "label": "Vendor contact phone",
+              "value": {
+                "iso": "US",
+                "dialCode": "+1",
+                "number": "5551112222"
+              },
+              "displayValue": "+1 5551112222"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 5,
+              "displayValue": "5"
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Excellent enhancement to the reorder workflow — saves manual effort each week.",
+              "displayValue": "Excellent enhancement to the reorder workflow — saves manual effort each week."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vendorContext": {
+        "vendorId": "vnd_acme",
+        "vendorName": "Acme Corporation",
+        "contractId": "ctr_acme_msa",
+        "contractReference": "Acme Master Services Agreement",
+        "expiryDate": "2026-10-12",
+        "daysUntilExpiry": 77,
+        "contractValueRange": "500k-1M"
+      },
+      "campaign": {
+        "invitedCount": 4,
+        "submittedCount": 3,
+        "targetDepartments": ["Finance", "Legal", "Procurement"],
+        "pendingCount": 0
+      },
+      "formDefinition": {
+        "formId": "form_vendor_renewal_v1",
+        "formTitle": "Vendor Renewal Feedback",
+        "fields": [
+          {
+            "fieldKey": "overall_satisfaction",
+            "type": "radio",
+            "label": "Overall Satisfaction"
+          },
+          {
+            "fieldKey": "vendor_responsiveness",
+            "type": "number",
+            "label": "Vendor responsiveness",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "fieldKey": "areas_of_concern",
+            "type": "multiselect",
+            "label": "Areas of concern"
+          },
+          {
+            "fieldKey": "comment",
+            "type": "textarea",
+            "label": "Comment"
+          }
+        ]
+      },
+      "submissions": [
+        {
+          "submissionId": "sub_acme_001",
+          "submittedAt": "2026-06-18T09:00:00Z",
+          "submitter": {
+            "submitterId": "usr_021",
+            "displayName": "Alex Morgan",
+            "jobTitle": "Procurement Lead",
+            "department": "Procurement"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "exceeds",
+              "displayValue": "Exceeds Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 5,
+              "displayValue": "5"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": [],
+              "displayValue": []
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Excellent delivery quality and smooth contract renewals.",
+              "displayValue": "Excellent delivery quality and smooth contract renewals."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_acme_002",
+          "submittedAt": "2026-06-19T11:20:00Z",
+          "submitter": {
+            "submitterId": "usr_022",
+            "displayName": "Sam Chen",
+            "jobTitle": "Finance Manager",
+            "department": "Finance"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "meets",
+              "displayValue": "Meets Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 4,
+              "displayValue": "4"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": [],
+              "displayValue": []
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Responsive account team; invoicing is clear and on time.",
+              "displayValue": "Responsive account team; invoicing is clear and on time."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_acme_003",
+          "submittedAt": "2026-06-20T15:45:00Z",
+          "submitter": {
+            "submitterId": "usr_023",
+            "displayName": "Priya Nair",
+            "jobTitle": "Legal Counsel",
+            "department": "Legal"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "meets",
+              "displayValue": "Meets Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 4,
+              "displayValue": "4"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": ["reporting"],
+              "displayValue": ["Reporting"]
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Solid partner overall; reporting templates could be clearer.",
+              "displayValue": "Solid partner overall; reporting templates could be clearer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vendorContext": {
+        "vendorId": "vnd_sst",
+        "vendorName": "SST",
+        "contractId": "ctr_sst_platform",
+        "contractReference": "SST Platform Support Agreement",
+        "expiryDate": "2026-11-30",
+        "daysUntilExpiry": 126,
+        "contractValueRange": "250k-500k"
+      },
+      "campaign": {
+        "invitedCount": 4,
+        "submittedCount": 3,
+        "targetDepartments": ["IT", "Operations", "Finance"],
+        "pendingCount": 0
+      },
+      "formDefinition": {
+        "formId": "form_vendor_renewal_v1",
+        "formTitle": "Vendor Renewal Feedback",
+        "fields": [
+          {
+            "fieldKey": "overall_satisfaction",
+            "type": "radio",
+            "label": "Overall Satisfaction"
+          },
+          {
+            "fieldKey": "vendor_responsiveness",
+            "type": "number",
+            "label": "Vendor responsiveness",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "fieldKey": "areas_of_concern",
+            "type": "multiselect",
+            "label": "Areas of concern"
+          },
+          {
+            "fieldKey": "comment",
+            "type": "textarea",
+            "label": "Comment"
+          }
+        ]
+      },
+      "submissions": [
+        {
+          "submissionId": "sub_sst_001",
+          "submittedAt": "2026-06-16T10:00:00Z",
+          "submitter": {
+            "submitterId": "usr_031",
+            "displayName": "Chris Adams",
+            "jobTitle": "IT Manager",
+            "department": "IT"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "meets",
+              "displayValue": "Meets Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 3,
+              "displayValue": "3"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": ["integration"],
+              "displayValue": ["Integration"]
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Platform is stable; integration docs need a refresh.",
+              "displayValue": "Platform is stable; integration docs need a refresh."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_sst_002",
+          "submittedAt": "2026-06-17T13:15:00Z",
+          "submitter": {
+            "submitterId": "usr_032",
+            "displayName": "Morgan Blake",
+            "jobTitle": "Ops Lead",
+            "department": "Operations"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "exceeds",
+              "displayValue": "Exceeds Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 5,
+              "displayValue": "5"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": [],
+              "displayValue": []
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Great support turnaround and smooth onboarding for new users.",
+              "displayValue": "Great support turnaround and smooth onboarding for new users."
+            }
+          ]
+        },
+        {
+          "submissionId": "sub_sst_003",
+          "submittedAt": "2026-06-18T16:40:00Z",
+          "submitter": {
+            "submitterId": "usr_033",
+            "displayName": "Riley Quinn",
+            "jobTitle": "Finance Analyst",
+            "department": "Finance"
+          },
+          "responses": [
+            {
+              "fieldKey": "overall_satisfaction",
+              "type": "radio",
+              "label": "Overall Satisfaction",
+              "value": "meets",
+              "displayValue": "Meets Expectations"
+            },
+            {
+              "fieldKey": "vendor_responsiveness",
+              "type": "number",
+              "label": "Vendor responsiveness",
+              "value": 4,
+              "displayValue": "4"
+            },
+            {
+              "fieldKey": "areas_of_concern",
+              "type": "multiselect",
+              "label": "Areas of concern",
+              "value": [],
+              "displayValue": []
+            },
+            {
+              "fieldKey": "comment",
+              "type": "textarea",
+              "label": "Comment",
+              "value": "Reliable partner; recommend continuing the current term.",
+              "displayValue": "Reliable partner; recommend continuing the current term."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

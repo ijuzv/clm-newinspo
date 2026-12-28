@@ -1,0 +1,121 @@
+{
+  "eyebrow": "المشرف العام",
+  "yes": "نعم",
+  "no": "لا",
+  "columns": {
+    "submitted": "مُرسَل",
+    "stage": "المرحلة",
+    "progress": "التقدم",
+    "updated": "محدَّث",
+    "provisioned": "مُوفَّر"
+  },
+  "fields": {
+    "contactName": "اسم جهة الاتصال",
+    "contactEmail": "البريد الإلكتروني للتواصل",
+    "industry": "القطاع",
+    "country": "البلد"
+  },
+  "registrationStatus": {
+    "pending_review": "قيد المراجعة",
+    "approved": "موافق عليه",
+    "rejected": "مرفوض",
+    "changes_requested": "طُلبت تعديلات"
+  },
+  "activationStatus": {
+    "activated": "المستأجر نشط",
+    "ready": "جاهز للتفعيل",
+    "blocked": "محظور",
+    "syncing": "مزامنة الإعدادات…",
+    "welcomeEmail": "إرسال بريد الترحيب…"
+  },
+  "provisioningStage": {
+    "pending_queue": "قائمة الانتظار",
+    "accepted": "مقبول",
+    "infrastructure": "توفير البنية التحتية",
+    "backend": "نشر الواجهة الخلفية",
+    "frontend": "نشر الواجهة الأمامية",
+    "secrets": "تهيئة الأسرار",
+    "migration": "تشغيل الترحيل",
+    "seed": "بيانات أولية",
+    "smoke_test": "اختبار دخاني",
+    "complete": "مكتمل",
+    "failed": "فشل",
+    "queued": "قائمة الانتظار",
+    "database": "قاعدة البيانات",
+    "deploy": "جارٍ النشر",
+    "features": "الميزات",
+    "activation": "التفعيل"
+  },
+  "pipelineSteps": {
+    "accept": "قبول التوفير",
+    "infrastructure": "توفير البنية التحتية",
+    "backend": "نشر الواجهة الخلفية",
+    "frontend": "نشر الواجهة الأمامية",
+    "secrets": "تهيئة الأسرار",
+    "migration": "تشغيل الترحيل",
+    "seed": "بيانات أولية",
+    "smoke_test": "اختبار دخاني (اختياري)",
+    "complete": "تعليم كمكتمل"
+  },
+  "actions": {
+    "approve": "موافقة",
+    "reject": "رفض",
+    "requestChanges": "طلب تعديلات",
+    "assignDevOps": "تعيين عمليات التطوير",
+    "review": "مراجعة",
+    "viewJob": "عرض المهمة",
+    "acceptProvision": "قبول التوفير",
+    "runStep": "تشغيل الخطوة",
+    "skipSmokeTest": "تخطي الاختبار الدخاني",
+    "markCompleted": "تعليم كمكتمل",
+    "activate": "تفعيل المستأجر",
+    "activated": "المستأجر نشط",
+    "viewTenant": "عرض المستأجر"
+  },
+  "registrationReview": {
+    "title": "مراجعة التسجيل",
+    "description": "تحقق من الشركة والبريد والتفاصيل المرسلة من بوابة العميل.",
+    "empty": "لا توجد تسجيلات بعد",
+    "emptyHint": "ستظهر التسجيلات المرسلة هنا للمراجعة.",
+    "detailTitle": "تفاصيل التسجيل",
+    "detailDescription": "تحقق المشرف العام — وافق أو ارفض أو اطلب تعديلات قبل تعيين عمليات التطوير.",
+    "termsTitle": "الشروط والأحكام",
+    "termsAccepted": "قُبلت في {{at}}",
+    "termsPending": "لم تُقبل الشروط بعد",
+    "verificationTitle": "قائمة التحقق",
+    "verifyCompany": "تحقق من الشركة",
+    "verifyEmail": "تحقق من البريد",
+    "reviewDetails": "مراجعة التفاصيل"
+  },
+  "provisioning": {
+    "title": "لوحة التوفير",
+    "description": "تتبع مهام توفير المستأجرين عبر المنصة.",
+    "inQueue": "في الانتظار",
+    "complete": "مكتمل",
+    "empty": "لا توجد مهام توفير",
+    "emptyHint": "تظهر المهام هنا بعد الموافقة على التسجيل."
+  },
+  "activation": {
+    "title": "تفعيل المستأجر",
+    "description": "فعّل المستأجرين بعد اكتمال التوفير وتهيئة الميزات.",
+    "empty": "لا مستأجرين في هذا التبويب",
+    "emptyHint": "سيظهر هنا المستأجرون الجاهزون للتفعيل.",
+    "flowTitle": "مسار التفعيل",
+    "stepReady": "جاهز",
+    "stepActivate": "تفعيل",
+    "stepSync": "مزامنة الإعدادات من قاعدة المشرف إلى قاعدة المستأجر",
+    "stepWelcome": "إنشاء بريد الترحيب",
+    "stepActive": "المستأجر نشط"
+  },
+  "superAdminFlow": {
+    "title": "مسار إعداد المشرف العام",
+    "create": "إنشاء مستأجر",
+    "draft": "حفظ مسودة",
+    "invite": "إنشاء دعوة",
+    "review": "مراجعة التسجيل",
+    "approve": "موافقة",
+    "assignDevOps": "تعيين عمليات التطوير",
+    "features": "تهيئة الميزات",
+    "activate": "تفعيل المستأجر"
+  }
+}

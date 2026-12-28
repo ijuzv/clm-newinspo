@@ -1,0 +1,29 @@
+{
+  "name": "@clm/notification-admin",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@clm/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "nx": {
+    "name": "notification-admin",
+    "tags": ["type:lib", "scope:notification-admin", "layer:domain"]
+  },
+  "dependencies": {
+    "@clm/admin-database": "workspace:*",
+    "@clm/notification-core": "workspace:*",
+    "@clm/notification-templates": "workspace:*",
+    "@nestjs/common": "^11.0.0",
+    "tslib": "^2.3.0"
+  }
+}

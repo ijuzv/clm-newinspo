@@ -1,0 +1,228 @@
+{
+  "title": "الموصلات",
+  "description": "تكوين قنوات الإشعارات وتكاملات المؤسسة.",
+  "addConnector": "إضافة موصل",
+  "createHeading": "إضافة موصل",
+  "editHeading": "تعديل الموصل",
+  "editConnector": "تعديل الموصل",
+  "deleteConnector": "حذف الموصل",
+  "empty": "لا توجد موصلات مُكوَّنة لهذه الفئة بعد.",
+  "loadFailed": "فشل تحميل الموصلات.",
+  "created": "تم إنشاء الموصل.",
+  "updated": "تم تحديث الموصل.",
+  "deleted": "تم حذف الموصل.",
+  "deleteFailed": "فشل حذف الموصل.",
+  "deleteTitle": "حذف الموصل؟",
+  "deleteDescription": "حذف «{{name}}»؟ سيؤدي ذلك إلى إلغاء تفعيل الموصل.",
+  "deleteConfirm": "حذف",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "categoryFilter": "تصفية حسب الفئة",
+  "allCategories": "الكل",
+  "searchPlaceholder": "البحث في الموصلات",
+  "defaultBadge": "افتراضي",
+  "activeBadge": "نشط",
+  "inactiveBadge": "غير نشط",
+  "connectionLabel": "الاتصال",
+  "marketplace": {
+    "title": "سوق الموصلات",
+    "subtitle": "تصفح التكاملات المتاحة وإدارة الموصلات المُكوَّنة — على غرار Microsoft Marketplace.",
+    "searchPlaceholder": "البحث في الموصلات أو الناشرين أو الفئات…",
+    "configuredTitle": "مُكوَّن",
+    "configuredSubtitle": "الموصلات المفعّلة في بيئتك.",
+    "availableTitle": "متاح للتكوين",
+    "availableSubtitle": "اختر موصلاً لإضافته إلى المستأجر.",
+    "configured": "مُكوَّن",
+    "installed": "مثبت",
+    "get": "الحصول",
+    "configureAnother": "إضافة آخر",
+    "manage": "إدارة",
+    "noConfigured": "لا يوجد شيء مُكوَّن بعد. اختر موصلاً من المتاح أدناه.",
+    "noAvailable": "لا توجد موصلات تطابق البحث أو الفلتر.",
+    "clearSearch": "مسح البحث"
+  },
+  "offers": {
+    "generic": { "publisher": "منصة CLM" },
+    "email": {
+      "publisher": "منصة CLM",
+      "description": "تسليم الإشعارات عبر البريد الإلكتروني باستخدام SES أو SMTP.",
+      "features": {
+        "0": "عناوين مرسل مخصصة",
+        "1": "AWS SES أو SMTP",
+        "2": "محتوى قوالب الإشعارات"
+      }
+    },
+    "teams": {
+      "publisher": "Microsoft",
+      "description": "نشر تنبيهات CLM في قنوات Microsoft Teams.",
+      "features": {
+        "0": "تكامل webhook وارد",
+        "1": "تسليم حسب القناة",
+        "2": "إشعارات سير العمل"
+      }
+    },
+    "slack": {
+      "publisher": "Slack",
+      "description": "إرسال إشعارات العقود والموافقات إلى Slack.",
+      "features": {
+        "0": "دعم webhook وارد",
+        "1": "قناة افتراضية اختيارية",
+        "2": "تنبيهات الفريق"
+      }
+    },
+    "google_chat": {
+      "publisher": "Google",
+      "description": "تسليم الإشعارات إلى مساحات Google Chat.",
+      "features": {
+        "0": "رابط webhook للمساحة",
+        "1": "تنبيهات التعاون",
+        "2": "تسليم سريع"
+      }
+    },
+    "sms": {
+      "publisher": "Twilio",
+      "description": "إرسال SMS للأحداث الحرجة.",
+      "features": {
+        "0": "Twilio أو وضع التطوير",
+        "1": "رقم مرسل قابل للتكوين",
+        "2": "إشعارات عالية الأولوية"
+      }
+    },
+    "webhook": {
+      "publisher": "منصة CLM",
+      "description": "إرسال حمولات الإشعار إلى أي نقطة HTTPS.",
+      "features": {
+        "0": "URL وطريقة HTTP مخصصة",
+        "1": "رأس تفويض اختياري",
+        "2": "تكامل مع أي نظام"
+      }
+    },
+    "push": {
+      "publisher": "Google Firebase",
+      "description": "إشعارات push للجوال والمتصفح.",
+      "features": {
+        "0": "تسليم FCM",
+        "1": "وضع no-op للتطوير",
+        "2": "تنبيهات متعددة الأجهزة"
+      }
+    },
+    "sap": {
+      "publisher": "SAP",
+      "description": "التكامل مع SAP S/4HANA أو SAP BTP.",
+      "features": {
+        "0": "اتصال OData / RFC",
+        "1": "بيانات اعتماد OAuth",
+        "2": "ربط معرف النظام"
+      }
+    },
+    "oracle_fusion": {
+      "publisher": "Oracle",
+      "description": "Oracle Fusion Cloud ERP و HCM.",
+      "features": {
+        "0": "REST API أساسي",
+        "1": "تخزين آمن للبيانات",
+        "2": "توجيه معرف التكامل"
+      }
+    },
+    "intra": {
+      "publisher": "Intra",
+      "description": "ناقل داخلي للرسائل وسير العمل.",
+      "features": {
+        "0": "بوابة API للمستأجر",
+        "1": "مصادقة API key",
+        "2": "توجيه الأحداث الداخلية"
+      }
+    }
+  },
+  "form": {
+    "configureType": "تكوين {{type}}",
+    "displayName": "اسم العرض",
+    "displayNamePlaceholder": "اختياري — اتركه فارغاً للاحتفاظ بالاسم الحالي",
+    "autoNameHint": "يُعيَّن الاسم تلقائياً. يمكنك إعادة تسميته لاحقاً من إدارة.",
+    "name": "اسم الموصل",
+    "namePlaceholder": "مثال: تنبيهات Teams للإنتاج",
+    "nameRequired": "الاسم مطلوب",
+    "category": "الفئة",
+    "categoryRequired": "الفئة مطلوبة",
+    "type": "نوع الموصل",
+    "typeRequired": "نوع الموصل مطلوب",
+    "description": "الوصف",
+    "descriptionPlaceholder": "ملاحظات اختيارية للمسؤولين",
+    "connectionSettings": "إعدادات الاتصال",
+    "isDefault": "استخدام كافتراضي لهذا النوع",
+    "isDefaultEsign": "استخدام كموفر التوقيع الإلكتروني الافتراضي",
+    "useHostedCredentials": "استخدام بيانات اعتماد المنصة",
+    "migrateConfirm": "سيتم إعادة تشغيل {{count}} توقيع قيد التنفيذ على موفر التوقيع الجديد. سيحصل الموقعون على رابط جديد وسيتوقف القديم. متابعة؟",
+    "testFailed": "تعذر التحقق من بيانات اعتماد التوقيع الإلكتروني. راجع القيم وحاول مرة أخرى.",
+    "testOkDocuseal": "تم الاتصال بـ DocuSeal",
+    "testOkDocusign": "تم الاتصال بـ DocuSign",
+    "migrateProgress": "ترحيل التوقيع الإلكتروني: {{migrated}} / {{total}} ({{status}})",
+    "migrateFailed": "فشل: {{ids}}",
+    "active": "نشط",
+    "webhookListenerUrl": "رابط الويب هوك (الصقه في لوحة المورد)",
+    "webhookListenerHint": "انسخ هذا الرابط إلى DocuSeal أو DocuSign Connect. يلزم HTTPS عام.",
+    "docusealBaseUrl": "عنوان DocuSeal API",
+    "docusealBaseUrlPlaceholder": "https://api.docuseal.com",
+    "signingHost": "مضيف التوقيع",
+    "signingHostPlaceholder": "https://docuseal.com",
+    "docusealTemplateId": "معرّف القالب",
+    "docusealTemplateIdPlaceholder": "مثال 5092999",
+    "webhookSecret": "سر الويب هوك",
+    "docusignBasePath": "مسار DocuSign REST",
+    "docusignBasePathPlaceholder": "https://demo.docusign.net/restapi",
+    "docusignOauthBasePath": "مسار OAuth",
+    "docusignOauthPlaceholder": "account-d.docusign.com",
+    "integrationKey": "مفتاح التكامل",
+    "docusignUserId": "معرف المستخدم",
+    "docusignAccountId": "معرف الحساب",
+    "rsaPrivateKey": "المفتاح الخاص RSA",
+    "webhookHmacKey": "مفتاح HMAC",
+    "connectConfigurationId": "معرف إعداد Connect",
+    "active": "نشط",
+    "fieldRequired": "هذا الحقل مطلوب",
+    "fromEmail": "البريد المرسل",
+    "fromEmailPlaceholder": "notifications@company.com",
+    "replyTo": "البريد للرد",
+    "replyToPlaceholder": "support@company.com",
+    "emailProvider": "مزود البريد",
+    "providerSes": "AWS SES",
+    "providerSmtp": "SMTP",
+    "smtpHost": "مضيف SMTP",
+    "smtpPort": "منفذ SMTP",
+    "smtpUser": "اسم مستخدم SMTP",
+    "smtpPassword": "كلمة مرور SMTP",
+    "webhookUrl": "رابط webhook الوارد",
+    "teamsWebhookPlaceholder": "https://outlook.office.com/webhook/…",
+    "slackWebhookPlaceholder": "https://hooks.slack.com/services/…",
+    "gchatWebhookPlaceholder": "https://chat.googleapis.com/v1/spaces/…",
+    "slackChannel": "القناة الافتراضية (اختياري)",
+    "slackChannelPlaceholder": "#general",
+    "smsProvider": "مزود SMS",
+    "providerTwilio": "Twilio",
+    "providerConsole": "Console (تطوير)",
+    "fromNumber": "رقم المرسل",
+    "fromNumberPlaceholder": "+1234567890",
+    "apiKey": "مفتاح API",
+    "webhookEndpoint": "رابط Webhook",
+    "webhookEndpointPlaceholder": "https://api.example.com/notify",
+    "httpMethod": "طريقة HTTP",
+    "methodPost": "POST",
+    "methodPut": "PUT",
+    "authHeader": "رأس Authorization",
+    "pushProvider": "مزود الدفع",
+    "providerFcm": "Firebase Cloud Messaging",
+    "providerNoop": "No-op (تطوير)",
+    "baseUrl": "رابط الأساس",
+    "sapBaseUrlPlaceholder": "https://sap.example.com/sap/opu/odata",
+    "fusionBaseUrlPlaceholder": "https://fa.example.com/fscmRestApi",
+    "intraBaseUrlPlaceholder": "https://intra.example.com/api",
+    "clientId": "معرف العميل",
+    "clientSecret": "سر العميل",
+    "systemId": "معرف النظام",
+    "systemIdPlaceholder": "PRD",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "integrationId": "معرف التكامل",
+    "tenantId": "معرف المستأجر"
+  }
+}

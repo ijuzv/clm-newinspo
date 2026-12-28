@@ -1,0 +1,197 @@
+{
+  "title": "الإعدادات",
+  "description": "إعدادات المنصة الافتراضية، وبادئات الوحدات، والمشغّلات.",
+  "tabsAria": "أقسام الإعدادات",
+  "tabs": {
+    "platform": "المنصة",
+    "prefix": "إعدادات الوحدات",
+    "triggers": "المشغّلات",
+    "category": "الفئات"
+  },
+  "category": {
+    "title": "فئات طلبات تقديم العروض",
+    "description": "إدارة الفئات المتاحة لطلبات تقديم العروض.",
+    "name": "الاسم",
+    "createdAt": "تاريخ الإنشاء",
+    "status": "الحالة",
+    "search": "البحث في الفئات",
+    "add": "إضافة فئة",
+    "addTitle": "إضافة فئة",
+    "namePlaceholder": "مثال: IT & Software",
+    "nameHint": "الأحرف الإنجليزية والمسافات وعلامة & فقط.",
+    "nameRequired": "أدخل اسم الفئة.",
+    "nameInvalid": "استخدم الأحرف الإنجليزية والمسافات وعلامة & فقط.",
+    "duplicate": "توجد فئة مطابقة بالفعل.",
+    "created": "تمت إضافة الفئة.",
+    "createFailed": "تعذرت إضافة الفئة.",
+    "loadFailed": "تعذر تحميل الفئات.",
+    "empty": "لم يُعثر على فئات."
+  },
+  "save": "حفظ",
+  "saved": "تم حفظ الإعدادات.",
+  "saveFailed": "تعذر حفظ الإعدادات.",
+  "loadFailed": "تعذر تحميل الإعدادات.",
+  "platform": {
+    "theme": "السمة الافتراضية",
+    "themeHint": "المظهر الافتراضي للمستخدمين الجدد. لا يتجاوز التفضيل الشخصي الحالي.",
+    "themeOptions": {
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "النظام"
+    },
+    "logo": "الشعار",
+    "logoHint": "شعار العلامة للمنصة كهوية افتراضية.",
+    "branding": "الهوية البصرية",
+    "brandingHint": "الشعارات والعنوان المعروضان في رأس التطبيق ورؤوس النماذج الجديدة.",
+    "logoLight": "شعار السمة الفاتحة",
+    "logoDark": "شعار السمة الداكنة",
+    "logoMock": "يُستخدم في ملفات MSA PDF كشعار الشركة.",
+    "logoRemove": "إزالة الشعار",
+    "logoInvalidType": "استخدم صورة JPEG أو PNG أو WebP.",
+    "websiteTitle": "عنوان التطبيق",
+    "websiteTitleHint": "الاسم الظاهر بجانب الشعار في رأس التطبيق.",
+    "websiteTitlePlaceholder": "ContractOS",
+    "primaryColor": "اللون الأساسي",
+    "primaryColorHint": "الأزرار والروابط والتنقل النشط.",
+    "secondaryColor": "اللون الثانوي",
+    "secondaryColorHint": "التمرير ونص التمييز.",
+    "colorInvalid": "استخدم لوناً سداسياً مثل #4f46e5.",
+    "contrastAdjusted": "عُدّل أحد الظلال ليبقى النص وعناصر التحكم مقروءة.",
+    "colorPreview": "معاينة الألوان",
+    "language": "اللغة الافتراضية",
+    "languageHint": "اللغة الافتراضية للمستخدمين الجدد ومحتوى النظام.",
+    "timezone": "المنطقة الزمنية",
+    "timezoneHint": "المنطقة الزمنية الافتراضية للمنصة.",
+    "dateTimeFormat": "تنسيق التاريخ والوقت",
+    "dateTimeFormatHint": "التنسيقات الافتراضية للتواريخ والأوقات عبر المنصة.",
+    "dateFormat": "تنسيق التاريخ",
+    "timeFormat": "تنسيق الوقت"
+  },
+  "syncJobs": {
+    "title": "المهام المجدولة",
+    "hint": "الجداول للقراءة فقط باستثناء فترة مزامنة Oracle Fusion (بالدقائق).",
+    "interval": "فترة مزامنة Fusion",
+    "minutes": "د",
+    "yes": "نعم",
+    "no": "لا",
+    "columns": {
+      "name": "الاسم",
+      "description": "الوصف",
+      "schedule": "الجدول",
+      "enabled": "مفعّل"
+    },
+    "fusion": {
+      "name": "مزامنة Oracle Fusion",
+      "description": "استطلاع Oracle Fusion بفترة قابلة للتكوين."
+    }
+  },
+  "cron": {
+    "jobs": {
+      "slaAutoApprove": {
+        "name": "الموافقة التلقائية لـ SLA",
+        "description": "الموافقة التلقائية على الموافقات التي تجاوزت اتفاقية مستوى الخدمة."
+      },
+      "slaEscalate": {
+        "name": "تصعيد SLA",
+        "description": "تصعيد الموافقات المتأخرة وفق قواعد سير العمل."
+      },
+      "delegateExpire": {
+        "name": "انتهاء تفويضات الإنابة",
+        "description": "إنهاء تعيينات الإنابة المحددة بتاريخ."
+      },
+      "contractExpire": {
+        "name": "انتهاء عقود المستودع",
+        "description": "وضع علامة على العقود المنتهية في المستودع."
+      },
+      "contractActivateUpcoming": {
+        "name": "تفعيل العقود القادمة",
+        "description": "تفعيل عقود التجديد القادمة عند حلول تاريخ البدء."
+      },
+      "tenantCapacityReconcile": {
+        "name": "مطابقة سعة المستأجر",
+        "description": "كل ساعة: تحديث عدد المقاعد واستخدام تخزين Submissions في S3."
+      }
+    }
+  },
+  "prefix": {
+    "title": "إعدادات الوحدات",
+    "hint": "اضبط بادئة المؤسسة والتنسيق لكل وحدة. بادئات النظام ثابتة لكل وحدة.",
+    "sectionHint": "رمز النظام {{code}}. بادئة المؤسسة والتنسيق قابلان للتعديل.",
+    "systemPrefix": "بادئة النظام",
+    "systemPrefixHint": "ثابتة من المنصة لهذه الوحدة.",
+    "orgPrefix": "بادئة المؤسسة",
+    "orgPrefixHint": "حتى 5 أحرف كبيرة (A–Z)، مثل ACME.",
+    "format": "التنسيق",
+    "modes": {
+      "sequence": "تسلسل",
+      "timestamp": "طابع زمني"
+    },
+    "timestampFormat": "تنسيق الطابع الزمني",
+    "timestampFormatHint": "يُستخدم عندما يكون التنسيق طابعاً زمنياً.",
+    "sequenceSteps": "الخطوات",
+    "sequenceStepsHint": "أصفار فقط. العرض هو عدد الأصفار، مثل 0000 → أربعة أرقام.",
+    "sequenceStart": "البداية",
+    "sequenceStartHint": "رقم البداية المُعد. المعرّف الحالي هو آخر تسلسل مُصدر.",
+    "orgPrefixRequired": "بادئة المؤسسة مطلوبة لكل وحدة.",
+    "sequenceStepsZerosOnly": "يجب أن تحتوي الخطوات على أصفار فقط (مثل 0000).",
+    "sequencePadTooSmall": "الخطوات أصغر من أن تتسع للتسلسل المُولَّد أخيراً.",
+    "preview": "معاينة",
+    "currentId": "المعرّف الحالي",
+    "workflowTitle": "سير عمل اعتماد طلب العروض",
+    "workflowHint": "عند التفعيل، تمر طلبات العروض المقدمة عبر سير عمل الاعتماد. عند الإيقاف، يُنشر الطلب دون سير عمل.",
+    "workflowRequired": "سير عمل اعتماد طلب العروض مطلوب",
+    "noneAvailable": "لا توجد إعدادات وحدات متاحة.",
+    "modules": {
+      "formsubmissions": "تقديم النماذج",
+      "contracts": "مستودع العقود",
+      "rfp": "طلب العروض",
+      "proposals": "العروض",
+      "evaluation": "التقييم"
+    }
+  },
+  "triggers": {
+    "title": "المشغّلات المجدولة",
+    "hint": "فترة تجديد العقد قابلة للتعديل (عدد الأيام قبل انتهاء العقد). الاتجاه ثابت على قبل.",
+    "empty": "لا توجد مشغّلات بعد.",
+    "edit": "تعديل",
+    "deactivate": "تعطيل",
+    "cancel": "إلغاء",
+    "createTitle": "إضافة مشغّل",
+    "editTitle": "تعديل المشغّل",
+    "formHint": "للتجديد: عدد الأيام قبل تاريخ انتهاء العقد.",
+    "columns": {
+      "type": "النوع",
+      "action": "الإجراء",
+      "offset": "الإزاحة",
+      "active": "نشط",
+      "actions": "إجراءات"
+    },
+    "fields": {
+      "triggerType": "نوع المشغّل",
+      "entityType": "نوع الكيان",
+      "action": "الإجراء",
+      "anchorField": "حقل المرجع",
+      "offsetDays": "أيام الإزاحة",
+      "offsetDirection": "الاتجاه"
+    },
+    "directions": {
+      "before": "قبل",
+      "after": "بعد"
+    },
+    "daysBefore_one": "يوم واحد قبل",
+    "daysBefore_other": "{{count}} أيام قبل",
+    "daysBeforeSuffix": "أيام قبل",
+    "types": {
+      "contract_renewal": "تجديد العقد"
+    },
+    "entities": {
+      "contract": "العقد"
+    },
+    "anchors": {
+      "contractEndDate": "تاريخ انتهاء العقد"
+    },
+    "actions": {
+      "show_renewal_button": "إظهار زر التجديد"
+    }
+  }
+}

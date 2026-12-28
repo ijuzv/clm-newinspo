@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /><title>Tenant approved</title></head>
+  <body style="font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.5;">
+    <h1 style="font-size: 20px;">Tenant approved — provisioning queued</h1>
+    <p>
+      <strong><%= displayId %></strong> (<%= name %> / <%= slug %>) was approved
+      and is waiting in the provisioning queue.
+    </p>
+    <% if (plan) { %><p>Plan: <%= plan %></p><% } %>
+    <% if (region) { %><p>Region: <%= region %></p><% } %>
+    <% if (actionUrl) { %>
+      <p><a href="<%= actionUrl %>" style="color: #2563eb;">Open Provisioning</a></p>
+    <% } %>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+{
+  "title": "Configurations",
+  "description": "Platform defaults, module prefixes, and triggers.",
+  "tabsAria": "Configuration sections",
+  "tabs": {
+    "platform": "Platform",
+    "prefix": "Module settings",
+    "triggers": "Triggers",
+    "category": "Category"
+  },
+  "category": {
+    "title": "RFP categories",
+    "description": "Manage the categories available for RFPs.",
+    "name": "Name",
+    "createdAt": "Created",
+    "status": "Status",
+    "search": "Search categories",
+    "add": "Add Category",
+    "addTitle": "Add category",
+    "namePlaceholder": "e.g. IT & Software",
+    "nameHint": "Letters, spaces, and & only.",
+    "nameRequired": "Enter a category name.",
+    "nameInvalid": "Use letters, spaces, and & only.",
+    "duplicate": "A matching category already exists.",
+    "created": "Category added.",
+    "createFailed": "Could not add category.",
+    "loadFailed": "Could not load categories.",
+    "empty": "No categories found."
+  },
+  "save": "Save",
+  "saved": "Configuration saved.",
+  "saveFailed": "Could not save configuration.",
+  "loadFailed": "Could not load configuration.",
+  "platform": {
+    "theme": "Default theme",
+    "themeHint": "Default appearance for new users. Does not override an existing personal preference.",
+    "themeOptions": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "logo": "Logo",
+    "logoHint": "Platform branding logo shown as the default identity.",
+    "branding": "Branding",
+    "brandingHint": "Logos and title shown in the app header and new form headers.",
+    "logoLight": "Light theme logo",
+    "logoDark": "Dark theme logo",
+    "logoLightHint": "Shown in light mode header",
+    "logoDarkHint": "Shown in dark mode header",
+    "logoUpload": "Upload logo",
+    "logoChange": "Change",
+    "logoUploading": "Uploading…",
+    "logoFormats": "JPEG, PNG, or WebP",
+    "logoMock": "Used on MSA PDFs as the company logo.",
+    "logoRemove": "Remove",
+    "logoInvalidType": "Use a JPEG, PNG, or WebP image.",
+    "brandPreview": "Header preview",
+    "brandPreviewHint": "How the logo and title appear in the app bar.",
+    "websiteTitle": "App title",
+    "websiteTitleHint": "Name shown next to the logo in the app header.",
+    "websiteTitlePlaceholder": "ContractOS",
+    "primaryColor": "Primary color",
+    "primaryColorHint": "Buttons, links, and active navigation.",
+    "secondaryColor": "Secondary color",
+    "secondaryColorHint": "Hover and accent text.",
+    "colorInvalid": "Use a hex color such as #4f46e5.",
+    "contrastAdjusted": "A shade was adjusted so text and controls stay readable.",
+    "colorPreview": "Color preview",
+    "language": "Default language",
+    "languageHint": "Default locale for new users and system content.",
+    "timezone": "Timezone",
+    "timezoneHint": "Default timezone for the platform.",
+    "dateTimeFormat": "Date & time format",
+    "dateTimeFormatHint": "Default formats for dates and times across the platform.",
+    "dateFormat": "Date format",
+    "timeFormat": "Time format"
+  },
+  "syncJobs": {
+    "title": "Scheduled jobs",
+    "hint": "Schedules are read-only except Oracle Fusion sync interval (minutes).",
+    "interval": "Fusion sync interval",
+    "minutes": "min",
+    "yes": "Yes",
+    "no": "No",
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "schedule": "Schedule",
+      "enabled": "Enabled"
+    },
+    "fusion": {
+      "name": "Oracle Fusion sync",
+      "description": "Poll Oracle Fusion on a configurable interval."
+    }
+  },
+  "cron": {
+    "jobs": {
+      "slaAutoApprove": {
+        "name": "SLA auto-approve",
+        "description": "Auto-approve approvals that have exceeded SLA."
+      },
+      "slaEscalate": {
+        "name": "SLA escalate",
+        "description": "Escalate overdue approvals per workflow SLA rules."
+      },
+      "delegateExpire": {
+        "name": "Delegate mappings expire",
+        "description": "Expire dated delegation mappings."
+      },
+      "contractExpire": {
+        "name": "Contract repository expire",
+        "description": "Mark expired contracts in the repository."
+      },
+      "contractActivateUpcoming": {
+        "name": "Contract repository activate upcoming",
+        "description": "Activate upcoming renewal contracts when their start date arrives."
+      },
+      "tenantCapacityReconcile": {
+        "name": "Tenant capacity reconcile",
+        "description": "Every hour: refresh seat count and S3 Submissions storage usage."
+      }
+    }
+  },
+  "prefix": {
+    "title": "Module settings",
+    "hint": "Set org prefix and format per module. System prefixes are fixed per module.",
+    "sectionHint": "System code {{code}}. Org prefix and format are configurable.",
+    "systemPrefix": "System prefix",
+    "systemPrefixHint": "Fixed by the platform for this module.",
+    "orgPrefix": "Org prefix",
+    "orgPrefixHint": "Up to 5 capital letters (A–Z), e.g. ACME.",
+    "format": "Format",
+    "modes": {
+      "sequence": "Sequence",
+      "timestamp": "Timestamp"
+    },
+    "timestampFormat": "Timestamp format",
+    "timestampFormatHint": "Used when format is timestamp.",
+    "sequenceSteps": "Steps",
+    "sequenceStepsHint": "Only zeros. Width is the number of zeros, e.g. 0000 → four digits.",
+    "sequenceStart": "Start",
+    "sequenceStartHint": "Configured starting number. Current ID is the last issued sequence.",
+    "orgPrefixRequired": "Organization prefix is required for every module.",
+    "sequenceStepsZerosOnly": "Steps can only contain zeros (e.g. 0000).",
+    "sequencePadTooSmall": "Steps are too small for the last generated sequence.",
+    "preview": "Preview",
+    "currentId": "Current ID",
+    "workflowTitle": "RFP approval workflow",
+    "workflowHint": "When required, submitted RFPs go through the approval workflow. When off, submit publishes without workflow.",
+    "workflowRequired": "RFP approval workflow required",
+    "noneAvailable": "No module settings available.",
+    "modules": {
+      "formsubmissions": "Form submissions",
+      "contracts": "Contract repository",
+      "rfp": "RFP",
+      "proposals": "Proposals",
+      "evaluation": "Evaluation"
+    }
+  },
+  "triggers": {
+    "title": "Scheduled triggers",
+    "hint": "Contract renewal offset is editable (days before contract end). Direction is fixed to before.",
+    "empty": "No triggers configured yet.",
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "cancel": "Cancel",
+    "createTitle": "Add trigger",
+    "editTitle": "Edit trigger",
+    "formHint": "Edit offset days only. Renewal uses days before contract end date.",
+    "columns": {
+      "type": "Type",
+      "action": "Action",
+      "offset": "Offset",
+      "active": "Active",
+      "actions": "Actions"
+    },
+    "fields": {
+      "triggerType": "Trigger type",
+      "entityType": "Entity type",
+      "action": "Action",
+      "anchorField": "Anchor field",
+      "offsetDays": "Offset days",
+      "offsetDirection": "Direction"
+    },
+    "directions": {
+      "before": "Before",
+      "after": "After"
+    },
+    "daysBefore_one": "{{count}} day before",
+    "daysBefore_other": "{{count}} days before",
+    "daysBeforeSuffix": "days before",
+    "types": {
+      "contract_renewal": "Contract renewal"
+    },
+    "entities": {
+      "contract": "Contract"
+    },
+    "anchors": {
+      "contractEndDate": "Contract end date"
+    },
+    "actions": {
+      "show_renewal_button": "Show renewal button"
+    }
+  }
+}

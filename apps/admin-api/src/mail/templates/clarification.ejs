@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /><title>Clarification needed</title></head>
+  <body style="font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.5;">
+    <h1 style="font-size: 20px;">Clarification needed</h1>
+    <p>Hi <%= name %>,</p>
+    <p>
+      We need more information for <strong><%= displayId %></strong> (<%= slug %>).
+    </p>
+    <% if (reason) { %>
+      <p><strong>Details:</strong> <%= reason %></p>
+    <% } %>
+    <% if (actionUrl) { %>
+      <p><a href="<%= actionUrl %>" style="color: #2563eb;">Provide Clarification</a></p>
+    <% } %>
+  </body>
+</html>

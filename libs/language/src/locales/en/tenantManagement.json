@@ -1,0 +1,280 @@
+{
+  "title": "Tenants",
+  "eyebrow": "Super Admin",
+  "description": "Onboard tenants and manage limits and feature access.",
+  "listTitle": "All tenants",
+  "listDescription": "Sorted by tenant ID",
+  "listSummary_one": "{{count}} tenant",
+  "listSummary_other": "{{count}} tenants",
+  "newTenant": "Create tenant",
+  "createTitle": "Create tenant",
+  "createDescription": "Save a draft, assign plan and region, then generate an invite. No infrastructure is provisioned until DevOps completes the pipeline.",
+  "editTitle": "Edit tenant",
+  "editDescription": "Update tenant settings in draft, invited, or clarification status.",
+  "editLocked": "Editing is only allowed when status is draft, invited, or clarification.",
+  "save": "Save changes",
+  "saveDraft": "Save draft",
+  "deleteDraft": "Delete draft",
+  "create": "Create tenant",
+  "cancel": "Cancel",
+  "backToList": "Tenants",
+  "restrictionNote": "Draft tenants have no infrastructure, database, or email until provisioning runs. Seat count and storage quota gate service capacity.",
+  "draftNote": "Draft — edit tenant details, assign plan and region, then send an invite.",
+  "tabs": {
+    "overview": "Overview",
+    "infra": "Infra",
+    "details": "Edit tenant",
+    "features": "Feature configuration"
+  },
+  "overviewDescription": "Usage, billing, and licence entitlements for this tenant.",
+  "overview": {
+    "identityTitle": "Tenant identity",
+    "atAGlance": "At a glance",
+    "detailsTitle": "Tenant details",
+    "detailsDescription": "Organization profile for this tenant."
+  },
+  "infrastructure": {
+    "title": "Infrastructure Overview",
+    "subtitle": "AWS infrastructure health and operational overview for {{tenant}}",
+    "lastUpdated": "Last updated: {{time}}",
+    "refresh": "Refresh",
+    "openDashboard": "Open Dashboard ↗",
+    "summary": {
+      "accounts": "AWS Accounts",
+      "ec2": "EC2 Instances",
+      "rds": "RDS Databases",
+      "lambda": "Lambda Functions",
+      "s3": "S3 Buckets",
+      "alarms": "CloudWatch Alarms"
+    },
+    "filters": {
+      "environment": "Environment",
+      "region": "Region",
+      "timeRange": "Time Range",
+      "all": "All",
+      "allRegions": "All Regions",
+      "production": "Production",
+      "staging": "Staging",
+      "development": "Development",
+      "last24h": "Last 24 Hours",
+      "last7d": "Last 7 Days",
+      "last30d": "Last 30 Days"
+    },
+    "embed": {
+      "title": "AWS Infrastructure Dashboard",
+      "environment": "{{tenant}} {{env}} Environment",
+      "connected": "Connected"
+    },
+    "charts": {
+      "resourceDistribution": "Resource Distribution",
+      "cloudWatchAlerts": "CloudWatch Alerts"
+    },
+    "sections": {
+      "summary": "Health summary",
+      "compute": "Compute",
+      "database": "Database",
+      "serverless": "Serverless",
+      "storage": "Storage",
+      "monitoring": "Monitoring"
+    },
+    "compute": {
+      "running": "Running",
+      "stopped": "Stopped",
+      "cpu": "CPU utilization"
+    },
+    "database": {
+      "available": "Available instances",
+      "storage": "Storage",
+      "connections": "Connections",
+      "cpu": "CPU utilization"
+    },
+    "serverless": {
+      "invocations": "Invocations",
+      "errors": "Errors",
+      "duration": "Avg duration"
+    },
+    "storage": {
+      "buckets": "Bucket count",
+      "consumed": "Storage consumed",
+      "growth": "Growth (30d)"
+    },
+    "monitoring": {
+      "active": "Active alarms",
+      "critical": "Critical",
+      "warning": "Warning",
+      "resolved": "Resolved"
+    },
+    "states": {
+      "loading": "Loading infrastructure dashboard...",
+      "unavailableTitle": "Dashboard unavailable",
+      "unavailable": "Infrastructure dashboard is currently unavailable.",
+      "noAccessTitle": "Access denied",
+      "noAccess": "You don't have permission to view this dashboard."
+    }
+  },
+  "fields": {
+    "tenantName": "Tenant name",
+    "organizationName": "Tenant name",
+    "tenantId": "Tenant ID",
+    "domainName": "Domain",
+    "plan": "Plan",
+    "status": "Status",
+    "maxUsers": "User seats",
+    "storageQuotaGb": "Storage Capacity (GB)",
+    "maxUsersShort": "Seats",
+    "storageShort": "Storage",
+    "region": "Region",
+    "inviteEmail": "Invite contact email",
+    "email": "Mail ID",
+    "expectedUsers": "Expected users",
+    "whatTheyWant": "What they want",
+    "businessUseCase": "Business / use case",
+    "assignDevOps": "Assign DevOps"
+  },
+  "regions": {
+    "ap-southeast-2": "Asia Pacific (Sydney)",
+    "us-east-1": "US East (N. Virginia)"
+  },
+  "plans": {
+    "starter": "Starter",
+    "standard": "Standard",
+    "enterprise": "Enterprise",
+    "customized": "Customized"
+  },
+  "statuses": {
+    "draft": "Draft",
+    "invited": "Invited",
+    "clarification": "Clarification",
+    "pending_review": "Pending review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "provisioned": "Provisioned",
+    "active": "Active",
+    "inactive": "Inactive",
+    "suspended": "Suspended"
+  },
+  "features": {
+    "title": "Features",
+    "description": "Select the required features and modules to enable for this tenant.",
+    "customizedHint": "Select the features included for this customized plan.",
+    "customizedRequired": "Select at least one feature for a customized plan.",
+    "mappedCustomized": "Features selected for this customized plan.",
+    "mappedPlan": "Features included with this plan.",
+    "empty": "No features mapped yet.",
+    "modules": "Modules",
+    "clientFeatures": "Client features",
+    "clientFeaturesHint": "These are the client modules for the selected feature.",
+    "permissions": "Permissions",
+    "enabled": "On",
+    "disabled": "Off",
+    "featureAccess": "Feature access",
+    "selectPrompt": "Select a feature to manage its modules and permissions.",
+    "expandModule": "Expand module",
+    "collapseModule": "Collapse module",
+    "save": "Save features",
+    "saveChanges": "Save changes",
+    "saveSuccess": "Features saved. Sync to the client portal when ready.",
+    "saveConfirmTitle": "Confirm feature changes",
+    "saveConfirmHint": "Review what will be saved for this tenant, then confirm.",
+    "diffNone": "None",
+    "syncToClient": "Sync to client portal",
+    "syncSuccess": "Synced to client portal.",
+    "syncFailed": "Couldn't sync to client portal.",
+    "syncConfirmTitle": "Confirm sync to client portal",
+    "syncConfirmHint": "Save changes first if you still have unsaved edits. Review what will change on the client database, then confirm.",
+    "diffExisting": "Already enabled",
+    "diffNewlyEnabled": "Newly enabled",
+    "diffRemoved": "Removed / disabled",
+    "lastSynced": "Last synced {{at}}",
+    "requestPreviewTitle": "API request preview",
+    "requestPreviewHint": "Payload that will be sent when the features API is wired. No backend call yet.",
+    "dismissPreview": "Dismiss"
+  },
+  "activate": {
+    "syncRequiredTitle": "Sync required before activate",
+    "syncRequiredBody": "Entitlements are pending sync. Open the Features tab, sync to the client database, then activate.",
+    "confirmTitle": "Activate tenant?",
+    "confirmBody": "This will activate the tenant and synchronize the approved features to the tenant database.",
+    "featuresHeading": "Features to be enabled"
+  },
+  "modules": {
+    "contracts": "Contracts",
+    "forms": "Forms",
+    "workflows": "Workflows",
+    "inbox": "Inbox",
+    "userManagement": "User management",
+    "notifications": "Notifications"
+  },
+  "permissions": {
+    "contractsCreate": "Create contracts",
+    "contractsApprove": "Approve contracts",
+    "formsManage": "Manage forms",
+    "workflowsManage": "Manage workflows",
+    "usersManage": "Manage users",
+    "notificationsSend": "Send notifications"
+  },
+  "empty": "No tenants yet",
+  "emptyHint": "Create the first tenant to start onboarding clients.",
+  "loadFailed": "Couldn't load tenants.",
+  "saveFailed": "Couldn't save tenant.",
+  "createFailed": "Couldn't create tenant.",
+  "created": "Tenant created.",
+  "saved": "Tenant saved.",
+  "draftSaved": "Draft saved.",
+  "inviteFailed": "Couldn't send invite.",
+  "sendInvite": "Generate invite",
+  "inviteSending": "Sending…",
+  "inviteEmailPlaceholder": "onboarding@client.example.com",
+  "inviteEmailHint": "Generates a secure token, registration URL with expiry, and sends a simulated invite email.",
+  "inviteSentTitle": "Invitation sent",
+  "inviteSentDescription": "Onboarding invite queued for {{email}} (simulated).",
+  "inviteLinkLabel": "Registration URL",
+  "invitePayloadLabel": "Invite payload",
+  "inviteConfigureFeatures": "Configure features",
+  "featureToggleFailed": "Couldn't update feature.",
+  "tenantIdHint": "Lowercase slug used as CLIENT_SLUG — e.g. acme",
+  "domainHint": "Primary domain — e.g. acme.example.com",
+  "metaUsers": "{{count}} seats",
+  "metaStorage": "{{count}} GB",
+  "unitSeats": "seats",
+  "unitStorage": "GB",
+  "statusUpdateFailed": "Couldn't update status.",
+  "actions": {
+    "menu": "More",
+    "open": "Open",
+    "manageFeatures": "Features",
+    "setStatus": "Status",
+    "current": "current"
+  },
+  "legal": {
+    "agreeLead": "I agree to the",
+    "termsLink": "Terms and Conditions",
+    "and": "and",
+    "privacyLink": "Privacy Policy",
+    "required": "Required to submit for review.",
+    "acceptedOn": "Accepted on {{date}}.",
+    "eyebrow": "Legal",
+    "termsTitle": "Terms and Conditions",
+    "privacyTitle": "Privacy Policy",
+    "terms": {
+      "agreementTitle": "Agreement",
+      "agreementBody": "By submitting your organization for review, you agree to these terms and the privacy policy.",
+      "reviewTitle": "Review",
+      "reviewBody": "A platform administrator reviews the request before your tenant is provisioned. Submission does not by itself create infrastructure or grant access.",
+      "useTitle": "Acceptable use",
+      "useBody": "Use the service for lawful contract and organization administration. Do not share accounts, attempt unauthorized access, or submit unlawful content.",
+      "dutyTitle": "Your responsibilities",
+      "dutyBody": "You are responsible for the accuracy of the organization details and the contact email you provide."
+    },
+    "privacy": {
+      "collectTitle": "What we collect",
+      "collectBody": "We store the organization name, contact email, domain, region, requested seats and storage, and the time you accept these terms.",
+      "whyTitle": "Why",
+      "whyBody": "We use this information to review your request, provision the tenant, and operate the service.",
+      "whoTitle": "Who can see it",
+      "whoBody": "Platform administrators who review registrations and handle support can see this record.",
+      "keepTitle": "How long we keep it",
+      "keepBody": "We keep it for as long as the tenant record exists and as needed to operate the service."
+    }
+  }
+}

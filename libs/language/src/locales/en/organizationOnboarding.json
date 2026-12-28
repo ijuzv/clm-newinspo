@@ -1,0 +1,121 @@
+{
+  "eyebrow": "Super Admin",
+  "yes": "Yes",
+  "no": "No",
+  "columns": {
+    "submitted": "Submitted",
+    "stage": "Stage",
+    "progress": "Progress",
+    "updated": "Updated",
+    "provisioned": "Provisioned"
+  },
+  "fields": {
+    "contactName": "Contact name",
+    "contactEmail": "Contact email",
+    "industry": "Industry",
+    "country": "Country"
+  },
+  "registrationStatus": {
+    "pending_review": "Pending review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "changes_requested": "Changes requested"
+  },
+  "activationStatus": {
+    "activated": "Tenant active",
+    "ready": "Ready to activate",
+    "blocked": "Blocked",
+    "syncing": "Syncing configuration…",
+    "welcomeEmail": "Sending welcome email…"
+  },
+  "provisioningStage": {
+    "pending_queue": "Pending queue",
+    "accepted": "Accepted",
+    "infrastructure": "Provision infrastructure",
+    "backend": "Deploy backend",
+    "frontend": "Deploy frontend",
+    "secrets": "Configure secrets",
+    "migration": "Run migration",
+    "seed": "Seed data",
+    "smoke_test": "Smoke test",
+    "complete": "Completed",
+    "failed": "Failed",
+    "queued": "Pending queue",
+    "database": "Database",
+    "deploy": "Deploying",
+    "features": "Features",
+    "activation": "Activation"
+  },
+  "pipelineSteps": {
+    "accept": "Accept provision",
+    "infrastructure": "Provision infrastructure",
+    "backend": "Deploy backend",
+    "frontend": "Deploy frontend",
+    "secrets": "Configure secrets",
+    "migration": "Run migration",
+    "seed": "Seed data",
+    "smoke_test": "Smoke test (optional)",
+    "complete": "Mark completed"
+  },
+  "actions": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "requestChanges": "Request changes",
+    "assignDevOps": "Assign DevOps",
+    "review": "Review",
+    "viewJob": "View job",
+    "acceptProvision": "Accept provision",
+    "runStep": "Run step",
+    "skipSmokeTest": "Skip smoke test",
+    "markCompleted": "Mark completed",
+    "activate": "Activate tenant",
+    "activated": "Tenant active",
+    "viewTenant": "View tenant"
+  },
+  "registrationReview": {
+    "title": "Registration review",
+    "description": "Verify company, email, and details submitted from the client portal.",
+    "empty": "No registrations yet",
+    "emptyHint": "Submitted registrations will show up here for review.",
+    "detailTitle": "Registration details",
+    "detailDescription": "Super Admin verification — approve, reject, or request changes before assigning DevOps.",
+    "termsTitle": "Terms & conditions",
+    "termsAccepted": "Accepted on {{at}}",
+    "termsPending": "Terms not yet accepted",
+    "verificationTitle": "Verification checklist",
+    "verifyCompany": "Verify company",
+    "verifyEmail": "Verify email",
+    "reviewDetails": "Review details"
+  },
+  "provisioning": {
+    "title": "Provisioning dashboard",
+    "description": "Track tenant provisioning jobs across the platform.",
+    "inQueue": "In queue",
+    "complete": "Completed",
+    "empty": "No provisioning jobs",
+    "emptyHint": "Jobs appear here after a registration is approved."
+  },
+  "activation": {
+    "title": "Tenant activation",
+    "description": "Activate tenants once provisioning and feature configuration are complete.",
+    "empty": "No tenants in this tab",
+    "emptyHint": "Provisioned tenants ready to activate will appear here.",
+    "flowTitle": "Activation pipeline",
+    "stepReady": "Ready",
+    "stepActivate": "Activate",
+    "stepSync": "Sync configuration from Admin DB to Tenant DB",
+    "stepWelcome": "Generate welcome email",
+    "stepActive": "Tenant active"
+  },
+  "superAdminFlow": {
+    "title": "Super Admin onboarding flow",
+    "create": "Create tenant",
+    "draft": "Save draft",
+    "invite": "Generate invite",
+    "review": "Review registration",
+    "approve": "Approve",
+    "assignDevOps": "Assign DevOps",
+    "features": "Configure features",
+    "activate": "Activate tenant"
+  }
+}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /><title>You're invited</title></head>
+  <body style="font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.5;">
+    <h1 style="font-size: 20px;">You're invited to CLM</h1>
+    <p>Hi <%= name %>,</p>
+    <p>
+      You've been invited to set up <strong><%= displayId %></strong>
+      (<%= slug %>).
+    </p>
+    <% if (plan) { %><p>Plan: <%= plan %></p><% } %>
+    <% if (region) { %><p>Region: <%= region %></p><% } %>
+    <% if (actionUrl) { %>
+      <p><a href="<%= actionUrl %>" style="color: #2563eb;">Complete Registration</a></p>
+    <% } %>
+    <p style="color: #64748b; font-size: 13px;">If you did not expect this email, you can ignore it.</p>
+  </body>
+</html>

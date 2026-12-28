@@ -1,0 +1,33 @@
+{
+  "name": "@clm/language",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@clm/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "nx": {
+    "name": "language",
+    "tags": [
+      "type:lib",
+      "scope:language"
+    ]
+  },
+  "dependencies": {
+    "@heroui/react": "*",
+    "i18next": "*",
+    "i18next-browser-languagedetector": "*",
+    "react": "*",
+    "react-i18next": "*",
+    "tslib": "^2.3.0"
+  }
+}

@@ -1,0 +1,172 @@
+name: Deploy Infrastructure & Applications
+
+on:
+  push:
+    branches:
+      - dev
+      - qa
+      - main
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Target Stage/Environment'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - qa
+          - prod
+      client:
+        description: 'Client slug (only for client deploy)'
+        required: false
+        default: 'acme'
+        type: string
+      force-deploy-all:
+        description: 'Force deploy all stacks (ignores path filters)'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  id-token: write # Required for requesting AWS credentials via OIDC
+  contents: read # Required for cloning repository
+
+jobs:
+  deploy:
+    name: Deploy Stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    env:
+      AWS_REGION: ap-southeast-2
+      NX_NO_CLOUD: 'true'
+      # Resolve stage name: dev/qa/prod based on push branch, or user input for manual triggers
+      ENV: ${{ github.event_name == 'push' && (github.ref_name == 'main' && 'prod' || (github.ref_name == 'qa' && 'qa' || 'dev')) || github.event.inputs.stage }}
+      CLIENT: ${{ github.event_name == 'push' && (github.ref_name == 'qa' && 'dhofar' || 'acme') || github.event.inputs.client }}
+      FORCE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force-deploy-all == 'true' || 'false' }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Resolve Account ID dynamically to avoid complex ternary statements in YAML
+      - name: Resolve AWS Account ID
+        run: |
+          case "${{ env.ENV }}" in
+            prod)
+              echo "AWS_ACCOUNT_ID=763307544314" >> $GITHUB_ENV
+              ;;
+            qa)
+              echo "AWS_ACCOUNT_ID=881004720704" >> $GITHUB_ENV
+              ;;
+            *)
+              echo "AWS_ACCOUNT_ID=324711057136" >> $GITHUB_ENV
+              ;;
+          esac
+
+      # Check for file changes to deploy selectively
+      - name: Detect Changes
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            shared:
+              - 'apps/infra/bin/shared.ts'
+              - 'apps/infra/lib/shared-stack.ts'
+              - 'apps/infra/lib/constructs/network.ts'
+              - 'apps/infra/lib/constructs/database.ts'
+              - 'libs/admin-database/**'
+              - 'libs/client-database/**'
+              - 'pnpm-workspace.yaml'
+              - 'pnpm-lock.yaml'
+            admin:
+              - 'apps/admin-web/**'
+              - 'apps/admin-api/**'
+              - 'apps/notification-worker/**'
+              - 'apps/infra/bin/admin.ts'
+              - 'apps/infra/lib/admin-stack.ts'
+              - 'apps/infra/lib/constructs/api.ts'
+              - 'apps/infra/lib/constructs/web.ts'
+              - 'apps/infra/lib/constructs/notification-worker.ts'
+              - 'libs/auth/**'
+              - 'libs/language/**'
+              - 'libs/notification/**'
+            client:
+              - 'apps/client-web/**'
+              - 'apps/client-api/**'
+              - 'apps/notification-worker/**'
+              - 'apps/infra/bin/clients/**'
+              - 'apps/infra/lib/client-stack.ts'
+              - 'apps/infra/lib/constructs/api.ts'
+              - 'apps/infra/lib/constructs/web.ts'
+              - 'apps/infra/lib/constructs/notification-worker.ts'
+              - 'libs/auth/**'
+              - 'libs/language/**'
+              - 'libs/notification/**'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ env.AWS_ACCOUNT_ID }}:role/github-actions-clm-deploy-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Verify AWS Connection
+        run: aws sts get-caller-identity
+
+      # Deploy Shared Stack if database, network, workspace configurations or shared infrastructure changed, or if forced
+      - name: Deploy Shared Stack
+        if: |
+          env.FORCE_DEPLOY == 'true' ||
+          steps.filter.outputs.shared == 'true'
+        timeout-minutes: 20
+        env:
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+        run: |
+          pnpm nx run infra:deploy shared --stage ${{ env.ENV }} --region ${{ env.AWS_REGION }}
+
+      # Deploy Admin Stack if admin application, config, shared infrastructure changed, or if forced
+      - name: Deploy Admin Stack
+        if: |
+          env.FORCE_DEPLOY == 'true' ||
+          steps.filter.outputs.admin == 'true' ||
+          steps.filter.outputs.shared == 'true'
+        timeout-minutes: 20
+        env:
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+        run: |
+          pnpm nx run infra:deploy admin --stage ${{ env.ENV }} --region ${{ env.AWS_REGION }}
+
+      # Deploy Client Stack if client tenant application, config, shared infrastructure changed, or if forced
+      - name: Deploy Client Stack
+        if: |
+          env.FORCE_DEPLOY == 'true' ||
+          steps.filter.outputs.client == 'true' ||
+          steps.filter.outputs.shared == 'true'
+        timeout-minutes: 20
+        env:
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          AUTH0_ENABLED: ${{ secrets.AUTH0_ENABLED || 'true' }}
+          AUTH0_DOMAIN: ${{ secrets.AUTH0_DOMAIN || 'dev-z1lfz1fbp07mywen.us.auth0.com' }}
+          AUTH0_CLIENT_ID: ${{ secrets.AUTH0_CLIENT_ID || 'pLs6cozNnORfMNSAqtNVUc6oF7TlnXgo' }}
+          AUTH0_CLIENT_SECRET: ${{ secrets.AUTH0_CLIENT_SECRET }}
+          AUTH0_DISABLE_SIGNUP: ${{ secrets.AUTH0_DISABLE_SIGNUP || 'true' }}
+          VITE_AUTH0_ENABLED: ${{ secrets.VITE_AUTH0_ENABLED || vars.VITE_AUTH0_ENABLED || 'true' }}
+          VITE_APP_URL: ${{ env.ENV == 'prod' && 'https://acme-clm.sstcloud.app' || (env.ENV == 'qa' && (env.CLIENT == 'dhofar' && 'https://dhofar.trial.trufyre.app' || 'https://acme-clm.qa.sstcloud.app') || 'https://acme-clm.dev.sstcloud.app') }}
+        run: |
+          pnpm nx run infra:deploy client --stage ${{ env.ENV }} --client ${{ env.CLIENT }}

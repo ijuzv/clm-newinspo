@@ -1,0 +1,41 @@
+{
+  "app": "npx tsx bin/app.ts",
+  "watch": {
+    "include": ["**"],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "**/*.d.ts",
+      "**/*.js",
+      "tsconfig.json",
+      "package*.json",
+      "yarn.lock",
+      "node_modules",
+      "test",
+      "cdk.out"
+    ]
+  },
+  "context": {
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:target-partitions": ["aws", "aws-cn"],
+    "domains": {
+      "dev": {
+        "feHostedZoneId": "Z07356222BPSUQ0NVR6EQ",
+        "beHostedZoneId": "Z07346072BHYB2378PRJU",
+        "feCertArnUsEast1": "arn:aws:acm:us-east-1:324711057136:certificate/afa25a1b-d62a-410a-9b63-2ec383bc07c2",
+        "beCertArns": {
+          "ap-southeast-2": "arn:aws:acm:ap-southeast-2:324711057136:certificate/1f7dd5b9-45bb-450e-b8c0-12fb14b52ca1"
+        }
+      },
+      "qa": {
+        "feHostedZoneId": "Z00998291NR07X4PIBE7A",
+        "beHostedZoneId": "Z0099144HUXK5NRWNWKQ",
+        "feCertArnUsEast1": "arn:aws:acm:us-east-1:881004720704:certificate/5740d07f-ce98-46e7-95a4-1109c082a50f",
+        "beCertArns": {
+          "ap-southeast-2": "arn:aws:acm:ap-southeast-2:881004720704:certificate/e2a59f93-eaeb-4953-a512-ec39b39970da"
+        }
+      }
+    }
+  }
+}

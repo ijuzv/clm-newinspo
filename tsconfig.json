@@ -1,0 +1,79 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/client-web"
+    },
+    {
+      "path": "./apps/client-api"
+    },
+    {
+      "path": "./apps/admin-api"
+    },
+    {
+      "path": "./apps/admin-web"
+    },
+    {
+      "path": "./apps/infra"
+    },
+    {
+      "path": "./libs/client-database"
+    },
+    {
+      "path": "./libs/admin-database"
+    },
+    {
+      "path": "./libs/auth"
+    },
+    {
+      "path": "./libs/language"
+    },
+    {
+      "path": "./apps/db-migrate-lambda"
+    },
+    {
+      "path": "./libs/auth-ui"
+    },
+    {
+      "path": "./libs/guide-content"
+    },
+    {
+      "path": "./libs/notification/providers"
+    },
+    {
+      "path": "./libs/notification/templates"
+    },
+    {
+      "path": "./libs/notification/channels"
+    },
+    {
+      "path": "./libs/notification/tenant"
+    },
+    {
+      "path": "./apps/notification-worker"
+    },
+    {
+      "path": "./libs/notification/admin"
+    },
+    {
+      "path": "./libs/notification/core"
+    },
+    {
+      "path": "./libs/notification/ui"
+    },
+    {
+      "path": "./libs/workflow"
+    },
+    {
+      "path": "./libs/esign"
+    },
+    {
+      "path": "./apps/scheduled-jobs-worker"
+    },
+    {
+      "path": "./libs/onboarding-simulation"
+    }
+  ]
+}

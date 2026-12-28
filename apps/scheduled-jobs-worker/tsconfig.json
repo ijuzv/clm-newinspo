@@ -1,0 +1,40 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc"
+  },
+  "files": ["src/lambda.ts"],
+  "include": ["src/**/*.ts"],
+  "references": [
+    {
+      "path": "../client-api"
+    },
+    {
+      "path": "../../libs/esign"
+    },
+    {
+      "path": "../../libs/workflow"
+    },
+    {
+      "path": "../../libs/notification/tenant"
+    },
+    {
+      "path": "../../libs/notification/templates"
+    },
+    {
+      "path": "../../libs/notification/providers"
+    },
+    {
+      "path": "../../libs/notification/channels"
+    },
+    {
+      "path": "../../libs/notification/core"
+    },
+    {
+      "path": "../../libs/client-database"
+    },
+    {
+      "path": "../../libs/admin-database"
+    }
+  ]
+}

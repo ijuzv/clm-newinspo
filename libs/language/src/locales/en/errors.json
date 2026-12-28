@@ -1,0 +1,8 @@
+{
+  "loadControlPlaneTasks": "Failed to load control panel tasks",
+  "loadClients": "Failed to load clients",
+  "loadTenants": "Failed to load tenants",
+  "loadContracts": "Failed to load contracts",
+  "loadInsights": "Failed to load dashboard insights",
+  "loadNlq": "Failed to process your question"
+}

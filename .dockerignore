@@ -1,0 +1,18 @@
+# CDK db-migrate-lambda image context (repo root). Dockerfile only needs:
+# apps/db-migrate-lambda, libs/*/flyway/sql
+node_modules
+**/node_modules
+.git
+.nx
+cdk.out
+**/cdk.out
+dist
+apps/infra
+apps/admin-api
+apps/client-api
+apps/admin-web
+apps/client-web
+**/*.md
+coverage
+test-output
+repomix-output.md

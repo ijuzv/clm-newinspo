@@ -1,0 +1,16 @@
+{
+  "title": "Recent Activity",
+  "refresh": "Refresh",
+  "close": "Close",
+  "tabsAria": "Activity scope",
+  "myActivity": "My Activity",
+  "allActivity": "All Activity",
+  "thisWeek": "This Week",
+  "earlier": "Earlier",
+  "empty": "No recent activity.",
+  "loading": "Loading activity…",
+  "error": "Could not load activity.",
+  "entityVendor": "Vendor",
+  "entityContract": "Contract",
+  "entityApproval": "Approval"
+}

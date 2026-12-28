@@ -1,0 +1,85 @@
+{
+  "title": "تحليل المشاعر",
+  "subtitle": "ذكاء ملاحظات تجديد الموردين عبر مؤسستك",
+  "loadError": "فشل تحميل لوحة تحليل المشاعر",
+  "advisoryBadge": "مُنشأ بالذكاء الاصطناعي · استشاري فقط",
+  "reanalyze": "إعادة التحليل بالذكاء الاصطناعي",
+  "analyzing": "جارٍ التحليل…",
+  "analyzeError": "فشل تحليل الذكاء الاصطناعي — تحقق من إعداد Vertex/GCP أو GEMINI_API_KEY وسجلات client-api",
+  "sourceLabel": "المصدر",
+  "cachedLabel": "مخزّن",
+  "liveLabel": "مباشر",
+  "vendorRenewal": "توصية التجديد",
+  "healthRing": "إيجابي",
+  "healthRingTitle": "صحة العقد",
+  "atRisk": "توقعات تجديد الموردين",
+  "confidence": "الثقة",
+  "daysToExpiry": "ينتهي خلال",
+  "concerns": "المخاوف",
+  "noConcerns": "لا توجد مخاوف",
+  "outlook": {
+    "decision": "التوصية",
+    "avgRating": "متوسط التقييم",
+    "avgConfidence": "متوسط الثقة",
+    "totalForms": "إجمالي النماذج",
+    "renewalStrengths": "نقاط قوة التجديد",
+    "criticalRisks": "إشارات المخاطر الحرجة",
+    "none": "لا يوجد",
+    "noneShort": "لا",
+    "rationale": "سبب التوصية"
+  },
+  "pulse": {
+    "positive": "إيجابي",
+    "neutral": "محايد",
+    "negative": "سلبي",
+    "needsReview": "يحتاج مراجعة"
+  },
+  "filters": {
+    "vendor": "المورد",
+    "department": "القسم",
+    "sentiment": "المشاعر",
+    "category": "الفئة",
+    "all": "الكل",
+    "search": "بحث…"
+  },
+  "widgets": {
+    "satisfaction": "درجة رضا المستخدم",
+    "topRequests": "أهم طلبات المستخدمين",
+    "openIssues": "المشكلات المفتوحة حسب الفئة",
+    "backlog": "قائمة مهام موصى بها بالذكاء الاصطناعي",
+    "themes": "المواضيع المحددة",
+    "rootCauses": "اقتراحات السبب الجذري",
+    "comingSoon": "قريباً",
+    "featureAdoption": "اعتماد الميزات",
+    "manualEffort": "تقليل الجهد اليدوي",
+    "avgProcessing": "متوسط وقت المعالجة"
+  },
+  "charts": {
+    "byVendor": "المشاعر حسب المورد",
+    "byDepartment": "المشاعر حسب القسم",
+    "category": "الفئة"
+  },
+  "table": {
+    "contract": "العقد",
+    "vendor": "المورد",
+    "submittedBy": "مقدم من",
+    "rating": "التقييم",
+    "sentiment": "المشاعر",
+    "confidence": "الثقة",
+    "loadMore": "تحميل المزيد",
+    "status": "الحالة",
+    "analyzed": "تم التحليل"
+  },
+  "drawer": {
+    "title": "تفاصيل الإرسال",
+    "formResponses": "ردود النموذج",
+    "aiAnalysis": "تحليل المشاعر بالذكاء الاصطناعي",
+    "rationale": "المبرر",
+    "keyPhrases": "العبارات الرئيسية",
+    "category": "الفئة",
+    "confidence": "الثقة",
+    "advisory": "استشاري",
+    "close": "إغلاق",
+    "redacted": "[محذوف — لم يُرسل للذكاء الاصطناعي]"
+  }
+}

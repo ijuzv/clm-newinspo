@@ -1,0 +1,34 @@
+---
+description: E-sign connectors (DocuSeal + DocuSign) — connector credentials, S3 PDF, webhook-only completion.
+globs: libs/esign/**/*,apps/client-api/src/app/esign/**/*,libs/client-database/flyway/sql/*esign*,libs/client-database/flyway/sql/*docuseal*
+alwaysApply: false
+---
+
+# E-sign connectors
+
+`@clm/esign` is a **shared, tenant-agnostic** signing orchestrator with **lib-owned Nest routes** (`EsignModule`). `apps/client-api` adds **session-gated triggers** and the **workflow callback receiver** on `EsignTriggerController`.
+
+## Hard invariants
+
+1. **Marketplace category `esign`** — types `docuseal` | `docusign`. Exactly one **default** in that category. No baked-in vendor. No connector → initiate errors. No fallback between vendors.
+2. **Credentials from `Connector.config` only.** Runtime does not read `DOCUSEAL_*` / DocuSign env.
+3. **Webhook handler is the only writer** of signer/block completion (Opened/Completed/Declined/Expired), signed PDF archive, next-level/CP, `executed`. Initiate may set `esign-initiated`, envelope id, pin, first invite only. No status polling.
+4. **Open envelope is pinned** to the creating `connectorId` (webhooks, resend, witness, void). Next envelope uses the **current default** + S3 PDF.
+5. **PDF** — first envelope = `msaGeneratedAttachmentId` ?? `msaAttachmentId`; later = `signedAttachmentId`. Missing PDF → error.
+6. **Invite** — CLM `esign_invite` + `GET /api/esign/:token/open` → 302. DocuSign Recipient View + `clientUserId` (no vendor email).
+7. **`overallStatus`** always from `deriveOverallStatus(approvalLevels, finalCountersignature)`.
+8. **One current row per workflow run** (`isCurrent = true`). Restart voids open envelopes, flips `isCurrent`, inserts a new attempt.
+9. **Resend never calls the vendor** — fresh token + `ESIGN_INVITE` only. Click mints a new signing session (DocuSign URLs expire ~5 min).
+
+## Port
+
+`EsignConnector`: `createEnvelope`, `createSigningSession`, `downloadSignedPdf`, `voidEnvelope`, `verifyWebhook`, `parseWebhook`. Adapters under `adapters/docuseal` and `adapters/docusign`.
+
+## HTTP
+
+| Surface | Owner |
+|---------|--------|
+| `POST /api/esign/webhooks/:provider/:connectorId`, session, by-run, documents | `@clm/esign` (`EsignController`) |
+| `POST /api/esign/initiate-level`, `initiate-final`, `restart`, `callback`, `resend-current-signer` | `apps/client-api` (`EsignTriggerController`) |
+
+Raw body: `/api/esign/webhooks`, `/api/esign/callback`. Verify webhooks with the **pinned** connector config.

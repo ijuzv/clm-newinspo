@@ -1,0 +1,87 @@
+{
+  "name": "@clm/notification-worker",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "notification-worker",
+    "tags": [
+      "type:app",
+      "scope:infra"
+    ],
+    "targets": {
+      "build": {
+        "dependsOn": [
+          "^prisma-generate"
+        ],
+        "executor": "nx:run-commands",
+        "outputs": [
+          "{workspaceRoot}/dist/apps/notification-worker"
+        ],
+        "options": {
+          "command": "webpack-cli build",
+          "cwd": "apps/notification-worker"
+        }
+      },
+      "build-lambda": {
+        "dependsOn": [
+          "^prisma-generate"
+        ],
+        "executor": "nx:run-commands",
+        "outputs": [
+          "{workspaceRoot}/dist/apps/notification-worker-lambda"
+        ],
+        "options": {
+          "command": "webpack-cli build --config webpack.lambda.config.js",
+          "env": {
+            "NODE_ENV": "production"
+          },
+          "cwd": "apps/notification-worker"
+        }
+      },
+      "serve": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "node dist/apps/notification-worker/main.js"
+        },
+        "configurations": {
+          "tenant": {
+            "env": {
+              "WORKER_PLANE": "tenant"
+            }
+          },
+          "admin": {
+            "env": {
+              "WORKER_PLANE": "admin"
+            }
+          }
+        }
+      },
+      "test": {
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@clm/admin-database": "workspace:*",
+    "@clm/client-database": "workspace:*",
+    "@clm/notification-admin": "workspace:*",
+    "@clm/notification-channels": "workspace:*",
+    "@clm/notification-core": "workspace:*",
+    "@clm/notification-providers": "workspace:*",
+    "@clm/notification-templates": "workspace:*",
+    "@clm/notification-tenant": "workspace:*",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.162"
+  }
+}

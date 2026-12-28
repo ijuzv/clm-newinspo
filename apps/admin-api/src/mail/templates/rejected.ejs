@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /><title>Registration rejected</title></head>
+  <body style="font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.5;">
+    <h1 style="font-size: 20px;">Registration not approved</h1>
+    <p>Hi <%= name %>,</p>
+    <p>
+      Your registration for <strong><%= displayId %></strong> (<%= slug %>)
+      was not approved.
+    </p>
+    <% if (reason) { %>
+      <p><strong>Reason:</strong> <%= reason %></p>
+    <% } %>
+    <p style="color: #64748b; font-size: 13px;">Contact support if you have questions.</p>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "@clm/notification-channels",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@clm/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "nx": {
+    "name": "notification-channels",
+    "tags": ["type:lib", "scope:notification-channels", "layer:delivery"]
+  },
+  "dependencies": {
+    "@clm/notification-core": "workspace:*",
+    "@clm/notification-providers": "workspace:*",
+    "@nestjs/common": "^11.0.0",
+    "tslib": "^2.3.0"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "types": ["node"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "customConditions": ["@clm/source"],
+    "tsBuildInfoFile": "dist/tsconfig.app.tsbuildinfo",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "target": "es2021"
+  },
+  "include": ["src/**/*.ts", "../client-api/src/app/**/*.ts"],
+  "exclude": ["dist", "src/**/*.spec.ts"],
+  "references": [
+    {
+      "path": "../client-api/tsconfig.app.json"
+    },
+    {
+      "path": "../../libs/esign/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/workflow/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/notification/tenant/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/notification/templates/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/notification/providers/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/notification/channels/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/notification/core/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/client-database/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/admin-database/tsconfig.lib.json"
+    }
+  ]
+}

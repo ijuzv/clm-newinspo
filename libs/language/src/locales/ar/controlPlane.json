@@ -1,0 +1,100 @@
+{
+  "eyebrow": "لوحة التحكم",
+  "loadFailed": "تعذّر تحميل بيانات لوحة التحكم.",
+  "overview": {
+    "title": "استخدام المستأجرين والفوترة",
+    "description": "عرض موحّد للاستهلاك والفوترة وتراخيص الميزات لكل مستأجر.",
+    "tenantCount_one": "مستأجر واحد",
+    "tenantCount_other": "{{count}} مستأجرين",
+    "manageTenant": "إدارة المستأجر",
+    "lastPayment": "آخر دفعة",
+    "seatUtilization": "استخدام المقاعد",
+    "storageUtilization": "استخدام التخزين",
+    "modulesActive": "الوحدات النشطة",
+    "statusTitle": "الاستخدام والفوترة والتراخيص",
+    "statusDescription": "الاستهلاك المباشر وحالة الفاتورة وحقوق الميزات."
+  },
+  "segments": {
+    "usage": "الاستخدام",
+    "billing": "الفوترة",
+    "licence": "الترخيص"
+  },
+  "dashboard": {
+    "title": "لوحة الإدارة",
+    "description": "أعداد مباشرة للمستأجرين والتأهيل والعمليات. صفِّ البطاقات ثم افتح مقياسًا للتعمق.",
+    "totalTenants": "إجمالي المستأجرين",
+    "activeTenants": "المستأجرون النشطون",
+    "invitedTenants": "المدعوون",
+    "suspendedTenants": "المعلّقون",
+    "mrr": "الإيراد الشهري (USD)",
+    "usageTitle": "استخدام المنصة",
+    "usageHint": "المقاعد المستخدمة واستثناءات الفوترة.",
+    "seatsUsed": "المقاعد المستخدمة",
+    "overduePayments": "فواتير متأخرة / مستحقة",
+    "platformTitle": "صحة المنصة",
+    "platformHint": "لقطة من واجهة الإدارة وحالة المستأجرين.",
+    "focus": "التركيز",
+    "focusAll": "كل المجالات",
+    "focusTenants": "المستأجرون",
+    "focusOnboarding": "التأهيل",
+    "focusOps": "العمليات",
+    "statusAll": "كل الحالات",
+    "statusTitle": "حالة المستأجر",
+    "statusHint": "افتح المستأجرين للتعمق في حالة معيّنة.",
+    "pendingRegistrations": "تسجيلات قيد المراجعة",
+    "pendingRegistrationsHint": "بانتظار المراجعة",
+    "readyToActivate": "جاهز للتفعيل",
+    "readyToActivateHint": "مستأجرون مُجهَّزون",
+    "provisioningOpen": "تجهيز مفتوح",
+    "provisioningOpenHint": "مهام قيد التنفيذ",
+    "provisioningBlocked": "تجهيز متوقف",
+    "provisioningBlockedHint": "يحتاج إلى اهتمام",
+    "provisioningCompleted": "تجهيز مكتمل",
+    "activeAdminUsers": "مستخدمو الإدارة النشطون",
+    "allOrganizations": "كل المؤسسات",
+    "liveTenants": "مستأجرون فعّالون"
+  },
+  "usage": {
+    "title": "استخدام المستأجرين",
+    "description": "المستخدمون النشطون والتخزين وحجم واجهة البرمجة لكل مستأجر."
+  },
+  "payments": {
+    "title": "مدفوعات المستأجرين",
+    "description": "دورة الفوترة وحالة الفاتورة والمبالغ لكل مستأجر."
+  },
+  "licenses": {
+    "title": "تراخيص المستأجرين",
+    "description": "المقاعد والوحدات وحقوق التخزين لكل مستأجر.",
+    "featuresSummary": "ميزات العميل",
+    "showFeatures": "عرض تفاصيل الوحدات",
+    "hideFeatures": "إخفاء تفاصيل الوحدات",
+    "featureEnabled": "مشمول",
+    "featureDisabled": "غير مشمول بالخطة"
+  },
+  "columns": {
+    "tenant": "المستأجر",
+    "status": "الحالة",
+    "plan": "الخطة",
+    "seats": "المقاعد",
+    "storage": "التخزين",
+    "apiCalls": "استدعاءات API (30 يوم)",
+    "lastActive": "آخر نشاط",
+    "billingCycle": "الفوترة",
+    "amount": "المبلغ",
+    "paymentStatus": "الدفع",
+    "nextInvoice": "الفاتورة التالية",
+    "licensedSeats": "المقاعد المرخّصة",
+    "modules": "الوحدات",
+    "contractEnds": "انتهاء العقد"
+  },
+  "billing": {
+    "monthly": "شهري",
+    "annual": "سنوي"
+  },
+  "paymentStatus": {
+    "paid": "مدفوع",
+    "due": "مستحق",
+    "overdue": "متأخر",
+    "trial": "تجريبي"
+  }
+}

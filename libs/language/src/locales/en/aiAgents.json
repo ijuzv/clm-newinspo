@@ -1,0 +1,113 @@
+{
+  "trigger": "Ask AI",
+  "title": "Ask AI",
+  "subtitle": "Ask about contracts, vendors, approvals, and portfolio KPIs.",
+  "close": "Close Ask AI",
+  "placementDock": "Dock beside page",
+  "placementFloat": "Float over page",
+  "back": "Back to questions",
+  "inputPlaceholder": "Ask about contracts, vendors, or approvals…",
+  "addContext": "Add contract or vendor",
+  "addContextHint": "Add a contract or vendor to scope answers",
+  "contextSearchPlaceholder": "Search contracts, RFPs, proposals or vendors…",
+  "contextHint": "Type to find a contract, RFP, proposal or vendor.",
+  "contextLoading": "Searching…",
+  "contextEmpty": "No matches.",
+  "contextLabel": "In context",
+  "removeContext": "Remove from context",
+  "contextKind": {
+    "contract": "Contract",
+    "vendor": "Vendor",
+    "proposal": "Proposal",
+    "rfp": "RFP"
+  },
+  "send": "Send",
+  "resizeHandle": "Resize panel",
+  "chatEmptyHint": "",
+  "customChat": "Custom question",
+  "newChat": "New chat",
+  "history": "History",
+  "historyEmpty": "Past chats will show up here.",
+  "historyPinnedEmpty": "Pinned chats will show up here.",
+  "historyArchivedEmpty": "Archived chats will show up here.",
+  "historyLoading": "Loading history…",
+  "historyDelete": "Delete",
+  "historyPin": "Pin",
+  "historyUnpin": "Unpin",
+  "historyArchive": "Archive",
+  "historyUnarchive": "Unarchive",
+  "historyShowArchived": "Archived chats",
+  "historyShowActive": "Chats",
+  "historyBackToChats": "Chats",
+  "historyArchivedHeading": "Archived",
+  "historyRename": "Rename",
+  "historyMore": "Chat options",
+  "historyClear": "Clear history",
+  "historyClearConfirm": "Soft-delete all chats? They will disappear from history.",
+  "historyRecents": "Recents",
+  "historyLoadMore": "More…",
+  "historyPinnedHeading": "Pinned",
+  "historyCount": "{{count}} chats",
+  "historyUntitled": "New chat",
+  "expandFullPage": "Open full page",
+  "collapseToPanel": "Open side panel",
+  "chatCancelled": "Ask AI request was cancelled.",
+  "chatError": "Something went wrong talking to Ask AI.",
+  "viz": {
+    "website": "Website",
+    "linkedin": "LinkedIn",
+    "logo": "Logo",
+    "geo": "Geo",
+    "industry": "Industry",
+    "type": "Type",
+    "vendorDataCompleteness": "Vendor data completeness",
+    "vendorsByIndustry": "Vendors by industry",
+    "contractsByStatusValue": "Contracts by status (value)",
+    "activeVendors": "Active vendors",
+    "inactiveVendors": "Inactive vendors",
+    "contract": "Contract",
+    "vendor": "Vendor",
+    "value": "Value",
+    "status": "Status"
+  },
+  "agents": {
+    "renewalRisk": {
+      "name": "Renewal Risk",
+      "description": "Repository contracts that expire in the next 30 days.",
+      "prompt": "Give insights of contracts expiring in next 30 days."
+    },
+    "contractsAwaitingMe": {
+      "name": "Contracts Awaiting Me",
+      "description": "Contracts waiting for your approval.",
+      "prompt": "Which contracts are waiting for my approval?"
+    },
+    "vendorSummary": {
+      "name": "Vendor Summary",
+      "description": "Industry mix and vendor portfolio overview.",
+      "prompt": "Give me a vendor summary."
+    },
+    "proposalsAwaitingMe": {
+      "name": "Proposals Awaiting Me",
+      "description": "Proposals still waiting in approval.",
+      "prompt": "Give pending proposals"
+    },
+    "proposalsAwarded": {
+      "name": "Recently Awarded",
+      "description": "Proposals awarded in the last 30 days.",
+      "prompt": "Which proposals were awarded recently?"
+    },
+    "rfpsAwaitingMe": {
+      "name": "RFPs Awaiting Me",
+      "description": "RFPs waiting for your approval.",
+      "prompt": "Which RFPs are waiting for my approval?"
+    }
+  },
+  "feedback": {
+    "title": "Help us improve Ask AI",
+    "comment": "Comments (optional)",
+    "commentPlaceholder": "Tell us more…",
+    "submit": "Submit",
+    "remind": "Remind me later",
+    "error": "Could not save feedback. Try again."
+  }
+}

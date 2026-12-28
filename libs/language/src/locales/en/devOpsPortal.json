@@ -1,0 +1,26 @@
+{
+  "eyebrow": "DevOps",
+  "loadFailed": "Could not load provisioning job.",
+  "backToQueue": "Provisioning queue",
+  "queue": {
+    "title": "Pending queue",
+    "description": "Tenants awaiting infrastructure deployment. Accept a job to begin the provisioning pipeline."
+  },
+  "columns": {
+    "assignee": "Assignee"
+  },
+  "detail": {
+    "description": "Job {{jobId}} — select pipeline steps and save progress.",
+    "checklist": "Provisioning pipeline",
+    "checklistHint": "Check completed steps, then save. Checking a step includes all prior required steps.",
+    "status": "Job status",
+    "logs": "Deployment logs",
+    "nextStep": "Next step",
+    "saveSteps": "Save steps",
+    "saving": "Saving…",
+    "saveFailed": "Could not save provisioning steps.",
+    "acceptRequired": "Accept must be checked before other pipeline steps.",
+    "optional": "optional",
+    "allComplete": "All steps complete — tenant ready for Super Admin activation."
+  }
+}

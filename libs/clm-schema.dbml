@@ -1,0 +1,1814 @@
+// CLM combined schema - client-database + admin-database
+// Auto-generated from Flyway SQL. Do not edit by hand.
+// Regenerate: python libs/generate-dbml.py
+// Table names: {db}_{schema}.{table}  e.g. client_forms.formSubmissions
+// Note on each table shows the real Postgres name.
+// Client migrations: 68  |  Admin migrations: 7
+
+////////////////////////////////////////
+// Tables
+////////////////////////////////////////
+
+// ----- client-database -----
+
+Table client_audit.audit_log {
+  id bigint [pk, increment]
+  schema_name varchar(100) [not null]
+  table_name varchar(100) [not null]
+  operation varchar(10) [not null]
+  record_id text
+  old_data jsonb
+  new_data jsonb
+  changed_columns text
+  changed_by uuid
+  changed_by_email varchar(200)
+  application_name text
+  client_addr text
+  transaction_id bigint
+  session_user_name text
+  changed_at timestamptz [not null]
+  old_changed_data jsonb
+  new_changed_data jsonb
+  Note: 'client-database: audit.audit_log'
+}
+
+Table client_auth.account {
+  id text [pk, not null]
+  accountId text [not null]
+  providerId text [not null]
+  userId text [not null]
+  accessToken text
+  refreshToken text
+  idToken text
+  accessTokenExpiresAt timestamptz
+  refreshTokenExpiresAt timestamptz
+  scope text
+  password text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: auth.account'
+}
+
+Table client_auth.session {
+  id text [pk, not null]
+  expiresAt timestamptz [not null]
+  token text [not null]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  ipAddress text
+  userAgent text
+  userId text [not null]
+  Note: 'client-database: auth.session'
+}
+
+Table client_auth.users {
+  id text [pk, not null]
+  name text [not null]
+  email text [not null]
+  emailVerified boolean [not null]
+  image text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: auth.user'
+}
+
+Table client_auth.verification {
+  id text [pk, not null]
+  identifier text [not null]
+  value text [not null]
+  expiresAt timestamptz [not null]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: auth.verification'
+}
+
+Table client_connectors.connectorConfiguration {
+  id uuid [pk]
+  connectorTypeId uuid [not null]
+  name varchar(200) [not null]
+  isDefault boolean [not null, default: false]
+  isActive boolean [not null, default: true]
+  createdBy uuid
+  updatedBy uuid
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: connectors.connectorConfiguration'
+}
+
+Table client_connectors.connectorConfigurationDetails {
+  id uuid [pk]
+  configurationId uuid [not null]
+  fieldKey varchar(100) [not null]
+  fieldId uuid
+  value text
+  isActive boolean [not null, default: true]
+  createdBy uuid
+  updatedBy uuid
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: connectors.connectorConfigurationDetails'
+}
+
+Table client_connectors.connectorType {
+  id uuid [pk]
+  code varchar(100) [not null]
+  category varchar(100) [not null]
+  label varchar(200) [not null]
+  description text
+  url text
+  isEnabled boolean [not null, default: true]
+  isActive boolean [not null, default: true]
+  sortOrder integer [not null, default: 0]
+  createdBy uuid
+  updatedBy uuid
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: connectors.connectorType'
+}
+
+Table client_connectors.connectorTypeFields {
+  id uuid [pk]
+  connectorTypeId uuid [not null]
+  fieldKey varchar(100) [not null]
+  label varchar(200) [not null]
+  placeholder varchar(250)
+  inputType varchar(50) [not null]
+  isSecret boolean [not null, default: false]
+  isRequired boolean [not null, default: false]
+  defaultValue text
+  optionsJson jsonb
+  sortOrder integer [not null, default: 0]
+  isActive boolean [not null, default: true]
+  createdBy uuid
+  updatedBy uuid
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: connectors.connectorTypeFields'
+}
+
+Table client_contracts.contractDetails {
+  id uuid [pk]
+  contractName varchar(250) [not null]
+  contractCode varchar(250) [not null]
+  submissionRefId uuid [not null]
+  vendorId uuid [not null]
+  formSubmissionCode varchar(250)
+  budgetCurrency varchar(3)
+  budgetValue decimal
+  contractStartDate date
+  contractEndDate date
+  departmentId uuid
+  requestorName varchar(100)
+  requestorEmail varchar(100)
+  status contracts [not null]
+  parentContractId uuid
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: contracts.contractDetails'
+}
+
+Table client_docuseal.contractSignatures {
+  id uuid [pk]
+  workflowRunId uuid [not null]
+  attemptNumber integer [not null, default: 1]
+  isCurrent boolean [not null, default: true]
+  contractSubmissionId uuid
+  contractTitle text
+  callbackUrl text
+  callbackSecret text
+  overallStatus text [not null]
+  approvalLevels jsonb [not null]
+  finalCountersignature jsonb
+  createdBy uuid
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  requestorEmail text
+  docusealSubmissionId text
+  workflowApprovalLevelId uuid
+  Note: 'client-database: docuseal.contractSignatures'
+}
+
+Table client_forms.fieldDependencies {
+  id uuid [pk]
+  formTemplateId uuid [not null]
+  fieldId uuid [not null]
+  sourceFieldId uuid [not null]
+  operator text [not null]
+  value text [not null]
+  sortOrder integer [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: forms.fieldDependencies'
+}
+
+Table client_forms.fieldSetValueRuleConditions {
+  id uuid [pk]
+  ruleId uuid [not null]
+  fieldId uuid [not null]
+  operator text [not null]
+  value text [not null]
+  sortOrder integer [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: forms.fieldSetValueRuleConditions'
+}
+
+Table client_forms.fieldSetValueRules {
+  id uuid [pk]
+  formTemplateId uuid [not null]
+  fieldId uuid [not null]
+  ruleValue text [not null]
+  sortOrder integer [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: forms.fieldSetValueRules'
+}
+
+Table client_forms.fileAttachments {
+  id uuid [pk]
+  sourceType varchar(50) [not null]
+  sourceId uuid [not null]
+  kind varchar(50) [not null]
+  fieldKey varchar(100)
+  fileKey text [not null]
+  originalFileName varchar(255)
+  fileType varchar(100)
+  sizeInBytes bigint
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: forms.fileAttachments'
+}
+
+Table client_forms.formFieldInputOptions {
+  id uuid [pk]
+  formFieldId uuid [not null]
+  optionValue varchar(255) [not null]
+  displayOrder integer [not null, default: 0]
+  isDefault boolean [not null, default: false]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  optionLabel varchar(255)
+  Note: 'client-database: forms.formFieldInputOptions'
+}
+
+Table client_forms.formFields {
+  id uuid [pk]
+  formTemplateId uuid [not null]
+  type text
+  label text
+  fieldKey text
+  required boolean
+  sortOrder integer
+  placeholder text
+  helpText text
+  readOnly boolean
+  defaultValue text
+  labelColor text
+  valueColor text
+  optionLayout text
+  colSpan integer
+  fieldAlign text
+  minLength integer
+  maxLength integer
+  minValue text
+  maxValue text
+  stepValue integer
+  dateFormat text
+  timestampFormat text
+  defaultCountryIso text
+  currencyCode text
+  x double
+  y double
+  width double
+  height double
+  accept text
+  maxSizeMb integer
+  multipleFiles boolean
+  termsText text
+  action text
+  variant text
+  subtitle text
+  bannerVariant text
+  requireValid boolean
+  redirectLink text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  businessLogic boolean [not null, default: false]
+  showInList boolean [not null, default: false]
+  Note: 'client-database: forms.formFields'
+}
+
+Table client_forms.formSubmissionResponses {
+  id uuid [pk]
+  submissionId uuid [not null]
+  fieldId uuid [not null]
+  optionValueRef uuid
+  valueText text
+  valueNum double
+  valueBool boolean
+  valueDate date
+  valueTs timestamp
+  dateFrom date
+  dateTo date
+  dialCode varchar(5)
+  phoneNumber varchar(20)
+  currencyCode varchar(3)
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  valueAttachmentId uuid
+  lookupOptionRef uuid
+  Note: 'client-database: forms.formSubmissionResponses'
+}
+
+Table client_forms.formSubmissionResponsesHistory {
+  id int [pk, increment]
+  sourceId uuid [not null]
+  actionType varchar(10) [not null]
+  historyAt timestamptz [not null]
+  submissionId uuid [not null]
+  fieldId uuid [not null]
+  optionValueRef uuid
+  valueText text
+  valueNum double
+  valueBool boolean
+  valueDate date
+  valueTs timestamp
+  dateFrom date
+  dateTo date
+  dialCode varchar(5)
+  phoneNumber varchar(20)
+  currencyCode varchar(3)
+  createdAt timestamptz
+  updatedAt timestamptz
+  createdBy uuid
+  updatedBy uuid
+  userName varchar(200)
+  userEmail varchar(100)
+  valueAttachmentId uuid
+  lookupOptionRef uuid
+  Note: 'client-database: forms.formSubmissionResponsesHistory'
+}
+
+Table client_forms.formSubmissions {
+  id uuid [pk]
+  formTemplateId uuid [not null]
+  vendorId uuid [not null]
+  status varchar(20) [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  departmentId uuid
+  msaDocumentGenerated boolean [not null, default: false]
+  counterPartySignRequired boolean [not null, default: false]
+  counterpartySignType varchar(20)
+  primaryCounterPartyName varchar(100)
+  primaryCounterPartyEmail varchar(100)
+  secondaryCounterPartyName varchar(100)
+  secondaryCounterPartyEmail varchar(100)
+  counterpartySignInitiatedAt timestamptz
+  counterpartySignCompletedAt timestamptz
+  counterpartySignStatus varchar(20)
+  envelopeId text
+  requestorName varchar(100)
+  requestorEmail varchar(100)
+  contractStartDate date
+  contractEndDate date
+  budgetCurrency varchar(3)
+  budgetValue decimal(12,2)
+  msaAttachmentId uuid
+  msaGeneratedAttachmentId uuid
+  signedAttachmentId uuid
+  formSubmissionsCode varchar(25)
+  parentContractId uuid
+  Note: 'client-database: forms.formSubmissions'
+}
+
+Table client_forms.formSubmissionsHistory {
+  id int [pk, increment]
+  sourceId uuid [not null]
+  actionType varchar(10) [not null]
+  historyAt timestamptz [not null]
+  formTemplateId uuid [not null]
+  vendorId uuid [not null]
+  status varchar(20) [not null]
+  isActive boolean [not null, default: true]
+  departmentId uuid
+  msaDocumentGenerated boolean [not null, default: false]
+  msadocumentUrl text
+  signedDocumentUrl text
+  counterPartySignRequired boolean [not null, default: false]
+  counterpartySignType varchar(20)
+  primaryCounterPartyName varchar(100)
+  primaryCounterPartyEmail varchar(100)
+  secondaryCounterPartyName varchar(100)
+  secondaryCounterPartyEmail varchar(100)
+  counterpartySignInitiatedAt timestamptz
+  counterpartySignCompletedAt timestamptz
+  counterpartySignStatus varchar(20)
+  envelopeId text
+  createdAt timestamptz
+  updatedAt timestamptz
+  createdBy uuid
+  updatedBy uuid
+  userName varchar(200)
+  userEmail varchar(100)
+  msaAttachmentId uuid
+  msaGeneratedAttachmentId uuid
+  signedAttachmentId uuid
+  Note: 'client-database: forms.formSubmissionsHistory'
+}
+
+Table client_forms.formTemplates {
+  id uuid [pk]
+  formTypeId uuid [not null]
+  title varchar(200) [not null]
+  formCode varchar(50) [not null, unique]
+  description text
+  version integer [not null, default: 1]
+  status varchar(20) [not null]
+  layoutMode text
+  columnCount integer
+  canvasWidth double
+  canvasHeight double
+  canvasScale double
+  snapToGrid boolean
+  loadingText text
+  successTitle text
+  successMessage text
+  cancelConfirm text
+  errorTitle text
+  errorMessage text
+  resetConfirm text
+  validationMessage text
+  loadingImagePath text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: forms.formTemplates'
+}
+
+Table client_forms.formTypes {
+  id uuid [pk]
+  name varchar(50) [not null]
+  code varchar(50) [not null, unique]
+  description varchar(255)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: forms.formTypes'
+}
+
+Table client_master.cities {
+  id uuid [pk]
+  stateId uuid
+  countryId uuid [not null]
+  name varchar(150) [not null]
+  code varchar(50)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid [not null]
+  updatedBy uuid [not null]
+  Note: 'client-database: master.cities'
+}
+
+Table client_master.countries {
+  id uuid [pk]
+  code varchar(50) [not null, unique]
+  name varchar(150) [not null]
+  iso3 varchar(50)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid [not null]
+  updatedBy uuid [not null]
+  Note: 'client-database: master.countries'
+}
+
+Table client_master.organisations {
+  id uuid [pk]
+  organisationCode varchar(50) [not null, unique]
+  organisationName varchar(200) [not null]
+  legalName varchar(250)
+  tradeName varchar(200)
+  organisationType varchar(50)
+  industry varchar(100)
+  description varchar(1000)
+  logoUrl varchar(500)
+  email varchar(150)
+  phone varchar(30)
+  contactPersonName varchar(150)
+  alternatePhone varchar(30)
+  fax varchar(30)
+  websiteUrl varchar(500)
+  linkedinUrl varchar(500)
+  addressLine1 varchar(255)
+  addressLine2 varchar(255)
+  landmark varchar(255)
+  zipCode varchar(20)
+  countryId uuid
+  stateId uuid
+  cityId uuid
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid [not null]
+  updatedBy uuid [not null]
+  counterValue integer [not null, default: 0]
+  Note: 'client-database: master.organisations'
+}
+
+Table client_master.states {
+  id uuid [pk]
+  countryId uuid [not null]
+  code varchar(50) [not null]
+  name varchar(150) [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid [not null]
+  updatedBy uuid [not null]
+  Note: 'client-database: master.states'
+}
+
+Table client_notifications.notificationTemplateTypes {
+  id uuid [pk]
+  name varchar(50) [not null]
+  code varchar(50) [not null, unique]
+  description varchar(255)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  notificationParams text
+  Note: 'client-database: notifications.notificationTemplateTypes'
+}
+
+Table client_notifications.notificationTemplates {
+  id uuid [pk]
+  name varchar(255) [not null]
+  templateTypeId uuid [not null]
+  triggerType varchar(20) [not null]
+  subject varchar(255) [not null]
+  message text [not null]
+  logoUrl text
+  position varchar(10)
+  alignment varchar(10)
+  isDefault boolean [not null, default: false]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: notifications.notificationTemplates'
+}
+
+Table client_public.Connector {
+  id text [pk]
+  name text [not null]
+  category text [not null]
+  connectorType text [not null]
+  description text
+  config jsonb [not null]
+  isDefault boolean [not null, default: false]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdById text
+  updatedById text
+  Note: 'client-database: public.Connector'
+}
+
+Table client_public.Contract {
+  id text [pk, not null]
+  title text [not null]
+  status text [not null]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  Note: 'client-database: public.Contract'
+}
+
+Table client_public.DeliveryAttempt {
+  id text [pk]
+  deliveryId text [not null]
+  attemptNumber int [not null]
+  status text [not null]
+  error text
+  durationMs int
+  attemptedAt timestamptz [not null]
+  Note: 'client-database: public.DeliveryAttempt'
+}
+
+Table client_public.Notification {
+  id text [pk]
+  type text [not null]
+  title text [not null]
+  body text [not null]
+  status text [not null]
+  priority text [not null]
+  metadata jsonb [not null]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: public.Notification'
+}
+
+Table client_public.NotificationDelivery {
+  id text [pk]
+  notificationId text [not null]
+  channel text [not null]
+  resolvedAddress text [not null]
+  status text [not null]
+  externalId text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: public.NotificationDelivery'
+}
+
+Table client_public.NotificationOutbox {
+  id text [pk]
+  notificationId text [not null, unique]
+  status text [not null]
+  idempotencyKey text [not null, unique]
+  attemptCount int [not null, default: 0]
+  lastError text
+  processedAt timestamptz
+  createdAt timestamptz [not null]
+  Note: 'client-database: public.NotificationOutbox'
+}
+
+Table client_public.NotificationPreference {
+  id text [pk]
+  userId text [not null]
+  eventType text
+  channel text [not null]
+  enabled boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: public.NotificationPreference'
+}
+
+Table client_public.NotificationRecipient {
+  id text [pk]
+  notificationId text [not null]
+  recipientType text [not null]
+  recipientRef text [not null]
+  resolvedAt timestamptz
+  createdAt timestamptz [not null]
+  Note: 'client-database: public.NotificationRecipient'
+}
+
+Table client_public.testClient {
+  id text [pk, not null]
+  reference text [not null]
+  title text [not null]
+  counterparty text [not null]
+  value decimal(12,2) [not null]
+  status text [not null]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  Note: 'client-database: public.testClient'
+}
+
+Table client_userAccess.components {
+  id uuid [pk]
+  moduleId uuid [not null]
+  name varchar(100) [not null]
+  code varchar(50) [not null, unique]
+  description text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  "order" int [not null, default: 0]
+  Note: 'client-database: userAccess.components'
+}
+
+Table client_userAccess.delegateUserMapping {
+  id uuid [pk]
+  userId uuid [not null]
+  delegateUserId uuid [not null]
+  delegatesFrom date [not null]
+  delegatesTo date
+  delegateType varchar [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  userMappingId uuid
+  Note: 'client-database: userAccess.delegateUserMapping'
+}
+
+Table client_userAccess.departments {
+  id uuid [pk]
+  name varchar(150) [not null]
+  code varchar(50) [not null, unique]
+  description text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: userAccess.departments'
+}
+
+Table client_userAccess.features {
+  id uuid [pk]
+  name varchar(100) [not null]
+  code varchar(50) [not null, unique]
+  description text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  "order" integer [not null, default: 0]
+  Note: 'client-database: userAccess.features'
+}
+
+Table client_userAccess.modules {
+  id uuid [pk]
+  featureId uuid
+  name varchar(100) [not null]
+  code varchar(50) [not null, unique]
+  description text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  "order" integer [not null, default: 0]
+  logoUrl text
+  pageUrl text
+  Note: 'client-database: userAccess.modules'
+}
+
+Table client_userAccess.rolePermissions {
+  id uuid [pk]
+  roleId uuid [not null]
+  moduleId uuid [not null]
+  componentId uuid [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: userAccess.rolePermissions'
+}
+
+Table client_userAccess.roles {
+  id uuid [pk]
+  name varchar(100) [not null]
+  code varchar(50) [not null, unique]
+  description text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: userAccess.roles'
+}
+
+Table client_userAccess.userMappings {
+  id uuid [pk]
+  userId uuid [not null]
+  departmentId uuid [not null]
+  roleId uuid [not null]
+  effectiveFrom date [not null]
+  effectiveTo date
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: userAccess.userMappings'
+}
+
+Table client_userAccess.userProfiles {
+  id uuid [pk]
+  firstName varchar(100) [not null]
+  lastName varchar(100) [not null]
+  employeeId varchar(100) [unique]
+  email varchar(100) [not null, unique]
+  phone varchar(20)
+  primaryManagerId uuid
+  secondaryManagerId uuid
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  avatarAttachmentId uuid
+  isDelegateUser boolean [not null, default: false]
+  Note: 'client-database: userAccess.userProfiles'
+}
+
+Table client_workflow.approvalActions {
+  id uuid [pk]
+  submissionId uuid [not null]
+  actorId text [not null]
+  action text [not null]
+  comment text
+  createdAt timestamptz [not null]
+  Note: 'client-database: workflow.approvalActions'
+}
+
+Table client_workflow.forms {
+  id uuid [pk]
+  ownerId text [not null]
+  title text [not null]
+  description text
+  schema jsonb [not null]
+  formType text [not null]
+  status text [not null]
+  workflowId uuid
+  approverId text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: workflow.forms'
+}
+
+Table client_workflow.submissionApprovals {
+  id uuid [pk]
+  submissionId uuid [not null]
+  workflowLevelId uuid [not null]
+  departmentId uuid
+  roleId uuid
+  userId uuid
+  approvalStatus varchar(20) [not null]
+  actionAt timestamptz
+  comments text
+  slaExceedsAt timestamptz
+  isAutoApproved boolean [not null, default: false]
+  esignInitiatedAt timestamptz
+  esignCompletedAt timestamptz
+  witnessName varchar(100)
+  witnessEmail varchar(100)
+  witnessSignInitiatedAt timestamptz
+  witnessSignCompletedAt timestamptz
+  envelopeId text
+  envelopeStatus varchar(20)
+  envelopsummary json
+  esignDocumentUrl text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  slaEnabled boolean [not null, default: false]
+  slaDuration integer
+  slaUnit varchar(10)
+  slaAutoApproveEnabled boolean [not null, default: false]
+  slaEsclateToManager boolean [not null, default: false]
+  slaEsclateNotificationSent boolean [default: false, not null]
+  approveQuestionairePopup boolean [not null, default: false]
+  approveQuestionnaireFormTemplateId uuid
+  approvalNotificationToRequester boolean [not null, default: true]
+  approvalNotificationToNextApprover boolean [not null, default: true]
+  esignEnabled boolean [not null, default: false]
+  witnessEsignEnabled boolean [not null, default: false]
+  rejectCommentsRequired boolean [not null, default: false]
+  rejectQuestionnairePopup boolean [not null, default: false]
+  rejectQuestionnaireFormTemplateId uuid
+  referbackCommentsRequired boolean [not null, default: false]
+  referbackReinitiateFlow varchar(20)
+  groupApprovalResolution varchar(20)
+  isFinalApprover boolean [not null, default: false]
+  approveCommentsRequired boolean [not null, default: false]
+  isReportingManager boolean [not null, default: false]
+  delegateUserId uuid
+  levelOrder integer [not null]
+  delegateUserRootId uuid
+  Note: 'client-database: workflow.submissionApprovals'
+}
+
+Table client_workflow.submissionApprovalsHistory {
+  id int [pk, increment]
+  sourceType varchar(20) [not null]
+  sourceId uuid [not null]
+  actionType varchar(10) [not null]
+  historyAt timestamptz [not null]
+  submissionId uuid [not null]
+  workflowLevelId uuid [not null]
+  departmentId uuid
+  roleId uuid
+  userId uuid
+  userName varchar(200)
+  userEmail varchar(100)
+  approvalStatus varchar(20)
+  actionAt timestamptz
+  comments text
+  slaExceedsAt timestamptz
+  isAutoApproved boolean [not null, default: false]
+  esignInitiatedAt timestamptz
+  esignCompletedAt timestamptz
+  witnessName varchar(100)
+  witnessEmail varchar(100)
+  witnessSignInitiatedAt timestamptz
+  witnessSignCompletedAt timestamptz
+  envelopeId text
+  envelopeStatus varchar(20)
+  envelopsummary json
+  esignDocumentUrl text
+  slaEnabled boolean [not null, default: false]
+  slaDuration integer
+  slaUnit varchar(10)
+  slaAutoApproveEnabled boolean [not null, default: false]
+  slaEsclateToManager boolean [not null, default: false]
+  slaEsclateNotificationSent boolean [default: false, not null]
+  approveQuestionairePopup boolean [not null, default: false]
+  approveQuestionnaireFormTemplateId uuid
+  approvalNotificationToRequester boolean [not null, default: true]
+  approvalNotificationToNextApprover boolean [not null, default: true]
+  esignEnabled boolean [not null, default: false]
+  witnessEsignEnabled boolean [not null, default: false]
+  rejectCommentsRequired boolean [not null, default: false]
+  rejectQuestionnairePopup boolean [not null, default: false]
+  rejectQuestionnaireFormTemplateId uuid
+  referbackCommentsRequired boolean [not null, default: false]
+  referbackReinitiateFlow varchar(20)
+  groupApprovalResolution varchar(20)
+  isFinalApprover boolean
+  approveCommentsRequired boolean
+  isActive boolean [not null, default: true]
+  createdAt timestamptz
+  updatedAt timestamptz
+  createdBy uuid
+  updatedBy uuid
+  isReportingManager boolean [not null, default: false]
+  delegateUserId uuid
+  Note: 'client-database: workflow.submissionApprovalsHistory'
+}
+
+Table client_workflow.submissionApprovalsSubset {
+  id uuid [pk]
+  submissionId uuid [not null]
+  workflowLevelId uuid [not null]
+  departmentId uuid
+  roleId uuid
+  userId uuid
+  approvalStatus varchar(20) [not null]
+  actionAt timestamptz
+  comments text
+  slaExceedsAt timestamptz
+  isAutoApproved boolean [not null, default: false]
+  esignInitiatedAt timestamptz
+  esignCompletedAt timestamptz
+  witnessName varchar(100)
+  witnessEmail varchar(100)
+  witnessSignInitiatedAt timestamptz
+  witnessSignCompletedAt timestamptz
+  envelopeId text
+  envelopeStatus varchar(20)
+  envelopsummary json
+  esignDocumentUrl text
+  slaEnabled boolean [not null, default: false]
+  slaDuration integer
+  slaUnit varchar(10)
+  slaAutoApproveEnabled boolean [not null, default: false]
+  slaEsclateToManager boolean [not null, default: false]
+  slaEsclateNotificationSent boolean [default: false, not null]
+  approveQuestionairePopup boolean [not null, default: false]
+  approveQuestionnaireFormTemplateId uuid
+  approvalNotificationToRequester boolean [not null, default: true]
+  approvalNotificationToNextApprover boolean [not null, default: true]
+  esignEnabled boolean [not null, default: false]
+  witnessEsignEnabled boolean [not null, default: false]
+  rejectCommentsRequired boolean [not null, default: false]
+  rejectQuestionnairePopup boolean [not null, default: false]
+  rejectQuestionnaireFormTemplateId uuid
+  referbackCommentsRequired boolean [not null, default: false]
+  referbackReinitiateFlow varchar(20)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  delegateUserId uuid
+  Note: 'client-database: workflow.submissionApprovalsSubset'
+}
+
+Table client_workflow.submissionQuestionnaires {
+  id uuid [pk]
+  submissionApprovalId uuid [not null]
+  formTemplateId uuid [not null]
+  fieldId uuid [not null]
+  optionValueRef uuid
+  valueText text
+  valueNum double
+  valueBool boolean
+  valueDate date
+  valueTs timestamptz
+  dateFrom date
+  dateTo date
+  dialCode varchar(5)
+  phoneNumber varchar(20)
+  currencyCode varchar(3)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: workflow.submissionQuestionnaires'
+}
+
+Table client_workflow.submissionQuestionnairesHistory {
+  id int [pk, increment]
+  sourceType varchar(30) [not null]
+  sourceId uuid [not null]
+  actionType varchar(10) [not null]
+  historyAt timestamptz [not null]
+  submissionApprovalId uuid
+  submissionApprovalSubsetId uuid
+  formTemplateId uuid [not null]
+  fieldId uuid [not null]
+  optionValueRef uuid
+  valueText text
+  valueNum double
+  valueBool boolean
+  valueDate date
+  valueTs timestamptz
+  dateFrom date
+  dateTo date
+  dialCode varchar(5)
+  phoneNumber varchar(20)
+  currencyCode varchar(3)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz
+  updatedAt timestamptz
+  createdBy uuid
+  updatedBy uuid
+  userName varchar(200)
+  userEmail varchar(100)
+  Note: 'client-database: workflow.submissionQuestionnairesHistory'
+}
+
+Table client_workflow.submissionSubsetQuestionnaires {
+  id uuid [pk]
+  submissionApprovalSubsetId uuid [not null]
+  formTemplateId uuid [not null]
+  fieldId uuid [not null]
+  optionValueRef uuid
+  valueText text
+  valueNum double
+  valueBool boolean
+  valueDate date
+  valueTs timestamptz
+  dateFrom date
+  dateTo date
+  dialCode varchar(5)
+  phoneNumber varchar(20)
+  currencyCode varchar(3)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: workflow.submissionSubsetQuestionnaires'
+}
+
+Table client_workflow.submissions {
+  id uuid [pk]
+  formId uuid [not null]
+  submitterId text [not null]
+  payload jsonb [not null]
+  status text [not null]
+  currentApproverId text
+  workflowRunId uuid
+  workflowId uuid
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: workflow.submissions'
+}
+
+Table client_workflow.workflowBusinessConditions {
+  id uuid [pk]
+  workflowLevelId uuid [not null]
+  formTemplateFieldId uuid [not null]
+  operatorType varchar(30) [not null]
+  fieldValueText varchar(255)
+  fieldDateValue date
+  fieldValueFrom double
+  fieldValueTo double
+  fieldDateFrom date
+  fieldDateTo date
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: workflow.workflowBusinessConditions'
+}
+
+Table client_workflow.workflowLevelOptions {
+  id uuid [pk]
+  workflowLevelId uuid [not null]
+  slaEnabled boolean [not null, default: false]
+  slaDuration integer
+  slaUnit varchar(10)
+  slaAutoApprove boolean [not null, default: false]
+  slaEscalateToManager boolean [not null, default: false]
+  approveCommentsRequired boolean [not null, default: false]
+  groupApprovalResolution varchar(20) [not null]
+  approveQuestionnairePopup boolean [not null, default: false]
+  approveQuestionnaireFormTemplateId uuid
+  approvalNotificationToRequester boolean [not null, default: true]
+  approvalNotificationToNextApprover boolean [not null, default: true]
+  esignEnabled boolean [not null, default: true]
+  witnessEsignRequired boolean [not null, default: true]
+  rejectCommentsRequired boolean [not null, default: false]
+  rejectQuestionnairePopup boolean [not null, default: false]
+  rejectQuestionnaireFormTemplateId uuid
+  referbackCommentsRequired boolean [not null, default: false]
+  referbackReinitiateFlow varchar(20)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: workflow.workflowLevelOptions'
+}
+
+Table client_workflow.workflowLevels {
+  id uuid [pk]
+  workflowSetupId uuid [not null]
+  levelOrder integer [not null]
+  roleId uuid
+  approverType varchar(30) [not null]
+  businessLogicEnabled boolean [not null, default: false]
+  delegationApproval boolean [not null, default: false]
+  delegationApproverId uuid
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  conditionMatch varchar(10) [not null]
+  Note: 'client-database: workflow.workflowLevels'
+}
+
+Table client_workflow.workflowRuns {
+  id uuid [pk]
+  workflowId uuid [not null]
+  submissionId uuid [not null, unique]
+  status text [not null]
+  currentNodeId text
+  context jsonb [not null]
+  definitionSnapshot jsonb [not null]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: workflow.workflowRuns'
+}
+
+Table client_workflow.workflowSetups {
+  id uuid [pk]
+  name varchar(100) [not null]
+  formTemplateId uuid [not null]
+  description text
+  status varchar(20) [not null]
+  versionNumber integer [not null, default: 1]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'client-database: workflow.workflowSetups'
+}
+
+Table client_workflow.workflowTasks {
+  id uuid [pk]
+  runId uuid [not null]
+  nodeId text [not null]
+  assigneeId text [not null]
+  status text [not null]
+  sequenceOrder int [not null, default: 0]
+  dueAt timestamptz
+  decidedAt timestamptz
+  comment text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: workflow.workflowTasks'
+}
+
+Table client_workflow.workflows {
+  id uuid [pk]
+  ownerId text [not null]
+  name text [not null]
+  description text
+  definition jsonb [not null]
+  status text [not null]
+  formId uuid
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'client-database: workflow.workflows'
+}
+
+// ----- admin-database -----
+
+Table admin_admin.cities {
+  id uuid [pk]
+  stateId uuid
+  countryId uuid [not null]
+  name varchar(150) [not null]
+  code varchar(50)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'admin-database: admin.cities'
+}
+
+Table admin_admin.clientFeatures {
+  id uuid [pk]
+  clientId uuid [not null]
+  featureId uuid [not null]
+  isEnabled boolean [not null, default: true]
+  enabledAt timestamptz
+  disabledAt timestamptz
+  remarks varchar(1000)
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'admin-database: admin.clientFeatures'
+}
+
+Table admin_admin.clients {
+  id uuid [pk]
+  Name varchar(200) [not null]
+  Code varchar(50) [not null, unique]
+  legalName varchar(250)
+  tradeName varchar(200)
+  email varchar(150)
+  phone varchar(30)
+  websiteUrl varchar(500)
+  contactPersonName varchar(150)
+  countryId uuid
+  stateId uuid
+  cityId uuid
+  addressLine1 varchar(255)
+  addressLine2 varchar(255)
+  zipCode varchar(20)
+  dbHost varchar(255)
+  dbPort integer [default: 5432]
+  dbName varchar(100)
+  dbRegion varchar(50)
+  dbUrl varchar(1000)
+  dbStatus varchar(30)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'admin-database: admin.clients'
+}
+
+Table admin_admin.countries {
+  id uuid [pk]
+  code varchar(50) [not null, unique]
+  name varchar(150) [not null]
+  iso3 varchar(50)
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'admin-database: admin.countries'
+}
+
+Table admin_admin.features {
+  id uuid [pk]
+  featureName varchar(150) [not null]
+  featureCode varchar(50) [not null, unique]
+  description text
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'admin-database: admin.features'
+}
+
+Table admin_admin.states {
+  id uuid [pk]
+  countryId uuid [not null]
+  code varchar(50) [not null]
+  name varchar(150) [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  createdBy uuid
+  updatedBy uuid
+  Note: 'admin-database: admin.states'
+}
+
+Table admin_auth.account {
+  id text [pk, not null]
+  accountId text [not null]
+  providerId text [not null]
+  userId text [not null]
+  accessToken text
+  refreshToken text
+  idToken text
+  accessTokenExpiresAt timestamptz
+  refreshTokenExpiresAt timestamptz
+  scope text
+  password text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'admin-database: auth.account'
+}
+
+Table admin_auth.session {
+  id text [pk, not null]
+  expiresAt timestamptz [not null]
+  token text [not null]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  ipAddress text
+  userAgent text
+  userId text [not null]
+  Note: 'admin-database: auth.session'
+}
+
+Table admin_auth.users {
+  id text [pk, not null]
+  name text [not null]
+  email text [not null]
+  emailVerified boolean [not null]
+  image text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'admin-database: auth.user'
+}
+
+Table admin_auth.verification {
+  id text [pk, not null]
+  identifier text [not null]
+  value text [not null]
+  expiresAt timestamptz [not null]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'admin-database: auth.verification'
+}
+
+Table admin_public.Application {
+  id text [pk, not null]
+  slug text [not null]
+  name text [not null]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  Note: 'admin-database: public.Application'
+}
+
+Table admin_public.Client {
+  id text [pk, not null]
+  slug text [not null]
+  name text [not null]
+  status text [not null]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  region text [not null]
+  Note: 'admin-database: public.Client'
+}
+
+Table admin_public.ClientStack {
+  id text [pk, not null]
+  clientId text [not null]
+  applicationId text [not null]
+  stage text [not null]
+  stackName text [not null]
+  apiUrl text
+  webUrl text
+  region text
+  status text [not null]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  Note: 'admin-database: public.ClientStack'
+}
+
+Table admin_public.DeliveryAttempt {
+  id text [pk]
+  deliveryId text [not null]
+  attemptNumber int [not null]
+  status text [not null]
+  error text
+  durationMs int
+  attemptedAt timestamptz [not null]
+  Note: 'admin-database: public.DeliveryAttempt'
+}
+
+Table admin_public.FeatureFlag {
+  id text [pk, not null]
+  clientId text [not null]
+  applicationId text [not null]
+  "key" text [not null]
+  value jsonb [not null]
+  enabled boolean [not null, default: true]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  Note: 'admin-database: public.FeatureFlag'
+}
+
+Table admin_public.Metadata {
+  id text [pk, not null]
+  clientId text [not null]
+  applicationId text [not null]
+  "key" text [not null]
+  value jsonb [not null]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  Note: 'admin-database: public.Metadata'
+}
+
+Table admin_public.Notification {
+  id text [pk]
+  type text [not null]
+  title text [not null]
+  body text [not null]
+  status text [not null]
+  priority text [not null]
+  metadata jsonb [not null]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'admin-database: public.Notification'
+}
+
+Table admin_public.NotificationDelivery {
+  id text [pk]
+  notificationId text [not null]
+  channel text [not null]
+  resolvedAddress text [not null]
+  status text [not null]
+  externalId text
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'admin-database: public.NotificationDelivery'
+}
+
+Table admin_public.NotificationOutbox {
+  id text [pk]
+  notificationId text [not null, unique]
+  status text [not null]
+  idempotencyKey text [not null, unique]
+  attemptCount int [not null, default: 0]
+  lastError text
+  processedAt timestamptz
+  createdAt timestamptz [not null]
+  Note: 'admin-database: public.NotificationOutbox'
+}
+
+Table admin_public.NotificationPreference {
+  id text [pk]
+  userId text [not null]
+  eventType text
+  channel text [not null]
+  enabled boolean [not null, default: true]
+  createdAt timestamptz [not null]
+  updatedAt timestamptz [not null]
+  Note: 'admin-database: public.NotificationPreference'
+}
+
+Table admin_public.NotificationRecipient {
+  id text [pk]
+  notificationId text [not null]
+  recipientType text [not null]
+  recipientRef text [not null]
+  resolvedAt timestamptz
+  createdAt timestamptz [not null]
+  Note: 'admin-database: public.NotificationRecipient'
+}
+
+Table admin_public.testAdmin {
+  id text [pk, not null]
+  task text [not null]
+  category text [not null]
+  priority text [not null]
+  status text [not null]
+  createdAt timestamp(3) [not null]
+  updatedAt timestamp(3) [not null]
+  Note: 'admin-database: public.testAdmin'
+}
+
+////////////////////////////////////////
+// Table groups
+////////////////////////////////////////
+
+TableGroup client_database {
+  client_audit.audit_log
+  client_auth.account
+  client_auth.session
+  client_auth.users
+  client_auth.verification
+  client_connectors.connectorConfiguration
+  client_connectors.connectorConfigurationDetails
+  client_connectors.connectorType
+  client_connectors.connectorTypeFields
+  client_contracts.contractDetails
+  client_docuseal.contractSignatures
+  client_forms.fieldDependencies
+  client_forms.fieldSetValueRuleConditions
+  client_forms.fieldSetValueRules
+  client_forms.fileAttachments
+  client_forms.formFieldInputOptions
+  client_forms.formFields
+  client_forms.formSubmissionResponses
+  client_forms.formSubmissionResponsesHistory
+  client_forms.formSubmissions
+  client_forms.formSubmissionsHistory
+  client_forms.formTemplates
+  client_forms.formTypes
+  client_master.cities
+  client_master.countries
+  client_master.organisations
+  client_master.states
+  client_notifications.notificationTemplateTypes
+  client_notifications.notificationTemplates
+  client_public.Connector
+  client_public.Contract
+  client_public.DeliveryAttempt
+  client_public.Notification
+  client_public.NotificationDelivery
+  client_public.NotificationOutbox
+  client_public.NotificationPreference
+  client_public.NotificationRecipient
+  client_public.testClient
+  client_userAccess.components
+  client_userAccess.delegateUserMapping
+  client_userAccess.departments
+  client_userAccess.features
+  client_userAccess.modules
+  client_userAccess.rolePermissions
+  client_userAccess.roles
+  client_userAccess.userMappings
+  client_userAccess.userProfiles
+  client_workflow.approvalActions
+  client_workflow.forms
+  client_workflow.submissionApprovals
+  client_workflow.submissionApprovalsHistory
+  client_workflow.submissionApprovalsSubset
+  client_workflow.submissionQuestionnaires
+  client_workflow.submissionQuestionnairesHistory
+  client_workflow.submissionSubsetQuestionnaires
+  client_workflow.submissions
+  client_workflow.workflowBusinessConditions
+  client_workflow.workflowLevelOptions
+  client_workflow.workflowLevels
+  client_workflow.workflowRuns
+  client_workflow.workflowSetups
+  client_workflow.workflowTasks
+  client_workflow.workflows
+}
+
+TableGroup admin_database {
+  admin_admin.cities
+  admin_admin.clientFeatures
+  admin_admin.clients
+  admin_admin.countries
+  admin_admin.features
+  admin_admin.states
+  admin_auth.account
+  admin_auth.session
+  admin_auth.users
+  admin_auth.verification
+  admin_public.Application
+  admin_public.Client
+  admin_public.ClientStack
+  admin_public.DeliveryAttempt
+  admin_public.FeatureFlag
+  admin_public.Metadata
+  admin_public.Notification
+  admin_public.NotificationDelivery
+  admin_public.NotificationOutbox
+  admin_public.NotificationPreference
+  admin_public.NotificationRecipient
+  admin_public.testAdmin
+}
+
+////////////////////////////////////////
+// Refs (foreign keys)
+////////////////////////////////////////
+
+Ref: admin_admin.cities.countryId > admin_admin.countries.id
+Ref: admin_admin.cities.stateId > admin_admin.states.id
+Ref: admin_admin.clientFeatures.clientId > admin_admin.clients.id
+Ref: admin_admin.clientFeatures.featureId > admin_admin.features.id
+Ref: admin_admin.clients.cityId > admin_admin.cities.id
+Ref: admin_admin.clients.countryId > admin_admin.countries.id
+Ref: admin_admin.clients.stateId > admin_admin.states.id
+Ref: admin_admin.states.countryId > admin_admin.countries.id
+Ref: admin_auth.account.userId > admin_auth.users.id
+Ref: admin_auth.session.userId > admin_auth.users.id
+Ref: admin_public.ClientStack.applicationId > admin_public.Application.id
+Ref: admin_public.ClientStack.clientId > admin_public.Client.id
+Ref: admin_public.DeliveryAttempt.deliveryId > admin_public.NotificationDelivery.id
+Ref: admin_public.FeatureFlag.applicationId > admin_public.Application.id
+Ref: admin_public.FeatureFlag.clientId > admin_public.Client.id
+Ref: admin_public.Metadata.applicationId > admin_public.Application.id
+Ref: admin_public.Metadata.clientId > admin_public.Client.id
+Ref: admin_public.NotificationDelivery.notificationId > admin_public.Notification.id
+Ref: admin_public.NotificationOutbox.notificationId > admin_public.Notification.id
+Ref: admin_public.NotificationRecipient.notificationId > admin_public.Notification.id
+Ref: client_auth.account.userId > client_auth.users.id
+Ref: client_auth.session.userId > client_auth.users.id
+Ref: client_auth.users.email > client_userAccess.userProfiles.email
+Ref: client_connectors.connectorConfiguration.connectorTypeId > client_connectors.connectorType.id
+Ref: client_connectors.connectorConfiguration.createdBy > client_userAccess.userProfiles.id
+Ref: client_connectors.connectorConfiguration.updatedBy > client_userAccess.userProfiles.id
+Ref: client_connectors.connectorConfigurationDetails.configurationId > client_connectors.connectorConfiguration.id
+Ref: client_connectors.connectorConfigurationDetails.createdBy > client_userAccess.userProfiles.id
+Ref: client_connectors.connectorConfigurationDetails.fieldId > client_connectors.connectorTypeFields.id
+Ref: client_connectors.connectorConfigurationDetails.updatedBy > client_userAccess.userProfiles.id
+Ref: client_connectors.connectorType.createdBy > client_userAccess.userProfiles.id
+Ref: client_connectors.connectorType.updatedBy > client_userAccess.userProfiles.id
+Ref: client_connectors.connectorTypeFields.connectorTypeId > client_connectors.connectorType.id
+Ref: client_connectors.connectorTypeFields.createdBy > client_userAccess.userProfiles.id
+Ref: client_connectors.connectorTypeFields.updatedBy > client_userAccess.userProfiles.id
+Ref: client_contracts.contractDetails.createdBy > client_userAccess.userProfiles.id
+Ref: client_contracts.contractDetails.departmentId > client_userAccess.departments.id
+Ref: client_contracts.contractDetails.parentContractId > client_contracts.contractDetails.id
+Ref: client_contracts.contractDetails.submissionRefId > client_forms.formSubmissions.id
+Ref: client_contracts.contractDetails.updatedBy > client_userAccess.userProfiles.id
+Ref: client_contracts.contractDetails.vendorId > client_master.organisations.id
+Ref: client_docuseal.contractSignatures.contractSubmissionId > client_forms.formSubmissions.id
+Ref: client_docuseal.contractSignatures.workflowApprovalLevelId > client_workflow.submissionApprovals.id
+Ref: client_forms.fieldDependencies.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.fieldDependencies.fieldId > client_forms.formFields.id
+Ref: client_forms.fieldDependencies.formTemplateId > client_forms.formTemplates.id
+Ref: client_forms.fieldDependencies.sourceFieldId > client_forms.formFields.id
+Ref: client_forms.fieldDependencies.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.fieldSetValueRuleConditions.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.fieldSetValueRuleConditions.fieldId > client_forms.formFields.id
+Ref: client_forms.fieldSetValueRuleConditions.ruleId > client_forms.fieldSetValueRules.id
+Ref: client_forms.fieldSetValueRuleConditions.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.fieldSetValueRules.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.fieldSetValueRules.fieldId > client_forms.formFields.id
+Ref: client_forms.fieldSetValueRules.formTemplateId > client_forms.formTemplates.id
+Ref: client_forms.fieldSetValueRules.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.fileAttachments.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.fileAttachments.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.formFieldInputOptions.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.formFieldInputOptions.formFieldId > client_forms.formFields.id
+Ref: client_forms.formFieldInputOptions.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.formFields.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.formFields.formTemplateId > client_forms.formTemplates.id
+Ref: client_forms.formFields.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.formSubmissionResponses.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.formSubmissionResponses.fieldId > client_forms.formFields.id
+Ref: client_forms.formSubmissionResponses.optionValueRef > client_forms.formFieldInputOptions.id
+Ref: client_forms.formSubmissionResponses.submissionId > client_forms.formSubmissions.id
+Ref: client_forms.formSubmissionResponses.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.formSubmissionResponses.valueAttachmentId > client_forms.fileAttachments.id
+Ref: client_forms.formSubmissions.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.formSubmissions.formTemplateId > client_forms.formTemplates.id
+Ref: client_forms.formSubmissions.msaAttachmentId > client_forms.fileAttachments.id
+Ref: client_forms.formSubmissions.msaGeneratedAttachmentId > client_forms.fileAttachments.id
+Ref: client_forms.formSubmissions.parentContractId > client_contracts.contractDetails.id
+Ref: client_forms.formSubmissions.signedAttachmentId > client_forms.fileAttachments.id
+Ref: client_forms.formSubmissions.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.formSubmissions.vendorId > client_master.organisations.id
+Ref: client_forms.formTemplates.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.formTemplates.formTypeId > client_forms.formTypes.id
+Ref: client_forms.formTemplates.updatedBy > client_userAccess.userProfiles.id
+Ref: client_forms.formTypes.createdBy > client_userAccess.userProfiles.id
+Ref: client_forms.formTypes.updatedBy > client_userAccess.userProfiles.id
+Ref: client_master.cities.countryId > client_master.countries.id
+Ref: client_master.cities.createdBy > client_userAccess.userProfiles.id
+Ref: client_master.cities.stateId > client_master.states.id
+Ref: client_master.cities.updatedBy > client_userAccess.userProfiles.id
+Ref: client_master.countries.createdBy > client_userAccess.userProfiles.id
+Ref: client_master.countries.updatedBy > client_userAccess.userProfiles.id
+Ref: client_master.organisations.cityId > client_master.cities.id
+Ref: client_master.organisations.countryId > client_master.countries.id
+Ref: client_master.organisations.createdBy > client_userAccess.userProfiles.id
+Ref: client_master.organisations.stateId > client_master.states.id
+Ref: client_master.organisations.updatedBy > client_userAccess.userProfiles.id
+Ref: client_master.states.countryId > client_master.countries.id
+Ref: client_master.states.createdBy > client_userAccess.userProfiles.id
+Ref: client_master.states.updatedBy > client_userAccess.userProfiles.id
+Ref: client_notifications.notificationTemplateTypes.createdBy > client_userAccess.userProfiles.id
+Ref: client_notifications.notificationTemplateTypes.updatedBy > client_userAccess.userProfiles.id
+Ref: client_notifications.notificationTemplates.createdBy > client_userAccess.userProfiles.id
+Ref: client_notifications.notificationTemplates.templateTypeId > client_notifications.notificationTemplateTypes.id
+Ref: client_notifications.notificationTemplates.updatedBy > client_userAccess.userProfiles.id
+Ref: client_public.DeliveryAttempt.deliveryId > client_public.NotificationDelivery.id
+Ref: client_public.NotificationDelivery.notificationId > client_public.Notification.id
+Ref: client_public.NotificationOutbox.notificationId > client_public.Notification.id
+Ref: client_public.NotificationRecipient.notificationId > client_public.Notification.id
+Ref: client_userAccess.components.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.components.moduleId > client_userAccess.modules.id
+Ref: client_userAccess.components.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.delegateUserMapping.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.delegateUserMapping.delegateUserId > client_userAccess.userProfiles.id
+Ref: client_userAccess.delegateUserMapping.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.delegateUserMapping.userId > client_userAccess.userProfiles.id
+Ref: client_userAccess.delegateUserMapping.userMappingId > client_userAccess.userMappings.id
+Ref: client_userAccess.departments.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.departments.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.features.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.features.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.modules.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.modules.featureId > client_userAccess.features.id
+Ref: client_userAccess.modules.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.rolePermissions.componentId > client_userAccess.components.id
+Ref: client_userAccess.rolePermissions.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.rolePermissions.moduleId > client_userAccess.modules.id
+Ref: client_userAccess.rolePermissions.roleId > client_userAccess.roles.id
+Ref: client_userAccess.rolePermissions.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.roles.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.roles.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.userMappings.createdBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.userMappings.departmentId > client_userAccess.departments.id
+Ref: client_userAccess.userMappings.roleId > client_userAccess.roles.id
+Ref: client_userAccess.userMappings.updatedBy > client_userAccess.userProfiles.id
+Ref: client_userAccess.userMappings.userId > client_userAccess.userProfiles.id
+Ref: client_userAccess.userProfiles.avatarAttachmentId > client_forms.fileAttachments.id
+Ref: client_userAccess.userProfiles.primaryManagerId > client_userAccess.userProfiles.id
+Ref: client_userAccess.userProfiles.secondaryManagerId > client_userAccess.userProfiles.id
+Ref: client_workflow.approvalActions.submissionId > client_workflow.submissions.id
+Ref: client_workflow.forms.workflowId > client_workflow.workflows.id
+Ref: client_workflow.submissionApprovals.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovals.delegateUserId > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovals.delegateUserRootId > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovals.departmentId > client_userAccess.departments.id
+Ref: client_workflow.submissionApprovals.roleId > client_userAccess.roles.id
+Ref: client_workflow.submissionApprovals.submissionId > client_forms.formSubmissions.id
+Ref: client_workflow.submissionApprovals.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovals.userId > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovals.workflowLevelId > client_workflow.workflowLevels.id
+Ref: client_workflow.submissionApprovalsHistory.delegateUserId > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovalsSubset.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovalsSubset.delegateUserId > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovalsSubset.departmentId > client_userAccess.departments.id
+Ref: client_workflow.submissionApprovalsSubset.roleId > client_userAccess.roles.id
+Ref: client_workflow.submissionApprovalsSubset.submissionId > client_forms.formSubmissions.id
+Ref: client_workflow.submissionApprovalsSubset.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovalsSubset.userId > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionApprovalsSubset.workflowLevelId > client_workflow.workflowLevels.id
+Ref: client_workflow.submissionQuestionnaires.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionQuestionnaires.fieldId > client_forms.formFields.id
+Ref: client_workflow.submissionQuestionnaires.formTemplateId > client_forms.formTemplates.id
+Ref: client_workflow.submissionQuestionnaires.optionValueRef > client_forms.formFieldInputOptions.id
+Ref: client_workflow.submissionQuestionnaires.submissionApprovalId > client_workflow.submissionApprovals.id
+Ref: client_workflow.submissionQuestionnaires.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionSubsetQuestionnaires.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissionSubsetQuestionnaires.fieldId > client_forms.formFields.id
+Ref: client_workflow.submissionSubsetQuestionnaires.formTemplateId > client_forms.formTemplates.id
+Ref: client_workflow.submissionSubsetQuestionnaires.optionValueRef > client_forms.formFieldInputOptions.id
+Ref: client_workflow.submissionSubsetQuestionnaires.submissionApprovalSubsetId > client_workflow.submissionApprovalsSubset.id
+Ref: client_workflow.submissionSubsetQuestionnaires.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.submissions.formId > client_workflow.forms.id
+Ref: client_workflow.submissions.workflowId > client_workflow.workflows.id
+Ref: client_workflow.workflowBusinessConditions.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowBusinessConditions.formTemplateFieldId > client_forms.formFields.id
+Ref: client_workflow.workflowBusinessConditions.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowBusinessConditions.workflowLevelId > client_workflow.workflowLevels.id
+Ref: client_workflow.workflowLevelOptions.approveQuestionnaireFormTemplateId > client_forms.formTemplates.id
+Ref: client_workflow.workflowLevelOptions.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowLevelOptions.rejectQuestionnaireFormTemplateId > client_forms.formTemplates.id
+Ref: client_workflow.workflowLevelOptions.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowLevelOptions.workflowLevelId > client_workflow.workflowLevels.id
+Ref: client_workflow.workflowLevels.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowLevels.delegationApproverId > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowLevels.roleId > client_userAccess.roles.id
+Ref: client_workflow.workflowLevels.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowLevels.workflowSetupId > client_workflow.workflowSetups.id
+Ref: client_workflow.workflowRuns.submissionId > client_workflow.submissions.id
+Ref: client_workflow.workflowRuns.workflowId > client_workflow.workflows.id
+Ref: client_workflow.workflowSetups.createdBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowSetups.formTemplateId > client_forms.formTemplates.id
+Ref: client_workflow.workflowSetups.updatedBy > client_userAccess.userProfiles.id
+Ref: client_workflow.workflowTasks.runId > client_workflow.workflowRuns.id
+Ref: client_workflow.workflows.formId > client_workflow.forms.id

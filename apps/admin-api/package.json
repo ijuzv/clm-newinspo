@@ -1,0 +1,104 @@
+{
+  "name": "@clm/admin-api",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "admin-api",
+    "tags": [
+      "type:app",
+      "scope:admin-api"
+    ],
+    "targets": {
+      "build": {
+        "dependsOn": [
+          "^prisma-generate"
+        ],
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "webpack-cli build",
+          "env": {
+            "NODE_ENV": "production"
+          },
+          "cwd": "apps/admin-api"
+        },
+        "configurations": {
+          "development": {
+            "env": {
+              "NODE_ENV": "development"
+            }
+          }
+        }
+      },
+      "build-lambda": {
+        "dependsOn": [
+          "^prisma-generate"
+        ],
+        "executor": "nx:run-commands",
+        "outputs": [
+          "{workspaceRoot}/dist/apps/admin-api-lambda"
+        ],
+        "options": {
+          "command": "webpack-cli build --config webpack.lambda.config.js",
+          "env": {
+            "NODE_ENV": "production"
+          },
+          "cwd": "apps/admin-api"
+        }
+      },
+      "serve": {
+        "continuous": true,
+        "executor": "@nx/js:node",
+        "defaultConfiguration": "development",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "buildTarget": "admin-api:build",
+          "runBuildTargetDependencies": true
+        },
+        "configurations": {
+          "development": {
+            "buildTarget": "admin-api:build:development"
+          },
+          "production": {
+            "buildTarget": "admin-api:build:production"
+          }
+        }
+      },
+      "test": {
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch": "^3.1075.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.1124.0",
+    "@aws-sdk/client-cost-explorer": "^3.1075.0",
+    "@aws-sdk/client-s3": "^3.1089.0",
+    "@aws-sdk/client-secrets-manager": "^3.888.0",
+    "@aws-sdk/client-sqs": "^3.1116.0",
+    "@aws-sdk/s3-request-presigner": "^3.1089.0",
+    "@clm/admin-database": "workspace:*",
+    "@clm/auth": "workspace:*",
+    "@clm/esign": "workspace:*",
+    "@clm/notification-admin": "workspace:*",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@thallesp/nestjs-better-auth": "^2.6.1",
+    "docusign-esign": "^8.7.0",
+    "ejs": "^6.0.1",
+    "express": "^5.1.0",
+    "pg": "^8.13.1",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.0.0",
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.0"
+  }
+}

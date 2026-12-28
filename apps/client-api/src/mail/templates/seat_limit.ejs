@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /><title>Seat limit reached</title></head>
+  <body style="font-family: system-ui, sans-serif; color: #0f172a; line-height: 1.5;">
+    <h1 style="font-size: 20px;">User seat limit reached</h1>
+    <p>Hi <%= adminName %>,</p>
+    <p>
+      A user in tenant <strong><%= tenantName %></strong>
+      (<%= tenantSlug %>) hit the configured <strong>user seat</strong> limit
+      based on your usage plan.
+    </p>
+    <p>
+      Raised by: <strong><%= raiserName %></strong>
+      &lt;<%= raiserEmail %>&gt;
+    </p>
+    <% if (message) { %>
+      <p><strong>Additional note:</strong></p>
+      <p style="white-space: pre-wrap;"><%= message %></p>
+    <% } %>
+    <p>
+      Please increase the seat allocation with your product team, or raise a
+      support ticket with the platform team using the link below.
+    </p>
+    <% if (ticketUrl) { %>
+      <p>
+        <a href="<%= ticketUrl %>" style="color: #2563eb;">Raise a support ticket</a>
+      </p>
+    <% } %>
+    <p style="color: #64748b; font-size: 13px;">This is an automated notification from CLM.</p>
+  </body>
+</html>

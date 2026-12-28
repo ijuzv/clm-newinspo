@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@clm/admin-database": ["libs/admin-database/src/index.ts"],
+      "@clm/client-database": ["libs/client-database/src/index.ts"],
+      "@clm/auth": ["libs/auth/src/index.ts"],
+      "@clm/language": ["libs/language/src/index.ts"],
+      "@clm/auth-ui": ["libs/auth-ui/src/index.ts"],
+      "@clm/guide-content": ["libs/guide-content/src/index.ts"],
+      "@clm/notification-core": ["libs/notification/core/src/index.ts"],
+      "@clm/notification-channels": ["libs/notification/channels/src/index.ts"],
+      "@clm/notification-providers": [
+        "libs/notification/providers/src/index.ts"
+      ],
+      "@clm/notification-templates": [
+        "libs/notification/templates/src/index.ts"
+      ],
+      "@clm/notification-admin": ["libs/notification/admin/src/index.ts"],
+      "@clm/notification-tenant": ["libs/notification/tenant/src/index.ts"],
+      "@clm/notification-ui": ["libs/notification/ui/src/index.ts"],
+      "@clm/workflow": ["libs/workflow/src/index.ts"],
+      "@clm/esign": ["libs/esign/src/index.ts"],
+      "@clm/onboarding-simulation": [
+        "libs/onboarding-simulation/src/index.ts"
+      ]
+    },
+    "composite": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "importHelpers": true,
+    "isolatedModules": true,
+    "lib": ["es2022"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmitOnError": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2022",
+    "customConditions": ["@clm/source"],
+    "disableReferencedProjectLoad": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  }
+}

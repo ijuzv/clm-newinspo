@@ -1,0 +1,52 @@
+{
+  "name": "@clm/client-web",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "client-web",
+    "tags": [
+      "type:app",
+      "scope:web"
+    ]
+  },
+  "dependencies": {
+    "@clm/auth-ui": "workspace:*",
+    "@clm/guide-content": "workspace:*",
+    "@clm/language": "workspace:*",
+    "@clm/notification-ui": "workspace:*",
+    "@clm/onboarding-simulation": "workspace:*",
+    "@clm/workflow": "workspace:*",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@heroicons/react": "^2.2.0",
+    "@heroui/react": "*",
+    "@heroui/styles": "*",
+    "@tanstack/react-form": "^1.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@tanstack/react-router": "^1.0.0",
+    "@tanstack/react-table": "^8.0.0",
+    "@tiptap/extension-color": "^3.29.2",
+    "@tiptap/extension-highlight": "^3.29.2",
+    "@tiptap/extension-link": "^3.29.2",
+    "@tiptap/extension-placeholder": "^3.29.2",
+    "@tiptap/extension-subscript": "^3.29.2",
+    "@tiptap/extension-superscript": "^3.29.2",
+    "@tiptap/extension-text-align": "^3.29.2",
+    "@tiptap/extension-text-style": "^3.29.2",
+    "@tiptap/extension-underline": "^3.29.2",
+    "@tiptap/pm": "^3.29.2",
+    "@tiptap/react": "^3.29.2",
+    "@tiptap/starter-kit": "^3.29.2",
+    "better-auth": "^1.6.20",
+    "boneyard-js": "^1.8.2",
+    "date-fns": "^4.4.0",
+    "echarts": "^6.1.0",
+    "echarts-for-react": "^3.0.6",
+    "exceljs": "^4.4.0",
+    "i18next": "*",
+    "i18next-browser-languagedetector": "*",
+    "react-i18next": "*",
+    "xlsx": "^0.18.5",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
+  }
+}

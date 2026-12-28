@@ -1,0 +1,9 @@
+{
+  "name": "@clm/ai-worker",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "ai-worker",
+    "tags": ["type:app", "scope:infra"]
+  }
+}

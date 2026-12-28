@@ -1,0 +1,48 @@
+/** Proposal evaluation workflow actions (not RFP publish approve/reject). */
+export const PROPOSAL_EVALUATION_ACTION = {
+  RECOMMEND: 'RECOMMEND',
+  DO_NOT_RECOMMEND: 'DO_NOT_RECOMMEND',
+  REQUEST_CLARIFICATION: 'REQUEST_CLARIFICATION',
+  SKIP: 'SKIP',
+  COMPLETE_ALL: 'COMPLETE_ALL',
+  AWARD: 'AWARD',
+} as const;
+
+export type ProposalEvaluationAction =
+  (typeof PROPOSAL_EVALUATION_ACTION)[keyof typeof PROPOSAL_EVALUATION_ACTION];
+
+export const PROPOSAL_EVALUATION_ACTIONS = Object.values(
+  PROPOSAL_EVALUATION_ACTION,
+);
+
+export function isProposalEvaluationAction(
+  value: unknown,
+): value is ProposalEvaluationAction {
+  return (
+    typeof value === 'string' &&
+    (PROPOSAL_EVALUATION_ACTIONS as string[]).includes(value)
+  );
+}
+
+/** Non-final level allow-list. */
+export const NON_FINAL_EVALUATION_ACTIONS: ProposalEvaluationAction[] = [
+  PROPOSAL_EVALUATION_ACTION.RECOMMEND,
+  PROPOSAL_EVALUATION_ACTION.DO_NOT_RECOMMEND,
+  PROPOSAL_EVALUATION_ACTION.REQUEST_CLARIFICATION,
+  PROPOSAL_EVALUATION_ACTION.SKIP,
+  PROPOSAL_EVALUATION_ACTION.COMPLETE_ALL,
+];
+
+/** Final level allow-list. */
+export const FINAL_EVALUATION_ACTIONS: ProposalEvaluationAction[] = [
+  PROPOSAL_EVALUATION_ACTION.RECOMMEND,
+  PROPOSAL_EVALUATION_ACTION.DO_NOT_RECOMMEND,
+  PROPOSAL_EVALUATION_ACTION.REQUEST_CLARIFICATION,
+  PROPOSAL_EVALUATION_ACTION.SKIP,
+  PROPOSAL_EVALUATION_ACTION.COMPLETE_ALL,
+  PROPOSAL_EVALUATION_ACTION.AWARD,
+];
+
+export const EVALUATION_WARNING_CODE = {
+  ACTION_NOT_ALLOWED: 'ACTION_NOT_ALLOWED',
+} as const;

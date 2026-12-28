@@ -1,0 +1,12 @@
+{
+  "eyebrow": "Monitoring",
+  "readOnlyNotice": "Read-only view for support validation. Changes must be made in the Super Admin or DevOps portals.",
+  "loadFailed": "Could not load tenant status.",
+  "status": {
+    "title": "Tenant status",
+    "description": "Validate usage, billing, and health across all tenants."
+  },
+  "actions": {
+    "viewDetails": "View details"
+  }
+}

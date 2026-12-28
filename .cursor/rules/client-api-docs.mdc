@@ -1,0 +1,18 @@
+---
+description: Keep docs/client-api and docs/workflow-engine in sync with client-api flow changes
+globs: apps/client-api/**/*,docs/client-api/**/*,docs/workflow-engine/**/*
+alwaysApply: false
+---
+
+# Client-API + workflow-engine flow docs
+
+When changing `apps/client-api` behavior that affects routes, statuses, flags, cron, or cross-module sequencing:
+
+1. Read the matching doc under `docs/client-api/` first (e2e for the business flow, `modules/` for the Nest folder).
+2. If the change touches **shared contract workflow** (instantiate matching, form-actions, form SLA, e-sign, group, refer-back, data model on `submissionApprovals`), also update `docs/workflow-engine/` and its CHANGELOG.
+3. Prefer fixing the shared function once; do not invent a fourth action engine.
+4. **Three engines only:** `form-actions` (contracts), `rfp/actions` (RFP publish), `proposal-evaluation` (evaluation).
+5. Update the affected MD(s) in the **same change** (status graph, route table, flag, dependency).
+6. Indexes: `docs/client-api/README.md`, `docs/workflow-engine/README.md`.
+
+Do not skip doc updates for “small” status or gate changes — those are exactly what the docs protect.

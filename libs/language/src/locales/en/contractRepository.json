@@ -1,0 +1,68 @@
+{
+  "title": "Contract Repository",
+  "description": "Catalog of executed contracts — active, upcoming, expired, suspended, cancelled, renewal, or amended.",
+  "empty": "No contracts in the repository yet.",
+  "viewFinance": "View finance",
+  "list": {
+    "title": "Contract catalog",
+    "description": "Lifecycle status from the contract repository record.",
+    "searchPlaceholder": "Search by reference, title, or vendor…",
+    "filterAll": "All statuses",
+    "noMatches": "No contracts match your filters.",
+    "openDetail": "View contract record"
+  },
+  "tabs": {
+    "myContracts": "My Contracts",
+    "teamContracts": "Team Contracts"
+  },
+  "status": {
+    "active": "Active",
+    "expired": "Expired",
+    "amended": "Amended",
+    "suspended": "Suspended",
+    "cancelled": "Cancelled",
+    "renewal": "Renewal",
+    "upcoming": "Upcoming"
+  },
+  "fields": {
+    "budget": "Budget",
+    "expiry": "Expiry date",
+    "vendor": "Vendor",
+    "department": "Department",
+    "owner": "Requestor",
+    "term": "Term",
+    "reference": "Reference",
+    "title": "Title",
+    "status": "Status"
+  },
+  "detail": {
+    "summary": "Contract record"
+  },
+  "errors": {
+    "loadFailed": "Could not load contract repository",
+    "notFound": "Contract record not found"
+  },
+  "suspend": "Suspend",
+  "suspendSuccess": "Contract suspended.",
+  "suspendFailed": "Could not suspend contract.",
+  "cancel": "Cancel",
+  "cancelSuccess": "Contract cancelled.",
+  "renewal": "Renew",
+  "amend": "Amend",
+  "openAmend": "Open amendment",
+  "upcomingHint": "Upcoming start date",
+  "linkedContracts": "Linked contracts",
+  "hasLinked": "Linked",
+  "suspendModalTitle": "Suspend Contract",
+  "suspendModalHint": "Provide a reason for suspending this contract.",
+  "cancelModalTitle": "Cancel Contract",
+  "cancelModalHint": "Provide a reason for cancelling this contract.",
+  "suspendComments": "Reason",
+  "suspendCommentsPlaceholder": "Enter the reason for suspension.",
+  "cancelCommentsPlaceholder": "Enter the reason for cancellation.",
+  "suspendCommentsInvalid": "Enter a short sentence with at least two words.",
+  "suspendConfirm": "Suspend",
+  "cancelConfirm": "Cancel contract",
+  "renewals": "Renewals",
+  "renewalsEmpty": "No linked contracts yet."
+}

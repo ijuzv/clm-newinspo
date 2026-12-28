@@ -1,0 +1,16 @@
+{
+  "title": "النشاط الأخير",
+  "refresh": "تحديث",
+  "close": "إغلاق",
+  "tabsAria": "نطاق النشاط",
+  "myActivity": "نشاطي",
+  "allActivity": "كل النشاط",
+  "thisWeek": "هذا الأسبوع",
+  "earlier": "سابقاً",
+  "empty": "لا يوجد نشاط حديث.",
+  "loading": "جاري تحميل النشاط…",
+  "error": "تعذر تحميل النشاط.",
+  "entityVendor": "مورد",
+  "entityContract": "عقد",
+  "entityApproval": "موافقة"
+}

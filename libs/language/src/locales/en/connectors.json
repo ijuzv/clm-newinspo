@@ -1,0 +1,245 @@
+{
+  "title": "Connectors",
+  "description": "Configure notification channels, e-sign, and enterprise integrations — email, Teams, Slack, DocuSeal, DocuSign, SAP, Oracle Fusion, and Intra.",
+  "addConnector": "Add connector",
+  "createHeading": "Add connector",
+  "editHeading": "Edit connector",
+  "editConnector": "Edit connector",
+  "deleteConnector": "Delete connector",
+  "empty": "No connectors configured for this category yet.",
+  "loadFailed": "Failed to load connectors.",
+  "created": "Connector created.",
+  "updated": "Connector updated.",
+  "deleted": "Connector deleted.",
+  "deleteFailed": "Failed to delete connector.",
+  "deleteTitle": "Delete connector?",
+  "deleteDescription": "Delete “{{name}}”? This deactivates the connector.",
+  "deleteConfirm": "Delete",
+  "cancel": "Cancel",
+  "save": "Save",
+  "categoryFilter": "Filter by category",
+  "allCategories": "All",
+  "searchPlaceholder": "Search connectors",
+  "defaultBadge": "Default",
+  "activeBadge": "Active",
+  "inactiveBadge": "Inactive",
+  "connectionLabel": "Connection",
+  "marketplace": {
+    "title": "Connector marketplace",
+    "subtitle": "Browse available integrations and manage connectors configured for your tenant — similar to Microsoft Marketplace.",
+    "searchPlaceholder": "Search connectors, publishers, or categories…",
+    "configuredTitle": "Configured",
+    "configuredSubtitle": "Connectors already set up and running in your environment.",
+    "availableTitle": "Available to configure",
+    "availableSubtitle": "Choose a connector to add to your tenant.",
+    "configured": "Configured",
+    "installed": "Installed",
+    "get": "Get",
+    "configureAnother": "Add another",
+    "manage": "Manage",
+    "noConfigured": "Nothing configured yet. Pick a connector from Available to configure below.",
+    "noAvailable": "No connectors match your search or filter.",
+    "clearSearch": "Clear search"
+  },
+  "offers": {
+    "generic": { "publisher": "CLM Platform" },
+    "email": {
+      "publisher": "CLM Platform",
+      "description": "Deliver workflow and system notifications through email using SES or SMTP.",
+      "features": {
+        "0": "Custom from and reply-to addresses",
+        "1": "AWS SES or SMTP relay",
+        "2": "Template-driven notification content"
+      }
+    },
+    "teams": {
+      "publisher": "Microsoft",
+      "description": "Post CLM alerts and approval updates to Microsoft Teams channels.",
+      "features": {
+        "0": "Incoming webhook integration",
+        "1": "Channel-based delivery",
+        "2": "Workflow event notifications"
+      }
+    },
+    "slack": {
+      "publisher": "Slack",
+      "description": "Send contract and approval notifications to Slack workspaces.",
+      "features": {
+        "0": "Incoming webhook support",
+        "1": "Optional default channel",
+        "2": "Real-time team alerts"
+      }
+    },
+    "google_chat": {
+      "publisher": "Google",
+      "description": "Deliver notifications to Google Chat spaces via webhook.",
+      "features": {
+        "0": "Space webhook URL",
+        "1": "Team collaboration alerts",
+        "2": "Low-latency message delivery"
+      }
+    },
+    "sms": {
+      "publisher": "Twilio",
+      "description": "Send SMS alerts for critical contract and approval events.",
+      "features": {
+        "0": "Twilio or console provider",
+        "1": "Configurable sender number",
+        "2": "High-priority notifications"
+      }
+    },
+    "webhook": {
+      "publisher": "CLM Platform",
+      "description": "Push notification payloads to any HTTPS endpoint you control.",
+      "features": {
+        "0": "Custom URL and HTTP method",
+        "1": "Optional authorization header",
+        "2": "Integrate with any downstream system"
+      }
+    },
+    "push": {
+      "publisher": "Google Firebase",
+      "description": "Mobile and browser push notifications for time-sensitive updates.",
+      "features": {
+        "0": "FCM push delivery",
+        "1": "Dev no-op mode",
+        "2": "Cross-device alerts"
+      }
+    },
+    "sap": {
+      "publisher": "SAP",
+      "description": "Integrate with SAP S/4HANA or SAP BTP for master data and procurement sync.",
+      "features": {
+        "0": "OData / RFC endpoint connection",
+        "1": "OAuth client credentials",
+        "2": "System ID mapping"
+      }
+    },
+    "oracle_fusion": {
+      "publisher": "Oracle",
+      "description": "Connect Oracle Fusion Cloud ERP and HCM for financial and HR data exchange.",
+      "features": {
+        "0": "Fusion REST API base URL",
+        "1": "Secure credential storage",
+        "2": "Integration ID routing"
+      }
+    },
+    "intra": {
+      "publisher": "Intra",
+      "description": "Internal enterprise bus for cross-module messaging and workflow handoff.",
+      "features": {
+        "0": "Tenant-scoped API gateway",
+        "1": "API key authentication",
+        "2": "Internal event routing"
+      }
+    },
+    "docuseal": {
+      "publisher": "DocuSeal",
+      "description": "Send DocuSeal template submissions for signature. CLM emails the magic link.",
+      "features": {
+        "0": "Template-based signing (PDF API later)",
+        "1": "Webhook-driven completion",
+        "2": "Approver and witness routing"
+      }
+    },
+    "docusign": {
+      "publisher": "DocuSign",
+      "description": "Send contract PDFs for signature via DocuSign. CLM emails the magic link.",
+      "features": {
+        "0": "JWT integration key",
+        "1": "Connect webhooks",
+        "2": "Embedded Recipient View redirect"
+      }
+    }
+  },
+  "form": {
+    "configureType": "Configure {{type}}",
+    "displayName": "Display name",
+    "displayNamePlaceholder": "Optional — leave blank to keep current name",
+    "autoNameHint": "A name is assigned automatically. You can rename it later from Manage.",
+    "name": "Connector name",
+    "namePlaceholder": "e.g. Production Teams alerts",
+    "nameRequired": "Name is required",
+    "category": "Category",
+    "categoryRequired": "Category is required",
+    "type": "Connector type",
+    "typeRequired": "Connector type is required",
+    "description": "Description",
+    "descriptionPlaceholder": "Optional notes for admins",
+    "connectionSettings": "Connection settings",
+    "isDefault": "Use as default for this type",
+    "isDefaultEsign": "Use as the default e-sign provider",
+    "useHostedCredentials": "Use platform credentials",
+    "migrateConfirm": "{{count}} in-progress signature(s) will be restarted on the new e-sign provider. Signers get a new link. Old links stop working. Continue?",
+    "testFailed": "Could not verify e-sign credentials. Check the values and try again.",
+    "testOkDocuseal": "Connected to DocuSeal",
+    "testOkDocusign": "Connected to DocuSign",
+    "migrateProgress": "E-sign migration: {{migrated}} / {{total}} ({{status}})",
+    "migrateFailed": "Failed: {{ids}}",
+    "active": "Active",
+    "fieldRequired": "This field is required",
+    "webhookListenerUrl": "Webhook URL (paste into the vendor console)",
+    "webhookListenerHint": "Copy this URL into DocuSeal Webhooks or DocuSign Connect. Public HTTPS is required.",
+    "docusealBaseUrl": "DocuSeal API base URL",
+    "docusealBaseUrlPlaceholder": "https://api.docuseal.com",
+    "signingHost": "Signing host",
+    "signingHostPlaceholder": "https://docuseal.com",
+    "docusealTemplateId": "Template ID",
+    "docusealTemplateIdPlaceholder": "e.g. 5092999",
+    "webhookSecret": "Webhook secret",
+    "docusignBasePath": "DocuSign REST base path",
+    "docusignBasePathPlaceholder": "https://demo.docusign.net/restapi",
+    "docusignOauthBasePath": "OAuth base path",
+    "docusignOauthPlaceholder": "account-d.docusign.com",
+    "integrationKey": "Integration key",
+    "docusignUserId": "User GUID (impersonated)",
+    "docusignAccountId": "Account GUID",
+    "rsaPrivateKey": "RSA private key (PEM)",
+    "webhookHmacKey": "Connect HMAC key",
+    "connectConfigurationId": "Connect configuration ID",
+    "fromEmail": "From email",
+    "fromEmailPlaceholder": "notifications@company.com",
+    "replyTo": "Reply-to email",
+    "replyToPlaceholder": "support@company.com",
+    "emailProvider": "Email provider",
+    "providerSes": "AWS SES",
+    "providerSmtp": "SMTP",
+    "smtpHost": "SMTP host",
+    "smtpPort": "SMTP port",
+    "smtpUser": "SMTP username",
+    "smtpPassword": "SMTP password",
+    "webhookUrl": "Incoming webhook URL",
+    "teamsWebhookPlaceholder": "https://outlook.office.com/webhook/…",
+    "slackWebhookPlaceholder": "https://hooks.slack.com/services/…",
+    "gchatWebhookPlaceholder": "https://chat.googleapis.com/v1/spaces/…",
+    "slackChannel": "Default channel (optional)",
+    "slackChannelPlaceholder": "#general",
+    "smsProvider": "SMS provider",
+    "providerTwilio": "Twilio",
+    "providerConsole": "Console (dev)",
+    "fromNumber": "From number",
+    "fromNumberPlaceholder": "+1234567890",
+    "apiKey": "API key",
+    "webhookEndpoint": "Webhook URL",
+    "webhookEndpointPlaceholder": "https://api.example.com/notify",
+    "httpMethod": "HTTP method",
+    "methodPost": "POST",
+    "methodPut": "PUT",
+    "authHeader": "Authorization header",
+    "pushProvider": "Push provider",
+    "providerFcm": "Firebase Cloud Messaging",
+    "providerNoop": "No-op (dev)",
+    "baseUrl": "Base URL",
+    "sapBaseUrlPlaceholder": "https://sap.example.com/sap/opu/odata",
+    "fusionBaseUrlPlaceholder": "https://fa.example.com/fscmRestApi",
+    "intraBaseUrlPlaceholder": "https://intra.example.com/api",
+    "clientId": "Client ID",
+    "clientSecret": "Client secret",
+    "systemId": "System ID",
+    "systemIdPlaceholder": "PRD",
+    "username": "Username",
+    "password": "Password",
+    "integrationId": "Integration ID",
+    "tenantId": "Tenant ID"
+  }
+}

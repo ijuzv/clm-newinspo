@@ -1,0 +1,725 @@
+{
+  "$id": "clm.metadataWorkflow.catalog",
+  "description": "Complete catalog of MetadataWorkflow options (version 1). Persisted as workflow.definition.metadataWorkflow. Automation is stored but ignored by approval-graph compile.",
+  "root": {
+    "version": 1,
+    "duplicatePolicy": {
+      "enum": ["keep_first", "merge"],
+      "description": "keep_first = drop later duplicate assignees; merge = keep all"
+    },
+    "steps": "MetadataWorkflowStep[]"
+  },
+  "enums": {
+    "approverType": [
+      "role",
+      "department_role",
+      "specific_user",
+      "group",
+      "manager_hierarchy",
+      "dynamic_user_field",
+      "dynamic_department_field"
+    ],
+    "roleResolutionMode": [
+      "single_approver",
+      "any_from_role",
+      "all_from_role",
+      "department_specific"
+    ],
+    "departmentSource": ["requester", "form_field", "fixed"],
+    "finalPosition": ["default", "move_to_end", "fixed"],
+    "rejectBehavior": [
+      "end_workflow",
+      "return_to_submitter",
+      "return_to_step",
+      "skip_to_step"
+    ],
+    "ruleMatch": ["all", "any"],
+    "ruleOperator": [
+      "equals",
+      "not_equals",
+      "greater_than",
+      "greater_than_or_equal",
+      "less_than",
+      "less_than_or_equal",
+      "in",
+      "not_in",
+      "contains",
+      "not_contains",
+      "starts_with",
+      "ends_with",
+      "true",
+      "false",
+      "exists",
+      "missing",
+      "before",
+      "after",
+      "between",
+      "formula"
+    ],
+    "automationParty": [
+      "doer",
+      "submitter",
+      "doer_and_submitter",
+      "role",
+      "specific_user"
+    ]
+  },
+  "stepShape": {
+    "id": "string (mstep_*)",
+    "sequence": "number (1-based order)",
+    "name": "string",
+    "approverType": "ApproverType",
+    "approverConfig": "ApproverConfig (fields depend on approverType)",
+    "priority": "number (sort within finalPosition bucket)",
+    "stopOnReject": "boolean",
+    "enabled": "boolean",
+    "includeWhen": "WorkflowRuleGroup | omitted = always include",
+    "finalPosition": "FinalPosition | omitted = default",
+    "slaHours": "number | omitted",
+    "rejectPolicy": "RejectPolicy | omitted",
+    "automation": "StepAutomation | omitted"
+  },
+  "approverConfigByDoerType": {
+    "manager_hierarchy": {
+      "hierarchyLevel": "1 | 2 | 3 | …"
+    },
+    "specific_user": {
+      "userId": "directory user id"
+    },
+    "role": {
+      "roleCode": "e.g. CFO | CEO | LEGAL | FINANCE | EXECUTIVE_GENERAL_MANAGER",
+      "resolutionMode": "RoleResolutionMode (optional)"
+    },
+    "group": {
+      "groupCode": "approval group code"
+    },
+    "department_role": {
+      "roleCode": "string",
+      "departmentSource": "requester | form_field | fixed",
+      "departmentId": "required when departmentSource = fixed",
+      "departmentFieldId": "form field key when departmentSource = form_field",
+      "resolutionMode": "RoleResolutionMode (optional)"
+    },
+    "dynamic_user_field": {
+      "userFieldId": "form field key that holds a user id"
+    },
+    "dynamic_department_field": {
+      "roleCode": "string",
+      "departmentFieldId": "form field key that holds department id",
+      "resolutionMode": "RoleResolutionMode (optional)"
+    }
+  },
+  "conditionShape": {
+    "includeWhen": {
+      "id": "rgroup_*",
+      "match": "all | any",
+      "rules": [
+        {
+          "id": "rule_*",
+          "attribute": "form.<fieldKey> (e.g. form.contract_value_omr, form.approval_type)",
+          "operator": "RuleOperator",
+          "value": "scalar for most operators",
+          "values": "array for in / not_in",
+          "formula": "string when operator = formula"
+        }
+      ],
+      "groups": "nested WorkflowRuleGroup[] (optional)"
+    },
+    "attributeExamples": [
+      "form.contract_value_omr",
+      "form.contract_value_usd",
+      "form.approval_type",
+      "form.owning_department",
+      "form.billing_frequency",
+      "form.payment_terms"
+    ],
+    "operatorNotes": {
+      "equals / not_equals / contains / …": "use value",
+      "in / not_in": "use values[] (or value)",
+      "true / false / exists / missing": "no value required",
+      "between": "use value (implementation-specific range)",
+      "before / after": "date comparisons via value",
+      "greater_than_or_equal": "numeric; currency fields use .amount when present"
+    }
+  },
+  "actionShape": {
+    "stopOnReject": "boolean (typically true when behavior = end_workflow)",
+    "rejectPolicy": {
+      "behavior": "RejectBehavior",
+      "targetStepId": "required for return_to_step | skip_to_step",
+      "notifySubmitter": "boolean (optional)",
+      "notifyApprover": "boolean (optional)",
+      "commentRequired": "boolean (optional)"
+    }
+  },
+  "automationShape": {
+    "mailNotification": "boolean",
+    "notifyTo": "AutomationParty (when mailNotification = true)",
+    "notifyRoleCode": "when notifyTo = role",
+    "notifyUserId": "when notifyTo = specific_user",
+    "digitalSign": "boolean",
+    "signers": "AutomationParty (when digitalSign = true)",
+    "signerRoleCode": "when signers = role",
+    "signerUserId": "when signers = specific_user"
+  },
+  "exampleWorkflow": {
+    "version": 1,
+    "duplicatePolicy": "keep_first",
+    "steps": [
+      {
+        "id": "mstep_manager",
+        "sequence": 1,
+        "name": "Reporting manager",
+        "approverType": "manager_hierarchy",
+        "approverConfig": { "hierarchyLevel": 1 },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "slaHours": 48,
+        "finalPosition": "default",
+        "includeWhen": {
+          "id": "rgroup_not_deed",
+          "match": "all",
+          "rules": [
+            {
+              "id": "rule_not_deed",
+              "attribute": "form.approval_type",
+              "operator": "not_equals",
+              "value": "Deed of Novation"
+            }
+          ]
+        },
+        "rejectPolicy": {
+          "behavior": "end_workflow",
+          "commentRequired": true,
+          "notifySubmitter": true
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer_and_submitter",
+          "digitalSign": false
+        }
+      },
+      {
+        "id": "mstep_role",
+        "sequence": 2,
+        "name": "Legal (role)",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "LEGAL",
+          "resolutionMode": "any_from_role"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "slaHours": 72,
+        "includeWhen": {
+          "id": "rgroup_value_or_deed",
+          "match": "any",
+          "rules": [
+            {
+              "id": "rule_deed",
+              "attribute": "form.approval_type",
+              "operator": "equals",
+              "value": "Deed of Novation"
+            }
+          ],
+          "groups": [
+            {
+              "id": "rgroup_value",
+              "match": "all",
+              "rules": [
+                {
+                  "id": "rule_omr_gte",
+                  "attribute": "form.contract_value_omr",
+                  "operator": "greater_than_or_equal",
+                  "value": 20000
+                }
+              ]
+            }
+          ]
+        },
+        "rejectPolicy": {
+          "behavior": "return_to_submitter",
+          "notifySubmitter": true,
+          "notifyApprover": false
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "role",
+          "notifyRoleCode": "LEGAL",
+          "digitalSign": true,
+          "signers": "doer"
+        }
+      },
+      {
+        "id": "mstep_user",
+        "sequence": 3,
+        "name": "Named approver",
+        "approverType": "specific_user",
+        "approverConfig": { "userId": "user_abc123" },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rgroup_dept_in",
+          "match": "all",
+          "rules": [
+            {
+              "id": "rule_dept",
+              "attribute": "form.owning_department",
+              "operator": "in",
+              "values": ["IT", "Finance", "Legal"]
+            }
+          ]
+        },
+        "rejectPolicy": { "behavior": "end_workflow" },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "specific_user",
+          "notifyUserId": "user_abc123",
+          "digitalSign": true,
+          "signers": "specific_user",
+          "signerUserId": "user_abc123"
+        }
+      },
+      {
+        "id": "mstep_group",
+        "sequence": 4,
+        "name": "Approval group",
+        "approverType": "group",
+        "approverConfig": { "groupCode": "CONTRACT_REVIEWERS" },
+        "priority": 0,
+        "stopOnReject": false,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rgroup_contains",
+          "match": "all",
+          "rules": [
+            {
+              "id": "rule_scope",
+              "attribute": "form.scope_of_services",
+              "operator": "contains",
+              "value": "critical"
+            }
+          ]
+        },
+        "rejectPolicy": {
+          "behavior": "return_to_step",
+          "targetStepId": "mstep_manager"
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "submitter",
+          "digitalSign": false
+        }
+      },
+      {
+        "id": "mstep_dept_role",
+        "sequence": 5,
+        "name": "Department role",
+        "approverType": "department_role",
+        "approverConfig": {
+          "roleCode": "FINANCE",
+          "departmentSource": "form_field",
+          "departmentFieldId": "owning_department",
+          "resolutionMode": "department_specific"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rgroup_exists",
+          "match": "all",
+          "rules": [
+            {
+              "id": "rule_dept_exists",
+              "attribute": "form.owning_department",
+              "operator": "exists"
+            }
+          ]
+        },
+        "rejectPolicy": {
+          "behavior": "skip_to_step",
+          "targetStepId": "mstep_cfo"
+        },
+        "automation": {
+          "mailNotification": false,
+          "digitalSign": false
+        }
+      },
+      {
+        "id": "mstep_dynamic_user",
+        "sequence": 6,
+        "name": "User from form field",
+        "approverType": "dynamic_user_field",
+        "approverConfig": { "userFieldId": "party_a_signatory_user" },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rgroup_missing",
+          "match": "all",
+          "rules": [
+            {
+              "id": "rule_user_field",
+              "attribute": "form.party_a_signatory_user",
+              "operator": "exists"
+            }
+          ]
+        },
+        "rejectPolicy": { "behavior": "end_workflow" },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer",
+          "digitalSign": true,
+          "signers": "doer_and_submitter"
+        }
+      },
+      {
+        "id": "mstep_dynamic_dept",
+        "sequence": 7,
+        "name": "Role in form department",
+        "approverType": "dynamic_department_field",
+        "approverConfig": {
+          "roleCode": "EXECUTIVE_GENERAL_MANAGER",
+          "departmentFieldId": "owning_department",
+          "resolutionMode": "single_approver"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "finalPosition": "default",
+        "includeWhen": {
+          "id": "rgroup_billing",
+          "match": "any",
+          "rules": [
+            {
+              "id": "rule_billing",
+              "attribute": "form.billing_frequency",
+              "operator": "equals",
+              "value": "Annual"
+            },
+            {
+              "id": "rule_usd",
+              "attribute": "form.contract_value_usd",
+              "operator": "greater_than",
+              "value": 100000
+            }
+          ]
+        },
+        "rejectPolicy": {
+          "behavior": "return_to_submitter",
+          "commentRequired": true
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer_and_submitter",
+          "digitalSign": true,
+          "signers": "role",
+          "signerRoleCode": "EXECUTIVE_GENERAL_MANAGER"
+        }
+      },
+      {
+        "id": "mstep_cfo",
+        "sequence": 8,
+        "name": "CFO",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "CFO",
+          "resolutionMode": "single_approver"
+        },
+        "priority": 10,
+        "stopOnReject": true,
+        "enabled": true,
+        "slaHours": 48,
+        "finalPosition": "move_to_end",
+        "includeWhen": {
+          "id": "rgroup_cfo",
+          "match": "any",
+          "rules": [
+            {
+              "id": "rule_cfo_deed",
+              "attribute": "form.approval_type",
+              "operator": "equals",
+              "value": "Deed of Novation"
+            },
+            {
+              "id": "rule_cfo_omr",
+              "attribute": "form.contract_value_omr",
+              "operator": "greater_than_or_equal",
+              "value": 20000
+            }
+          ]
+        },
+        "rejectPolicy": { "behavior": "end_workflow" },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer",
+          "digitalSign": true,
+          "signers": "doer"
+        }
+      },
+      {
+        "id": "mstep_ceo",
+        "sequence": 9,
+        "name": "CEO",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "CEO",
+          "resolutionMode": "single_approver"
+        },
+        "priority": 20,
+        "stopOnReject": true,
+        "enabled": true,
+        "slaHours": 96,
+        "finalPosition": "fixed",
+        "includeWhen": {
+          "id": "rgroup_ceo",
+          "match": "all",
+          "rules": [
+            {
+              "id": "rule_ceo_omr",
+              "attribute": "form.contract_value_omr",
+              "operator": "greater_than_or_equal",
+              "value": 250000
+            },
+            {
+              "id": "rule_ceo_not_deed",
+              "attribute": "form.approval_type",
+              "operator": "not_equals",
+              "value": "Deed of Novation"
+            }
+          ]
+        },
+        "rejectPolicy": {
+          "behavior": "end_workflow",
+          "notifySubmitter": true,
+          "commentRequired": true
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer_and_submitter",
+          "digitalSign": true,
+          "signers": "doer"
+        }
+      },
+      {
+        "id": "mstep_disabled_example",
+        "sequence": 10,
+        "name": "Disabled sample (skipped)",
+        "approverType": "role",
+        "approverConfig": { "roleCode": "FINANCE" },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": false,
+        "includeWhen": {
+          "id": "rgroup_formula",
+          "match": "all",
+          "rules": [
+            {
+              "id": "rule_formula",
+              "attribute": "form.contract_value_omr",
+              "operator": "formula",
+              "formula": "form.contract_value_omr > 0"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "msaStarterAlignedMinimal": {
+    "version": 1,
+    "duplicatePolicy": "keep_first",
+    "steps": [
+      {
+        "id": "mstep_rm",
+        "sequence": 1,
+        "name": "Reporting manager",
+        "approverType": "manager_hierarchy",
+        "approverConfig": { "hierarchyLevel": 1 },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rg1",
+          "match": "all",
+          "rules": [
+            {
+              "id": "r1",
+              "attribute": "form.approval_type",
+              "operator": "not_equals",
+              "value": "Deed of Novation"
+            }
+          ]
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer",
+          "digitalSign": false
+        }
+      },
+      {
+        "id": "mstep_egm",
+        "sequence": 2,
+        "name": "Executive General Manager",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "EXECUTIVE_GENERAL_MANAGER",
+          "resolutionMode": "single_approver"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rg2",
+          "match": "all",
+          "rules": [
+            {
+              "id": "r2",
+              "attribute": "form.approval_type",
+              "operator": "not_equals",
+              "value": "Deed of Novation"
+            }
+          ]
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer_and_submitter",
+          "digitalSign": false
+        }
+      },
+      {
+        "id": "mstep_legal",
+        "sequence": 3,
+        "name": "Legal",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "LEGAL",
+          "resolutionMode": "any_from_role"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "role",
+          "notifyRoleCode": "LEGAL",
+          "digitalSign": true,
+          "signers": "doer"
+        }
+      },
+      {
+        "id": "mstep_finance",
+        "sequence": 4,
+        "name": "Finance",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "FINANCE",
+          "resolutionMode": "any_from_role"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rg4",
+          "match": "all",
+          "rules": [
+            {
+              "id": "r4a",
+              "attribute": "form.approval_type",
+              "operator": "not_equals",
+              "value": "Deed of Novation"
+            },
+            {
+              "id": "r4b",
+              "attribute": "form.contract_value_omr",
+              "operator": "greater_than_or_equal",
+              "value": 20000
+            }
+          ]
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer",
+          "digitalSign": false
+        }
+      },
+      {
+        "id": "mstep_cfo_msa",
+        "sequence": 5,
+        "name": "CFO",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "CFO",
+          "resolutionMode": "single_approver"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "includeWhen": {
+          "id": "rg5",
+          "match": "any",
+          "rules": [
+            {
+              "id": "r5a",
+              "attribute": "form.approval_type",
+              "operator": "equals",
+              "value": "Deed of Novation"
+            },
+            {
+              "id": "r5b",
+              "attribute": "form.contract_value_omr",
+              "operator": "greater_than_or_equal",
+              "value": 20000
+            }
+          ]
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer",
+          "digitalSign": true,
+          "signers": "doer"
+        }
+      },
+      {
+        "id": "mstep_ceo_msa",
+        "sequence": 6,
+        "name": "CEO",
+        "approverType": "role",
+        "approverConfig": {
+          "roleCode": "CEO",
+          "resolutionMode": "single_approver"
+        },
+        "priority": 0,
+        "stopOnReject": true,
+        "enabled": true,
+        "finalPosition": "move_to_end",
+        "includeWhen": {
+          "id": "rg6",
+          "match": "all",
+          "rules": [
+            {
+              "id": "r6a",
+              "attribute": "form.approval_type",
+              "operator": "not_equals",
+              "value": "Deed of Novation"
+            },
+            {
+              "id": "r6b",
+              "attribute": "form.contract_value_omr",
+              "operator": "greater_than_or_equal",
+              "value": 250000
+            }
+          ]
+        },
+        "automation": {
+          "mailNotification": true,
+          "notifyTo": "doer_and_submitter",
+          "digitalSign": true,
+          "signers": "doer"
+        }
+      }
+    ]
+  }
+}

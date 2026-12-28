@@ -1,0 +1,171 @@
+{
+  "title": "Reimbursement",
+  "description": "Submit and track employee reimbursement requests.",
+  "empty": "No reimbursement requests yet.",
+  "stats": {
+    "total": "Total Requests",
+    "pending": "Pending / Under Review",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "list": {
+    "searchPlaceholder": "Search reimbursements...",
+    "view": "View",
+    "action": "Action",
+    "noMatches": "No reimbursements match your search or filters."
+  },
+  "filters": {
+    "title": "Filters",
+    "button": "Filters",
+    "close": "Close filters",
+    "allStatuses": "All statuses",
+    "allTypes": "All types",
+    "allRequestors": "All requestors",
+    "dateFrom": "From date",
+    "dateTo": "To date",
+    "clear": "Clear Filters",
+    "clearAll": "Clear all",
+    "apply": "Apply",
+    "errors": {
+      "dateRange": "From date cannot be after To date."
+    }
+  },
+  "fields": {
+    "requestNumber": "Request #",
+    "type": "Reimbursement Type",
+    "requestor": "Requestor",
+    "department": "Department",
+    "expenseDate": "Expense Date",
+    "description": "Description",
+    "amount": "Amount",
+    "currency": "Currency",
+    "paymentMethod": "Payment Method",
+    "businessPurpose": "Business Purpose",
+    "status": "Status",
+    "submittedAt": "Submitted Date",
+    "total": "Total",
+    "itemDate": "Date",
+    "category": "Category",
+    "itemDescription": "Description",
+    "itemAmount": "Amount"
+  },
+  "types": {
+    "TRAVEL": "Travel",
+    "ACCOMMODATION": "Accommodation",
+    "MEALS": "Meals",
+    "TRANSPORTATION": "Transportation",
+    "TRAINING_CERTIFICATION": "Training & Certification",
+    "OTHER": "Other"
+  },
+  "status": {
+    "DRAFT": "DRAFT",
+    "SUBMITTED": "SUBMITTED",
+    "UNDER_REVIEW": "UNDER REVIEW",
+    "APPROVED": "APPROVED",
+    "REJECTED": "REJECTED",
+    "REFER_BACK": "REFER BACK",
+    "CANCELLED": "CANCELLED"
+  },
+  "paymentMethods": {
+    "BANK_TRANSFER": "Bank Transfer",
+    "PAYROLL": "Payroll",
+    "CASH": "Cash",
+    "CARD": "Card"
+  },
+  "detail": {
+    "overview": "Overview",
+    "expenseItems": "Expense Details",
+    "documents": "Supporting Documents",
+    "workflow": "Approval Workflow",
+    "activity": "Activity",
+    "referBackReason": "Refer back reason",
+    "rejectionReason": "Rejection reason"
+  },
+  "workflow": {
+    "title": "Workflow",
+    "empty": "No workflow assigned yet. Submit the request to start approvals.",
+    "submitted": "Submitted",
+    "submittedHint": "Request entered the approval queue",
+    "completed": "Completed",
+    "history": "History",
+    "stepStatus": {
+      "PENDING": "Pending",
+      "CURRENT": "In Progress",
+      "COMPLETED": "Completed",
+      "REJECTED": "Rejected",
+      "SKIPPED": "Skipped"
+    }
+  },
+  "activity": {
+    "empty": "No activity yet."
+  },
+  "documents": {
+    "empty": "No documents available"
+  },
+  "form": {
+    "createTitle": "New Reimbursement",
+    "editTitle": "Edit Reimbursement",
+    "sections": {
+      "request": "Request Information",
+      "expense": "Expense Information",
+      "items": "Expense Items",
+      "documents": "Supporting Documents"
+    },
+    "selectType": "Select type",
+    "selectRequestor": "Select requestor",
+    "selectDepartment": "Select department",
+    "selectPayment": "Select payment method",
+    "amountHint": "Total is calculated from expense items.",
+    "documentsHint": "Files stay in this browser session only — nothing is uploaded to a server.",
+    "uploadDocuments": "Add receipts / invoices",
+    "removeDocument": "Remove document"
+  },
+  "actions": {
+    "add": "New Reimbursement",
+    "edit": "Edit",
+    "submit": "Submit Reimbursement",
+    "saveDraft": "Save as Draft",
+    "resubmit": "Resubmit",
+    "approve": "Approve",
+    "reject": "Reject",
+    "referBack": "Refer Back",
+    "confirmApproval": "Confirm Approval",
+    "rejectRequest": "Reject Request",
+    "addExpense": "Add expense",
+    "removeExpense": "Remove expense"
+  },
+  "confirm": {
+    "approveTitle": "Approve Reimbursement?",
+    "approveHint": "Comment is optional.",
+    "rejectTitle": "Reject Reimbursement?",
+    "referBackTitle": "Refer Back Reimbursement?",
+    "commentOptional": "Comment (optional)",
+    "reasonRequired": "Reason"
+  },
+  "toasts": {
+    "draftSaved": "Draft saved successfully.",
+    "submitted": "Reimbursement submitted successfully.",
+    "resubmitted": "Reimbursement resubmitted successfully.",
+    "approved": "Approval recorded successfully.",
+    "rejected": "Reimbursement rejected.",
+    "referredBack": "Reimbursement referred back to requester."
+  },
+  "validation": {
+    "typeRequired": "Reimbursement type is required.",
+    "requestorRequired": "Requestor is required.",
+    "departmentRequired": "Department is required.",
+    "expenseDateRequired": "Expense date is required.",
+    "descriptionRequired": "Description is required.",
+    "currencyRequired": "Currency is required.",
+    "paymentMethodRequired": "Payment method is required.",
+    "businessPurposeRequired": "Business purpose is required.",
+    "expenseItemsRequired": "Add at least one expense item.",
+    "expenseItemIncomplete": "Each expense item needs date, category, description, and amount.",
+    "expenseAmountPositive": "Expense amounts must be greater than 0.",
+    "reasonRequired": "Reason is required."
+  },
+  "errors": {
+    "notFound": "Reimbursement not found",
+    "notEditable": "This reimbursement cannot be edited in its current status."
+  }
+}

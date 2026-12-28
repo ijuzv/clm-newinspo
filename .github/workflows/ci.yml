@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  NX_NO_CLOUD: 'true'
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: tree:0
+          fetch-depth: 0
+
+      - uses: nrwl/nx-set-shas@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec nx run client-database:prisma-generate
+      - run: pnpm exec nx run admin-database:prisma-generate
+      - run: pnpm exec nx format:check
+      - run: pnpm exec nx run-many -t test -t build -t build-lambda -t typecheck -p client-web,client-api,admin-web,admin-api,client-database,admin-database,auth,language,notification-worker,scheduled-jobs-worker
