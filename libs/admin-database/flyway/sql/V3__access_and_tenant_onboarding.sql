@@ -545,7 +545,7 @@ CREATE INDEX IF NOT EXISTS idx_plan_features_feature
 ON admin."planFeatures"("featureId");
 
 -- ==========================================================
--- clients.tenantAdminDisplayIdSeq (for SST-##### displayId)
+-- clients.tenantAdminDisplayIdSeq (for TRUFYRE-##### displayId)
 -- ==========================================================
 
 CREATE SEQUENCE IF NOT EXISTS clients."tenantAdminDisplayIdSeq"

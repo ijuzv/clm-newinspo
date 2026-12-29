@@ -7,11 +7,7 @@ import {
   useRouterState,
 } from '@tanstack/react-router';
 import { Toast } from '@heroui/react';
-import {
-  BookOpenIcon,
-  MagnifyingGlassIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/outline';
+import { BookOpenIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import {
   SidebarLeftCollapse,
   SidebarLeftExpand,
@@ -27,7 +23,7 @@ import {
   type ThemePreference,
 } from '../lib/preferences/theme.js';
 import { ChangePasswordModal } from './change-password-modal.js';
-import { GlobalNavSearch } from './shell/global-nav-search.js';
+import { GlobalSearchDialog } from './shell/global-search-dialog.js';
 import { ShellSidebar } from './shell/sidebar.js';
 import { buildBreadcrumbs } from '../lib/shell/breadcrumbs.js';
 import {
@@ -40,10 +36,7 @@ import { AskAiFeedbackHost } from '../features/ai-agents/feedback/dialog.js';
 import { AiAgentsTrigger } from '../features/ai-agents/trigger.js';
 import { PERMISSIONS, usePermission } from '../lib/permissions/index.js';
 
-
 const MOBILE_NAV_MQ = '(max-width: 767px)';
-/** Phone + tablet: icon search / compact chrome (inline search from 1024px). */
-const COMPACT_TOPBAR_MQ = '(max-width: 1023px)';
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(() =>
@@ -120,8 +113,7 @@ export function AppShell() {
   }, [brandLogoSrc]);
 
   const isVendor = useProfileStore(
-    (s) =>
-      s.profile?.userAccountType === 'external' || s.hasRoleCode('vendor'),
+    (s) => s.profile?.userAccountType === 'external' || s.hasRoleCode('vendor'),
   );
   const isAdmin = useProfileStore((s) => s.hasRoleCode('admin'));
   const showGlobalSearch = profileStatus === 'ready' && isAdmin;
@@ -136,19 +128,19 @@ export function AppShell() {
   const loadProfile = useProfileStore((s) => s.load);
   const clearProfile = useProfileStore((s) => s.clear);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchDialogOpen, setSearchDialogOpen] = useState(false);
   const [aiAgentsOpen, setAiAgentsOpen] = useState(false);
   const [changePasswordOpen, setChangePasswordOpen] = useState(false);
   const passwordPrompted = useRef(false);
   const isMobileNav = useMediaQuery(MOBILE_NAV_MQ);
-  const isCompactTopbar = useMediaQuery(COMPACT_TOPBAR_MQ);
   const navigate = useNavigate();
 
   // The Ask AI conversation outlives views; a different user must never see the previous user's chat.
   useEffect(
     () =>
       useProfileStore.subscribe((s, prev) => {
-        if (s.status === 'idle' && prev.status !== 'idle') resetAskAiConversation();
+        if (s.status === 'idle' && prev.status !== 'idle')
+          resetAskAiConversation();
       }),
     [],
   );
@@ -258,7 +250,7 @@ export function AppShell() {
 
   useEffect(() => {
     setMobileNavOpen(false);
-    setMobileSearchOpen(false);
+    setSearchDialogOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -277,22 +269,16 @@ export function AppShell() {
   }, [isMobileNav]);
 
   useEffect(() => {
-    if (!isCompactTopbar) {
-      setMobileSearchOpen(false);
-    }
-  }, [isCompactTopbar]);
-
-  useEffect(() => {
-    if (!isCompactTopbar || !showGlobalSearch) return;
+    if (!showGlobalSearch) return;
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setMobileSearchOpen(true);
+        setSearchDialogOpen(true);
       }
     }
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [isCompactTopbar, showGlobalSearch]);
+  }, [showGlobalSearch]);
 
   const roleLabel = assignments[0]?.roleName ?? null;
   const breadcrumbs = buildBreadcrumbs(pathname, navigation, t);
@@ -311,11 +297,7 @@ export function AppShell() {
 
       <header className="clm-shell-topbar">
         <div className="clm-shell-topbar-start">
-          <Link
-            to="/"
-            className="clm-shell-brand"
-            aria-label={brandTitle}
-          >
+          <Link to="/" className="clm-shell-brand" aria-label={brandTitle}>
             <span className="clm-shell-brand-mark" aria-hidden>
               <img src={brandLogoSrc} alt="" />
             </span>
@@ -335,11 +317,11 @@ export function AppShell() {
                   : t('navigation:openMenu', { defaultValue: 'Open menu' })
                 : isSidebarCollapsed
                   ? t('navigation:expandSidebar', {
-                    defaultValue: 'Expand sidebar',
-                  })
+                      defaultValue: 'Expand sidebar',
+                    })
                   : t('navigation:collapseSidebar', {
-                    defaultValue: 'Collapse sidebar',
-                  })
+                      defaultValue: 'Collapse sidebar',
+                    })
             }
           >
             {sidebarToggleExpanded ? (
@@ -350,13 +332,23 @@ export function AppShell() {
           </button>
         </div>
 
-        {!isCompactTopbar && showGlobalSearch ? (
-          <div className="clm-shell-topbar-center">
-            <GlobalNavSearch navigation={navigation} />
-          </div>
-        ) : null}
-
         <div className="clm-shell-topbar-end">
+          {showGlobalSearch ? (
+            <button
+              type="button"
+              className={cn(
+                'clm-shell-search-trigger',
+                searchDialogOpen && 'clm-shell-search-trigger--active',
+              )}
+              aria-label={t('common:search', { defaultValue: 'Search' })}
+              title={t('common:search', { defaultValue: 'Search' })}
+              aria-haspopup="dialog"
+              aria-expanded={searchDialogOpen}
+              onClick={() => setSearchDialogOpen(true)}
+            >
+              <MagnifyingGlassIcon className="h-5 w-5" aria-hidden />
+            </button>
+          ) : null}
           <Link
             to="/guides"
             className="clm-shell-user-guide"
@@ -364,43 +356,8 @@ export function AppShell() {
             title={t('settings:guides', { defaultValue: 'User Guide' })}
           >
             <BookOpenIcon className="h-5 w-5 shrink-0" aria-hidden />
-            <span className="clm-shell-user-guide-label">
-              {t('settings:guides', { defaultValue: 'User Guide' })}
-            </span>
           </Link>
-          {isCompactTopbar && showGlobalSearch ? (
-            <button
-              type="button"
-              className={cn(
-                'clm-shell-search-trigger',
-                mobileSearchOpen && 'clm-shell-search-trigger--active',
-              )}
-              aria-label={t('common:search', { defaultValue: 'Search' })}
-              aria-expanded={mobileSearchOpen}
-              onClick={() => setMobileSearchOpen(true)}
-            >
-              <MagnifyingGlassIcon className="h-5 w-5" aria-hidden />
-            </button>
-          ) : null}
         </div>
-
-        {isCompactTopbar && showGlobalSearch && mobileSearchOpen ? (
-          <div className="clm-shell-mobile-search" role="search">
-            <button
-              type="button"
-              className="clm-shell-topbar-toggle"
-              aria-label={t('common:close', { defaultValue: 'Close' })}
-              onClick={() => setMobileSearchOpen(false)}
-            >
-              <XMarkIcon className="h-5 w-5" aria-hidden />
-            </button>
-            <GlobalNavSearch
-              navigation={navigation}
-              autoFocus
-              onDismiss={() => setMobileSearchOpen(false)}
-            />
-          </div>
-        ) : null}
       </header>
 
       <div className="clm-shell-body">
@@ -504,6 +461,13 @@ export function AppShell() {
             }}
           />
         ) : null}
+        {showGlobalSearch ? (
+          <GlobalSearchDialog
+            open={searchDialogOpen}
+            onClose={() => setSearchDialogOpen(false)}
+            navigation={navigation}
+          />
+        ) : null}
         {canViewAskAi ? <AskAiFeedbackHost /> : null}
         <ChangePasswordModal
           open={changePasswordOpen}
@@ -511,9 +475,7 @@ export function AppShell() {
         />
       </div>
 
-      {canViewAskAi &&
-        !pathname.startsWith('/ask-ai') &&
-        !aiAgentsOpen ? (
+      {canViewAskAi && !pathname.startsWith('/ask-ai') && !aiAgentsOpen ? (
         <div className="clm-ai-agents-fab">
           <AiAgentsTrigger onClick={() => setAiAgentsOpen(true)} />
         </div>

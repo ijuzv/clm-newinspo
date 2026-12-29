@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   Link,
   useNavigate,
@@ -9,6 +9,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from '@clm/language';
 import { RFP_STATUS } from '@clm/workflow';
+import { SparklesIcon } from '@heroicons/react/24/outline';
 import {
   ApprovalActionModal,
   approvalActionNeedsModal,
@@ -17,6 +18,7 @@ import {
 import { toFormActionApiType } from '../../contract-management/api/form-actions-api.js';
 import type { FormSubmissionActions } from '../../contract-management/types.js';
 import { ConfirmDialog } from '../../../components/ConfirmDialog.js';
+import { EmptyState } from '../../../components/empty-state.js';
 import { SegmentTabs } from '../../../components/segment-tabs.js';
 import { Button } from '../../form-builder/ui/button.js';
 import { Card } from '../../form-builder/ui/card.js';
@@ -29,7 +31,6 @@ import {
   AlertDialogTitle,
 } from '../../form-builder/ui/alert-dialog.js';
 import { Input } from '../../form-builder/ui/input.js';
-import { useFormTemplate } from '../../form-builder/api/queries.js';
 import { toast } from '../../form-builder/lib/toast.js';
 import {
   toastError,
@@ -46,7 +47,9 @@ import {
 } from '../api/queries.js';
 import { PROPOSAL_EVALUATION_ACTION } from '../api/proposal-evaluation-api.js';
 import { rfpFormApi } from '../api/rfp-form-api.js';
+import { RFP_DESIGN_LIST, rfpDesignDetail } from '../lib/rfp-design-mock.js';
 import type {
+  GetRfpFormDetailResult,
   RfpDetailActions,
   RfpDetailProposal,
 } from '../api/rfp-form-api.js';
@@ -59,11 +62,7 @@ import { RfpInviteVendorsModal } from '../components/rfp-invite-vendors-modal.js
 import { RfpDetailHeader } from '../components/rfp-detail-header.js';
 import { RfpEvaluateProposalDrawer } from '../components/rfp-evaluate-proposal-drawer.js';
 import { RfpEvaluationComparisonTable } from '../components/rfp-evaluation-comparison-table.js';
-import { ContractQuestionnaireCards } from '../../contract-management/components/contract-questionnaire-cards.js';
-import { RfpDetailsCard } from '../components/rfp-overview-card.js';
-import { RfpEvaluationCriteriaTable } from '../components/rfp-evaluation-criteria-table.js';
 import { RfpInvitationsTable } from '../components/rfp-invitations-table.js';
-import { RfpOverviewTab } from '../components/rfp-overview-tab.js';
 import {
   RfpProposalsTable,
   type ProposalDrawerMode,
@@ -72,20 +71,36 @@ import { RfpLinkedContractCard } from '../components/rfp-linked-contract-card.js
 import { RfpDetailAttachmentsTab } from '../components/rfp-detail-attachments-tab.js';
 import { RfpDetailClarificationsTab } from '../components/rfp-detail-clarifications-tab.js';
 import { FeatureScrollPageSimple } from '../components/procurement-ui.js';
-import { leftoverPayloadRows } from '../lib/rfp-overview-fields.js';
-import { buildPayloadFromRfpDetail } from '../lib/rfp-detail-payload.js';
-import { formatFieldValue } from '../lib/format-field-value.js';
+import { formatAppDate } from '../../../lib/datetime/format-app-date.js';
 import { isRfpEditableStatus } from '../lib/invitation-status-date.js';
+import { daysUntil, money } from '../components/design-preview/rfp-design-shared.js';
 import {
   canShowRfpApprovalActions,
   canShowRfpEditAction,
   isRfpAwardedViewOnlyTab,
   type RfpListTab,
 } from '../lib/rfp-list-tabs.js';
+import {
+  DetailItem,
+  KpiStrip,
+  ProcurementSegment,
+} from '../components/procurement-ui.js';
+
+function Block({ label, value }: { label: string; value: ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-xs font-semibold uppercase tracking-wide text-brand-ink/55">
+        {label}
+      </dt>
+      <dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
+        {value || '—'}
+      </dd>
+    </div>
+  );
+}
 
 type BulkEvalModal = 'complete' | 'skip' | null;
 type CancelModalType = 'requestor' | 'finalApprover' | null;
-type RfpDetailContentTab = 'details' | 'attachments' | 'clarifications';
 
 function addUtcDays(isoDate: string, days: number): string {
   const d = new Date(`${isoDate}T00:00:00.000Z`);
@@ -131,22 +146,31 @@ export function RfpPayloadDetailPage() {
     from: '/protected/rfp-management/$rfpId',
   });
   const tabType: RfpListTab = urlTab ?? 'myRequest';
+  const [mockData, setMockData] = useState(true);
+  /** Design check only — swap the live detail for seeded mock rows. */
+  const detailQuery = useRfpFormDetail(rfpId, tabType, !mockData);
+  const rfp: GetRfpFormDetailResult | undefined = mockData
+    ? rfpDesignDetail(rfpId ?? RFP_DESIGN_LIST.items[0]!.id)
+    : detailQuery.data;
   const listBackSearch = {
     tabType,
     ...(page != null ? { page } : {}),
     ...(pageSize != null ? { pageSize } : {}),
   };
-  const detailQuery = useRfpFormDetail(rfpId, tabType);
-  const rfp = detailQuery.data;
   const extendDeadline = useExtendRfpDeadline(rfpId);
-  const templateQuery = useFormTemplate(rfp?.formTemplateId ?? '');
-  const schema = templateQuery.data?.schema;
   const evalAction = useProposalEvaluationAction(rfpId);
   const startEvaluation = useStartEvaluation(rfpId);
   const inviteVendors = useInviteVendors(rfpId);
   const [awardComparisonOpen, setAwardComparisonOpen] = useState(false);
-  const [contentTab, setContentTab] =
-    useState<RfpDetailContentTab>('details');
+  const [sectionTab, setSectionTab] =
+    useState<
+      | 'overview'
+      | 'invitations'
+      | 'vendors'
+      | 'attachments'
+      | 'clarifications'
+      | 'activity'
+    >('overview');
   const comparisonEnabled =
     awardComparisonOpen ||
     (tabType === 'myApprovals' &&
@@ -192,15 +216,6 @@ export function RfpPayloadDetailPage() {
     setEvaluateProposalId(proposalId);
   }
 
-  const payload = useMemo(
-    () => (rfp ? buildPayloadFromRfpDetail(rfp) : {}),
-    [rfp],
-  );
-
-  const extraRows = useMemo(
-    () => leftoverPayloadRows(payload, schema),
-    [payload, schema],
-  );
 
   if (detailQuery.isLoading) {
     return (
@@ -240,8 +255,7 @@ export function RfpPayloadDetailPage() {
   const title =
     rfp.summary.rfpName ??
     rfp.name ??
-    (formatFieldValue(payload.rfp_name) ||
-      t('rfp:list.untitled', { defaultValue: 'Untitled RFP' }));
+    t('rfp:list.untitled', { defaultValue: 'Untitled RFP' });
 
   const showEdit =
     canShowRfpEditAction(tabType) &&
@@ -264,9 +278,6 @@ export function RfpPayloadDetailPage() {
   /** Evaluators: proposals table. Final awarder: comparison table instead. */
   const showProposalsTable =
     isAwardedViewOnly || (isUnderEvaluation && !canAwardProposal);
-  /** Pre-evaluation vendor list (published / open / etc.). */
-  const showInvitationsPrimary =
-    !showProposalsTable && !isUnderEvaluation && !isAwardedViewOnly;
   const showCreateContract =
     isAwarded &&
     tabType === 'myRequest' &&
@@ -706,6 +717,22 @@ export function RfpPayloadDetailPage() {
           {t('rfp:actions.award', { defaultValue: 'Award' })}
         </Button>
       ) : null}
+      <Button
+        type="button"
+        size="sm"
+        variant={mockData ? 'outline' : 'ghost'}
+        className="w-full cursor-pointer sm:w-auto text-brand-muted"
+        onClick={() => setMockData((enabled) => !enabled)}
+      >
+        <SparklesIcon className="h-4 w-4" aria-hidden />{' '}
+        {mockData
+          ? t('rfp:list.mockDataOff', {
+              defaultValue: 'Showing mock data — switch to live records',
+            })
+          : t('rfp:list.mockDataOn', {
+              defaultValue: 'Use mock data to check layout',
+            })}
+      </Button>
     </>
   );
 
@@ -725,6 +752,54 @@ export function RfpPayloadDetailPage() {
           actions={headerActions}
         />
 
+        <SegmentTabs
+          aria-label={t('rfp:detail.sections', { defaultValue: 'RFP sections' })}
+          value={sectionTab}
+          onChange={setSectionTab}
+          items={[
+            { id: 'overview', label: t('rfp:detail.sections.overview', { defaultValue: 'Overview' }) },
+            {
+              id: 'invitations',
+              label: t('rfp:detail.sections.invitations', {
+                defaultValue: 'Vendor Invitations',
+              }),
+            },
+            { id: 'vendors', label: t('rfp:detail.sections.vendors', { defaultValue: 'Vendors' }) },
+            { id: 'attachments', label: t('rfp:detail.sections.attachments', { defaultValue: 'Attachments' }) },
+            { id: 'clarifications', label: t('rfp:detail.sections.clarifications', { defaultValue: 'Clarifications' }) },
+            { id: 'activity', label: t('rfp:detail.sections.activity', { defaultValue: 'Activity' }) },
+          ]}
+        />
+          <div
+            className={
+              isFinalApprover
+                ? 'rounded-lg border border-brand-border border-l-4 border-amber-400 bg-amber-100 px-3 py-2 text-sm leading-snug text-amber-950 shadow-sm'
+                : 'rounded-lg border border-brand-border border-l-4 border-sky-400 bg-sky-100 px-3 py-2 text-sm leading-snug text-sky-950 shadow-sm'
+            }
+            role="status"
+          >
+            {isFinalApprover && canAwardProposal
+              ? t(
+                  isEvaluationCriteriaEnabled
+                    ? 'rfp:detail.banner.selectVendor'
+                    : 'rfp:detail.banner.selectVendorWithoutScores',
+                  {
+                    defaultValue: isEvaluationCriteriaEnabled
+                      ? 'Review the vendor comparison, evaluator scores, and recommendations, then select one proposal to award.'
+                      : 'Review the vendor comparison and recommendations, then select one proposal to award.',
+                  },
+                )
+              : t(
+                  isEvaluationCriteriaEnabled
+                    ? 'rfp:detail.banner.evaluateProposals'
+                    : 'rfp:detail.banner.evaluateProposalsWithoutScores',
+                  {
+                    defaultValue: isEvaluationCriteriaEnabled
+                      ? 'Click Evaluate to review each proposal, provide a score and recommendation, or choose Do Not Recommend. All proposals must be evaluated before completing the evaluation. Skip can be used at any time.'
+                      : 'Click Evaluate to review each proposal and provide a recommendation, or choose Do Not Recommend. All proposals must be evaluated before completing the evaluation. Skip can be used at any time.',
+                  },
+                )}
+          </div>
         {showEvaluationBanner ? (
           <div
             className={
@@ -779,10 +854,293 @@ export function RfpPayloadDetailPage() {
           awardedCompleted={isAwarded}
         />
 
-        {showProposalsTable ? (
-          showLinkedContract ? (
-            <Card className="overflow-hidden border-brand-border shadow-md">
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:divide-x lg:divide-brand-border">
+        {sectionTab === 'overview' && (
+          <div className="space-y-3">
+            <ProcurementSegment
+              title={t('rfp:detail.sections.kpis', { defaultValue: 'At a glance' })}
+              description={t('rfp:detail.sections.kpisHint', {
+                defaultValue: 'Key figures and deadline for this RFP.',
+              })}
+              accent="sky"
+            >
+              <KpiStrip
+                items={[
+                  {
+                    label: t('rfp:detail.sections.budget', {
+                      defaultValue: 'Maximum budget',
+                    }),
+                    value: money(
+                      rfp.summary.maximumBudget,
+                      rfp.summary.currency,
+                    ),
+                    hint: `${t('rfp:detail.sections.currency', {
+                      defaultValue: 'Currency',
+                    })}: ${rfp.summary.currency}`,
+                  },
+                  {
+                    label: t('rfp:detail.sections.deadline', {
+                      defaultValue: 'Submission deadline',
+                    }),
+                    value: formatAppDate(rfp.timeline.submissionDeadline),
+                    hint: daysUntil(rfp.timeline.submissionDeadline) != null
+                      ? daysUntil(rfp.timeline.submissionDeadline)! < 0
+                        ? t('rfp:designPreview.overdue', {
+                            count: Math.abs(
+                              daysUntil(rfp.timeline.submissionDeadline)!,
+                            ),
+                          })
+                        : t('rfp:designPreview.daysLeft', {
+                            count: daysUntil(rfp.timeline.submissionDeadline)!,
+                          })
+                      : undefined,
+                    accent: 'amber',
+                  },
+                  {
+                    label: t('rfp:detail.sections.status', {
+                      defaultValue: 'Status',
+                    }),
+                    value: rfp.status,
+                    hint: t('rfp:detail.sections.requester', {
+                      defaultValue: `Requestor: ${rfp.summary.requesterName}`,
+                    }),
+                  },
+                  {
+                    label: t('rfp:detail.sections.vendorsInvited', {
+                      defaultValue: 'Vendors invited',
+                    }),
+                    value: rfp.vendorSummary.totalInvited,
+                    hint: `${rfp.vendorSummary.proposalsSubmitted} submitted`,
+                  },
+                ]}
+              />
+            </ProcurementSegment>
+
+            <div className="grid gap-3 lg:grid-cols-[1fr_320px]">
+              <div className="space-y-3">
+                <ProcurementSegment
+                  title={t('rfp:detail.sections.requirements', {
+                    defaultValue: 'Requirements',
+                  })}
+                  description={t('rfp:detail.sections.requirementsHint', {
+                    defaultValue: 'Scope, business requirements, and outcomes.',
+                  })}
+                >
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <Block
+                      label={t('rfp:fields.scopeOfWork', {
+                        defaultValue: 'Scope of work',
+                      })}
+                      value={rfp.requirements.scopeOfWork}
+                    />
+                    <Block
+                      label={t('rfp:fields.businessRequirements', {
+                        defaultValue: 'Business requirements',
+                      })}
+                      value={rfp.requirements.businessRequirements}
+                    />
+                    <Block
+                      label={t('rfp:fields.expectedDeliverables', {
+                        defaultValue: 'Expected deliverables',
+                      })}
+                      value={rfp.requirements.expectedDeliverables}
+                    />
+                    <Block
+                      label={t('rfp:fields.requiredServices', {
+                        defaultValue: 'Required services',
+                      })}
+                      value={rfp.requirements.requiredServices}
+                    />
+                    <Block
+                      label={t('rfp:fields.expectedOutcomes', {
+                        defaultValue: 'Expected outcomes',
+                      })}
+                      value={rfp.requirements.expectedOutcomes}
+                    />
+                    <Block
+                      label={t('rfp:designPreview.description', {
+                        defaultValue: 'Description',
+                      })}
+                      value={rfp.summary.description}
+                    />
+                  </div>
+                </ProcurementSegment>
+
+                <ProcurementSegment
+                  title={t('rfp:detail.sections.timeline', {
+                    defaultValue: 'Timeline',
+                  })}
+                >
+                  <dl className="mt-3 space-y-3 text-sm">
+                    <DetailItem
+                      label={t('rfp:fields.submissionStartDate', {
+                        defaultValue: 'Submission start',
+                      })}
+                      value={formatAppDate(rfp.timeline.submissionStartDate)}
+                    />
+                    <DetailItem
+                      label={t('rfp:fields.submissionDeadline', {
+                        defaultValue: 'Submission deadline',
+                      })}
+                      value={formatAppDate(rfp.timeline.submissionDeadline)}
+                    />
+                    <DetailItem
+                      label={t('rfp:fields.evaluationStartDate', {
+                        defaultValue: 'Evaluation start',
+                      })}
+                      value={formatAppDate(rfp.timeline.evaluationStartDate)}
+                    />
+                  </dl>
+                </ProcurementSegment>
+
+                <ProcurementSegment
+                  title={t('rfp:detail.sections.budget', {
+                    defaultValue: 'Budget',
+                  })}
+                >
+                  <dl className="mt-3 space-y-3 text-sm">
+                    <DetailItem
+                      label={t('rfp:designPreview.budget')}
+                      value={money(
+                        rfp.summary.maximumBudget,
+                        rfp.summary.currency,
+                      )}
+                    />
+                    <DetailItem
+                      label={t('rfp:fields.budgetType', {
+                        defaultValue: 'Budget type',
+                      })}
+                      value={rfp.summary.budgetType}
+                    />
+                    <DetailItem
+                      label={t('rfp:fields.currency', {
+                        defaultValue: 'Currency',
+                      })}
+                      value={rfp.summary.currency}
+                    />
+                    <DetailItem
+                      label={t('rfp:fields.taxIncluded', {
+                        defaultValue: 'Tax included',
+                      })}
+                      value={rfp.summary.taxIncluded ? 'Yes' : 'No'}
+                    />
+                  </dl>
+                </ProcurementSegment>
+
+                {rfp.evaluationCriteria.length ? (
+                  <ProcurementSegment
+                    title={t('rfp:designPreview.criteria')}
+                  >
+                    <div className="mt-4 grid gap-3">
+                      {rfp.evaluationCriteria.map((row) => (
+                        <div key={row.id}>
+                          <div className="flex items-center justify-between gap-3 text-sm">
+                            <span className="font-medium text-brand-ink">
+                              {row.criteria}
+                            </span>
+                            <span className="text-brand-muted">
+                              {row.weight}% · {row.score ?? '—'}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-brand-muted">
+                            {row.description}
+                          </p>
+                          <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-brand-hover">
+                            <span
+                              className="block h-full rounded-full bg-brand"
+                              style={{ width: `${row.weight ?? 0}%` }}
+                            />
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </ProcurementSegment>
+                ) : null}
+              </div>
+
+              <aside className="space-y-3 shrink-0 lg:min-w-[320px]">
+                <ProcurementSegment
+                  title={t('rfp:designPreview.linkedContract', {
+                    defaultValue: 'Linked contract',
+                  })}
+                  hideAccentBar
+                >
+                  {rfp.contractSubmission ? (
+                    <div className="mt-3 space-y-2">
+                      <p className="text-sm font-medium text-brand-ink">
+                        {rfp.contractSubmission.reference}
+                      </p>
+                      <p className="text-xs text-brand-muted">
+                        {rfp.contractSubmission.vendorName}
+                      </p>
+                      <p className="text-sm tabular-nums text-brand-ink">
+                        {money(
+                          rfp.contractSubmission.contractValue,
+                          rfp.summary.currency,
+                        )}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="mt-3 text-sm text-brand-muted">
+                      {t('rfp:detail.sections.noLinkedContract', {
+                        defaultValue: 'No contract linked yet.',
+                      })}
+                    </p>
+                  )}
+                </ProcurementSegment>
+              </aside>
+            </div>
+          </div>
+        )}
+
+        {sectionTab === 'invitations' &&
+          (rfp.invitations.length ? (
+            <RfpInvitationsTable
+              rfpId={rfpId}
+              rfpStatus={rfp.status}
+              invitations={rfp.invitations}
+              proposals={rfp.proposals}
+              summary={rfp.vendorSummary}
+              currency={rfp.summary.currency}
+              canRespondClarification={
+                rfp.actions.canRespondClarification === true
+              }
+            />
+          ) : (
+            <EmptyState
+              message={t('rfp:detail.sections.noInvitations', {
+                defaultValue: 'No vendors have been invited yet.',
+              })}
+            />
+          ))}
+
+        {sectionTab === 'vendors' && (
+          <div className="space-y-3">
+            {showProposalsTable ? (
+              showLinkedContract ? (
+                <Card className="overflow-hidden border-brand-border shadow-md">
+                  <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:divide-x lg:divide-brand-border">
+                    <RfpProposalsTable
+                      rfpId={rfpId}
+                      proposals={rfp.proposals}
+                      invitations={rfp.invitations}
+                      summary={rfp.vendorSummary}
+                      currency={rfp.summary.currency}
+                      showMyApprovalsActions={showMyApprovalsActions}
+                      showEvaluatorColumns={showEvaluatorColumns}
+                      showAiScore={isEvaluationCriteriaEnabled}
+                      viewOnly={isAwardedViewOnly}
+                      compact
+                      embedded
+                      onOpenProposal={openProposalDrawer}
+                      onSelectProposal={setAwardProposal}
+                    />
+                    <RfpLinkedContractCard
+                      embedded
+                      contract={rfp.contractSubmission!}
+                    />
+                  </div>
+                </Card>
+              ) : (
                 <RfpProposalsTable
                   rfpId={rfpId}
                   proposals={rfp.proposals}
@@ -793,113 +1151,31 @@ export function RfpPayloadDetailPage() {
                   showEvaluatorColumns={showEvaluatorColumns}
                   showAiScore={isEvaluationCriteriaEnabled}
                   viewOnly={isAwardedViewOnly}
-                  compact
-                  embedded
+                  compact={isAwardedViewOnly}
                   onOpenProposal={openProposalDrawer}
                   onSelectProposal={setAwardProposal}
                 />
-                <RfpLinkedContractCard
-                  embedded
-                  contract={rfp.contractSubmission!}
-                />
-              </div>
-            </Card>
-          ) : (
-            <RfpProposalsTable
-              rfpId={rfpId}
-              proposals={rfp.proposals}
-              invitations={rfp.invitations}
-              summary={rfp.vendorSummary}
-              currency={rfp.summary.currency}
-              showMyApprovalsActions={showMyApprovalsActions}
-              showEvaluatorColumns={showEvaluatorColumns}
-              showAiScore={isEvaluationCriteriaEnabled}
-              viewOnly={isAwardedViewOnly}
-              compact={isAwardedViewOnly}
-              onOpenProposal={openProposalDrawer}
-              onSelectProposal={setAwardProposal}
-            />
-          )
-        ) : showInvitationsPrimary && contentTab === 'details' ? (
-          <RfpInvitationsTable
-            rfpId={rfpId}
-            rfpStatus={rfp.status}
-            invitations={rfp.invitations}
-            proposals={rfp.proposals}
-            summary={rfp.vendorSummary}
-            currency={rfp.summary.currency}
-            canRespondClarification={
-              rfp.actions.canRespondClarification === true
-            }
-          />
-        ) : null}
-
-        {showAwardButton ? (
-          <RfpEvaluationComparisonTable
-            proposals={comparisonQuery.data?.proposals}
-            isLoading={comparisonQuery.isLoading}
-            isEvaluationCriteriaEnabled={isEvaluationCriteriaEnabled}
-            onOpenProposal={openProposalDrawer}
-          />
-        ) : null}
-
-        <SegmentTabs
-          aria-label={t('rfp:detail.contentTabs', {
-            defaultValue: 'RFP content',
-          })}
-          value={contentTab}
-          onChange={setContentTab}
-          items={[
-            {
-              id: 'details',
-              label: t('rfp:detail.tabs.details', {
-                defaultValue: 'Details',
-              }),
-            },
-            {
-              id: 'attachments',
-              label: t('rfp:detail.tabs.attachments', {
-                defaultValue: 'Attachments',
-              }),
-            },
-            {
-              id: 'clarifications',
-              label: t('rfp:detail.tabs.clarifications', {
-                defaultValue: 'Clarifications',
-              }),
-            },
-          ]}
-        />
-
-        {contentTab === 'details' ? (
-          <div className="space-y-2">
-            <RfpOverviewTab
-              payload={payload}
-              schema={schema}
-              attachments={rfp.attachments}
-              details={rfp.details}
-              fallback={false}
-              hideCriteriaSection
-              hideAttachmentsSection
-            />
-
-            <RfpEvaluationCriteriaTable rows={rfp.evaluationCriteria} />
-
-            {extraRows.length ? (
-              <RfpDetailsCard
-                title={t('rfp:detail.allFields', {
-                  defaultValue: 'All other fields',
+              )
+            ) : (
+              <EmptyState
+                message={t('rfp:emptyProposals', {
+                  defaultValue:
+                    'No vendor responses yet. Invited vendors will appear here after they submit.',
                 })}
-                rows={extraRows}
-                columns={2}
+              />
+            )}
+            {showAwardButton ? (
+              <RfpEvaluationComparisonTable
+                proposals={comparisonQuery.data?.proposals}
+                isLoading={comparisonQuery.isLoading}
+                isEvaluationCriteriaEnabled={isEvaluationCriteriaEnabled}
+                onOpenProposal={openProposalDrawer}
               />
             ) : null}
-
-            <ContractQuestionnaireCards questionnaires={rfp.questionnaires} />
           </div>
-        ) : null}
+        )}
 
-        {contentTab === 'attachments' ? (
+        {sectionTab === 'attachments' ? (
           <RfpDetailAttachmentsTab
             rfpId={rfpId}
             tabType={tabType}
@@ -911,7 +1187,7 @@ export function RfpPayloadDetailPage() {
           />
         ) : null}
 
-        {contentTab === 'clarifications' ? (
+        {sectionTab === 'clarifications' ? (
           <RfpDetailClarificationsTab
             rfpId={rfpId}
             canRespond={rfp.actions.canRespondClarification === true}
@@ -919,20 +1195,34 @@ export function RfpPayloadDetailPage() {
           />
         ) : null}
 
-        {(showProposalsTable || showAwardButton) &&
-        contentTab === 'details' ? (
-          <RfpInvitationsTable
-            rfpId={rfpId}
-            rfpStatus={rfp.status}
-            invitations={rfp.invitations}
-            proposals={rfp.proposals}
-            summary={rfp.vendorSummary}
-            currency={rfp.summary.currency}
-            canRespondClarification={
-              rfp.actions.canRespondClarification === true
-            }
-          />
-        ) : null}
+        {sectionTab === 'activity' && (
+          <ProcurementSegment
+            title={t('rfp:detail.sections.activity', {
+              defaultValue: 'Activity',
+            })}
+          >
+            <ol className="mt-3 space-y-4">
+              {rfp.activity.map((row) => (
+                <li key={row.id} className="flex gap-3">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+                  <div>
+                    <p className="text-sm font-medium text-brand-ink">
+                      {row.label}
+                    </p>
+                    <p className="text-xs text-brand-muted">
+                      {row.actorName} · {formatAppDate(row.at)}
+                    </p>
+                    {row.comments ? (
+                      <p className="mt-1 text-sm text-brand-muted/80">
+                        {row.comments}
+                      </p>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </ProcurementSegment>
+        )}
 
         <RfpEvaluateProposalDrawer
           open={Boolean(evaluateProposalId)}

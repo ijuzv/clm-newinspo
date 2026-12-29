@@ -264,7 +264,7 @@ export class ClientsService {
       const [{ n }] = await tx.$queryRaw<[{ n: bigint }]>`
         SELECT nextval('clients."tenantDisplayIdSeq"') AS n
       `;
-      const displayId = `SST-${String(n).padStart(5, '0')}`;
+      const displayId = `TRUFYRE-${String(n).padStart(5, '0')}`;
       const publishedGuides = await tx.guideCollection.count({
         where: { isActive: true, status: 'published' },
       });

@@ -54,11 +54,15 @@ export function useRfpDetail(id: string) {
   });
 }
 
-export function useRfpFormDetail(id: string, tabType?: RfpListTab) {
+export function useRfpFormDetail(
+  id: string,
+  tabType?: RfpListTab,
+  enabled = true,
+) {
   return useQuery({
     queryKey: rfpKeys.detail(id, tabType),
     queryFn: () => rfpFormApi.getDetail(id, tabType),
-    enabled: !!id,
+    enabled: enabled && !!id,
   });
 }
 

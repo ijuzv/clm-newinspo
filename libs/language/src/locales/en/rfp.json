@@ -25,6 +25,8 @@
     "searchPlaceholder": "Search by title or reference…",
     "filterAll": "All statuses",
     "noMatches": "No RFPs match your filters.",
+    "mockDataOn": "Mock data",
+    "mockDataOff": "Live data",
     "noTabPermission": "You do not have permission to view RFP tabs.",
     "openDetail": "View RFP",
     "proposalsTeaser": "Review vendor submissions and award contracts.",
@@ -106,6 +108,10 @@
     "vendorsHint": "Select one or more vendors from your approved list."
   },
   "detail": {
+    "sections": {
+      "invitations": "Vendor Invitations",
+      "noInvitations": "No vendors have been invited yet."
+    },
     "pageTitle": "RFP detail",
     "nextSteps": "Next steps",
     "nextStepsHint": "Move from evaluation to contract creation.",

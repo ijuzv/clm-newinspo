@@ -14,6 +14,12 @@ const HIDE_BREADCRUMBS = new Set([
 ]);
 
 /**
+ * RFP list uses its own toolbar + view switcher; the shell trail would just
+ * duplicate "RFP / RFP" above the page header.
+ */
+const HIDE_BREADCRUMBS_PREFIXES = ['/rfp-management', '/rfp-management/new'];
+
+/**
  * Breadcrumbs are always Feature / Module from profile navigation.
  * e.g. General / Home, Settings / User Management.
  */
@@ -23,6 +29,11 @@ export function buildBreadcrumbs(
   t: TFunction,
 ): Breadcrumb[] {
   if (HIDE_BREADCRUMBS.has(pathname)) return [];
+  if (
+    HIDE_BREADCRUMBS_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+  ) {
+    return [];
+  }
 
   const match = findNavMatch(pathname, navigation);
   if (!match) return [];

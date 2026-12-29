@@ -40,6 +40,7 @@ export function PageHeader({
   status,
   className,
   titleClassName,
+  compact = false,
 }: {
   title: string;
   description?: string;
@@ -56,12 +57,20 @@ export function PageHeader({
   className?: string;
   /** Override title type — use `clm-num` for entity codes so digits stay tabular sans. */
   titleClassName?: string;
+  /** Smaller title/subtitle and tighter header spacing. */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const label = backLabel ?? t('common:back');
 
   return (
-    <div className={cn('clm-page-header-block', className)}>
+    <div
+      className={cn(
+        'clm-page-header-block',
+        compact && 'clm-page-header-block--compact',
+        className,
+      )}
+    >
       <div className="clm-page-header flex w-full flex-col gap-3 sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between sm:gap-4">
         <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-3.5">
           {backTo ? (

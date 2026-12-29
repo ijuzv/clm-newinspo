@@ -10,7 +10,7 @@ function assert(cond: unknown, msg: string): asserts cond {
 }
 
 const tenant = {
-  displayId: 'SST-00001',
+  displayId: 'TRUFYRE-00001',
   name: 'Acme',
   email: 'a@b.co',
   slug: 'acme',

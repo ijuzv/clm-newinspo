@@ -3,28 +3,21 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useTranslation } from '@clm/language';
 import { RFP_STATUS } from '@clm/workflow';
 import {
-  ChevronDownIcon,
-  ChevronUpIcon,
-  ClipboardDocumentListIcon,
   EyeIcon,
   FunnelIcon,
+  InboxIcon,
   MagnifyingGlassIcon,
   PlusIcon,
+  TableCellsIcon,
+  SparklesIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
-import {
-  ListEntityFieldCell,
-  listEntityCardShell,
-  listEntityExtraGrid4,
-  listEntityPrimaryGrid4,
-} from '../../../components/list-entity-card.js';
 import { Page, PageBody, PageHeader } from '../../../components/layout/page.js';
 import { EmptyState } from '../../../components/empty-state.js';
 import { SegmentTabs } from '../../../components/segment-tabs.js';
 import { dropDownApi } from '../../form-builder/api/drop-down-api.js';
 import { toast } from '../../form-builder/lib/toast.js';
 import { Button } from '../../form-builder/ui/button.js';
-import { Card } from '../../form-builder/ui/card.js';
 import {
   PermissionGate,
   PERMISSIONS,
@@ -32,13 +25,7 @@ import {
   usePermissions,
 } from '../../../lib/permissions/index.js';
 import { fieldSearchInputClass } from '../../../lib/field-styles.js';
-import {
-  ListPagination,
-  ListViewResults,
-  ListViewSwitcher,
-  useListViewMode,
-  type ListViewMode,
-} from '../../user-management/components/shared/entity-ui.js';
+import { ListPagination } from '../../user-management/components/shared/entity-ui.js';
 import {
   umRowIconClass,
   umRowLinkClass,
@@ -48,7 +35,9 @@ import {
   pageSizeOptionsForTotal,
 } from '../../contract-management/components/filters/page-size-options.js';
 import { useRfpList } from '../api/queries.js';
+import { RFP_DESIGN_LIST } from '../lib/rfp-design-mock.js';
 import { RfpStatusBadge } from '../components/rfp-badges.js';
+import { RfpDesignPactwatch } from '../components/design-preview/rfp-design-pactwatch.js';
 import { RfpFilterSidebar } from '../filters/rfp-filter-sidebar.js';
 import {
   EMPTY_RFP_FILTERS,
@@ -61,8 +50,16 @@ import { RFP_LIST_TABS, type RfpListTab } from '../lib/rfp-list-tabs.js';
 import { formatAppDate } from '../../../lib/datetime/format-app-date.js';
 import { translateRfpEnum } from '../lib/rfp-enum-i18n.js';
 import type { RfpListItem } from '../lib/types.js';
-import { RfpDesignStudio } from '../components/design-preview/rfp-design-studio.js';
-import type { RfpDesignId } from '../lib/rfp-design-mock.js';
+
+type RfpListView = 'inbox' | 'table';
+const RFP_VIEW_STORAGE_KEY = 'clm-rfp-list-view';
+
+function readInitialRfpView(): RfpListView {
+  if (typeof window === 'undefined') return 'inbox';
+  return window.localStorage.getItem(RFP_VIEW_STORAGE_KEY) === 'table'
+    ? 'table'
+    : 'inbox';
+}
 
 /** Filter UI labels (spaces) + API codes — display-oriented, not only RFP_STATUS keys. */
 const ALL_STATUSES = [
@@ -99,7 +96,11 @@ function rfpListEmptyMessage(
 export function RfpListPage(): React.ReactElement {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { tabType: urlTab, page: urlPage, pageSize: urlPageSize } = useSearch({
+  const {
+    tabType: urlTab,
+    page: urlPage,
+    pageSize: urlPageSize,
+  } = useSearch({
     from: '/protected/rfp-management',
   });
   const { can } = usePermissions();
@@ -109,8 +110,16 @@ export function RfpListPage(): React.ReactElement {
   const page = urlPage ?? 1;
   const pageSize = urlPageSize ?? 10;
   const [isStartingRfp, setIsStartingRfp] = useState(false);
-  const [viewMode, setViewMode] = useListViewMode();
-  const [design, setDesign] = useState<RfpDesignId>('pactwatch');
+  const [viewMode, setViewMode] = useState<RfpListView>(readInitialRfpView);
+  /** Design check only — swap the live list for seeded mock rows in both views. */
+  const [mockData, setMockData] = useState(false);
+
+  function handleViewModeChange(next: RfpListView): void {
+    setViewMode(next);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(RFP_VIEW_STORAGE_KEY, next);
+    }
+  }
 
   const allowedTabs = useMemo(
     () => RFP_LIST_TABS.filter((tab) => can(RFP_TAB_PERMISSIONS[tab])),
@@ -151,13 +160,33 @@ export function RfpListPage(): React.ReactElement {
       offset: pageToOffset(page, pageSize),
       ...apiFilters,
     },
-    allowedTabs.length > 0,
+    allowedTabs.length > 0 && !mockData,
   );
 
-  const rows: RfpListItem[] = listQuery.data?.items ?? [];
-  const total = listQuery.data?.total ?? 0;
-  const isLoading = listQuery.isLoading;
-  const error = listQuery.error;
+  const mockRows = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return RFP_DESIGN_LIST.items;
+    return RFP_DESIGN_LIST.items.filter((row) =>
+      [
+        row.rfpName,
+        row.rfpNumber,
+        row.category,
+        row.rfpType,
+        row.priority,
+        row.department,
+        row.requesterName,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+        .includes(query),
+    );
+  }, [search]);
+
+  const rows: RfpListItem[] = mockData ? mockRows : (listQuery.data?.items ?? []);
+  const total = mockData ? RFP_DESIGN_LIST.total : (listQuery.data?.total ?? 0);
+  const isLoading = mockData ? false : listQuery.isLoading;
+  const error = mockData ? null : listQuery.error;
 
   useEffect(() => {
     if (allowedTabs.length && (!urlTab || !allowedTabs.includes(urlTab))) {
@@ -246,7 +275,7 @@ export function RfpListPage(): React.ReactElement {
         <PageHeader
           title={t('rfp:title')}
           description={t('rfp:description')}
-          icon={ClipboardDocumentListIcon}
+          compact
           actions={
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
               <PermissionGate permission={PERMISSIONS.ADD_RFP_PAGE}>
@@ -264,8 +293,7 @@ export function RfpListPage(): React.ReactElement {
           }
         />
         <PageBody className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
-          <RfpDesignStudio design={design} onDesign={setDesign} />
-          {design !== 'live' ? null : !allowedTabs.length ? (
+          {!allowedTabs.length ? (
             <EmptyState message={t('rfp:list.noTabPermission')} />
           ) : (
             <>
@@ -289,57 +317,60 @@ export function RfpListPage(): React.ReactElement {
                   filtersActive={filtersActive}
                   activeFilterCount={activeFilterCount}
                   viewMode={viewMode}
+                  mockData={mockData}
                   onSearch={setSearch}
+                  onToggleMock={() => setMockData((enabled) => !enabled)}
                   onClearFilters={() => {
                     setFilters(EMPTY_RFP_FILTERS);
                     resetPage();
                   }}
                   onOpenFilters={() => setFilterOpen(true)}
-                  onViewMode={setViewMode}
+                  onViewMode={handleViewModeChange}
                 />
               </div>
 
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                <div className="min-h-0 flex-1 overflow-y-auto scrollbar-none">
-                  {isLoading ? (
-                    <p className="text-sm text-brand-muted">
-                      {t('common:loading')}
-                    </p>
-                  ) : null}
-                  {error ? (
-                    <EmptyState
-                      message={t('rfp:errors.loadFailed')}
-                      tone="danger"
-                    />
-                  ) : null}
-                  {!isLoading && !error && visibleRows.length ? (
-                    <ListViewResults
-                      mode={viewMode}
-                      cards={
-                        <section className="grid grid-cols-1 gap-3">
-                          {visibleRows.map((rfp) => (
-                            <RfpListCard
-                              key={rfp.id}
-                              rfp={rfp}
-                              detailSearch={detailSearch}
-                            />
-                          ))}
-                        </section>
+                {isLoading ? (
+                  <p className="text-sm text-brand-muted">
+                    {t('common:loading')}
+                  </p>
+                ) : null}
+                {error ? (
+                  <EmptyState
+                    message={t('rfp:errors.loadFailed')}
+                    tone="danger"
+                  />
+                ) : null}
+                {!isLoading && !error && visibleRows.length ? (
+                  viewMode === 'inbox' ? (
+                    <RfpDesignPactwatch
+                      rows={visibleRows}
+                      onOpen={(rfpId) =>
+                        void navigate({
+                          to: '/rfp-management/$rfpId',
+                          params: { rfpId },
+                          search: detailSearch,
+                        })
                       }
-                      list={<RfpRows rows={visibleRows} detailSearch={detailSearch} />}
-                      table={<RfpTable rows={visibleRows} detailSearch={detailSearch} />}
                     />
-                  ) : null}
-                  {!isLoading && !error && !visibleRows.length ? (
-                    <EmptyState
-                      message={rfpListEmptyMessage(
-                        t,
-                        activeTab,
-                        Boolean(search.trim() || filtersActive),
-                      )}
-                    />
-                  ) : null}
-                </div>
+                  ) : (
+                    <div className="min-h-0 flex-1 overflow-y-auto scrollbar-none">
+                      <RfpTable
+                        rows={visibleRows}
+                        detailSearch={detailSearch}
+                      />
+                    </div>
+                  )
+                ) : null}
+                {!isLoading && !error && !visibleRows.length ? (
+                  <EmptyState
+                    message={rfpListEmptyMessage(
+                      t,
+                      activeTab,
+                      Boolean(search.trim() || filtersActive),
+                    )}
+                  />
+                ) : null}
                 {!isLoading && !error && total > 0 ? (
                   <div className="shrink-0 border-t border-brand-border bg-clm-canvas pt-1.5 sm:pt-2">
                     <ListPagination
@@ -383,11 +414,13 @@ type ToolbarProps = {
   search: string;
   filtersActive: boolean;
   activeFilterCount: number;
-  viewMode: ListViewMode;
+  viewMode: RfpListView;
+  mockData: boolean;
   onSearch: (value: string) => void;
+  onToggleMock: () => void;
   onClearFilters: () => void;
   onOpenFilters: () => void;
-  onViewMode: (mode: ListViewMode) => void;
+  onViewMode: (mode: RfpListView) => void;
 };
 
 function RfpToolbar(props: ToolbarProps): React.ReactElement {
@@ -442,115 +475,89 @@ function RfpToolbar(props: ToolbarProps): React.ReactElement {
         ) : null}
       </Button>
       <div className="shrink-0">
-        <ListViewSwitcher value={props.viewMode} onChange={props.onViewMode} />
+        <RfpViewSwitcher
+          value={props.viewMode}
+          onChange={props.onViewMode}
+          mockData={props.mockData}
+          onToggleMock={props.onToggleMock}
+        />
       </div>
     </div>
   );
 }
 
-function rfpStatusRail(status: string): string {
-  switch (status) {
-    case RFP_STATUS.PUBLISHED:
-    case RFP_STATUS.OPEN:
-      return 'border-l-sky-500';
-    case RFP_STATUS.AWARDED:
-      return 'border-l-emerald-500';
-    case 'pending approval':
-    case RFP_STATUS.PENDING_APPROVAL:
-      return 'border-l-yellow-400';
-    case 'under evaluation':
-    case RFP_STATUS.UNDER_EVALUATION:
-      return 'border-l-violet-500';
-    case 'refer back':
-    case RFP_STATUS.REFER_BACK:
-      return 'border-l-amber-500';
-    case RFP_STATUS.REJECTED:
-    case RFP_STATUS.CANCELLED:
-      return 'border-l-red-500';
-    default:
-      return 'border-l-gray-500';
-  }
-}
-
-function RfpRows({
-  rows,
-  detailSearch,
+function RfpViewSwitcher({
+  value,
+  onChange,
+  mockData,
+  onToggleMock,
 }: {
-  rows: RfpListItem[];
-  detailSearch: { tabType: RfpListTab; page: number; pageSize: number };
-}): React.ReactElement {
-  const navigate = useNavigate();
+  value: RfpListView;
+  onChange: (mode: RfpListView) => void;
+  mockData: boolean;
+  onToggleMock: () => void;
+}) {
   const { t } = useTranslation();
+  const options = [
+    {
+      mode: 'inbox' as const,
+      icon: InboxIcon,
+      label: t('rfp:designPreview.pactwatch', { defaultValue: 'Inbox' }),
+    },
+    {
+      mode: 'table' as const,
+      icon: TableCellsIcon,
+      label: t('common:viewTable', { defaultValue: 'Table' }),
+    },
+  ];
   return (
-    <div className="clm-entity-list">
-      {rows.map((rfp) => {
-        const goDetail = () =>
-          void navigate({
-            to: '/rfp-management/$rfpId',
-            params: { rfpId: rfp.id },
-            search: detailSearch,
-          });
-        return (
-          <div
-            key={rfp.id}
-            className="clm-entity-list-row cursor-pointer"
-            role="button"
-            tabIndex={0}
-            onClick={goDetail}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                goDetail();
-              }
-            }}
-          >
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="truncate font-display text-base font-semibold text-brand-ink">
-                  {rfp.rfpName ??
-                    t('rfp:list.untitled', { defaultValue: 'Untitled RFP' })}
-                </p>
-                <RfpStatusBadge status={rfp.status} />
-              </div>
-              <p className="mt-0.5 truncate text-sm text-brand-ink/55">
-                {[rfp.rfpNumber, translateRfpEnum(t, 'category', rfp.category)]
-                  .filter((part) => part && part !== '—')
-                  .join(' · ')}
-              </p>
-              <div className="mt-1.5 flex flex-wrap gap-1">
-                {rfp.department ? (
-                  <span className="clm-entity-list-meta" title={rfp.department}>
-                    {rfp.department}
-                  </span>
-                ) : null}
-                {rfp.priority ? (
-                  <span
-                    className="clm-entity-list-meta"
-                    title={translateRfpEnum(t, 'priority', rfp.priority)}
-                  >
-                    {translateRfpEnum(t, 'priority', rfp.priority)}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-            <div
-              className="clm-entity-list-actions"
-              onClick={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
+    <div
+      className="clm-view-switcher-wrap"
+      role="group"
+      aria-label={t('common:viewMode', { defaultValue: 'View mode' })}
+    >
+      <div className="clm-view-switcher">
+        {options.map(({ mode, icon: Icon, label }) => {
+          const selected = value === mode;
+          return (
+            <button
+              key={mode}
+              type="button"
+              className={`clm-view-switcher-btn${
+                selected ? ' clm-view-switcher-btn--active' : ''
+              }`}
+              aria-pressed={selected}
+              aria-label={label}
+              title={label}
+              onClick={() => onChange(mode)}
             >
-              <button
-                type="button"
-                className={umRowLinkClass}
-                aria-label="View detail"
-                title="View detail"
-                onClick={goDetail}
-              >
-                <EyeIcon className={umRowIconClass} />
-              </button>
-            </div>
-          </div>
-        );
-      })}
+              <Icon className="h-4 w-4" aria-hidden />
+            </button>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        className={`clm-mock-toggle${mockData ? ' clm-mock-toggle--active' : ''}`}
+        aria-pressed={mockData}
+        title={
+          mockData
+            ? t('rfp:list.mockDataOff', {
+                defaultValue: 'Showing mock data — switch to live records',
+              })
+            : t('rfp:list.mockDataOn', {
+                defaultValue: 'Use mock data to check layout in both views',
+              })
+        }
+        onClick={() => onToggleMock()}
+      >
+        <SparklesIcon className="h-4 w-4" aria-hidden />
+        <span>
+          {mockData
+            ? t('rfp:list.mockDataOn', { defaultValue: 'Mock data' })
+            : t('rfp:list.mockDataOff', { defaultValue: 'Live data' })}
+        </span>
+      </button>
     </div>
   );
 }
@@ -695,174 +702,5 @@ function RfpTable({
         </tbody>
       </table>
     </div>
-  );
-}
-
-function RfpListCard({
-  rfp,
-  detailSearch,
-}: {
-  rfp: RfpListItem;
-  detailSearch: { tabType: RfpListTab; page: number; pageSize: number };
-}): React.ReactElement {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [expanded, setExpanded] = useState(false);
-
-  const rail = rfpStatusRail(rfp.status);
-  const expandLabel = expanded
-    ? t('contracts:viewLess', { defaultValue: 'View Less' })
-    : t('contracts:viewMore', { defaultValue: 'View More' });
-  const detailLabel = t('contracts:viewDetail', {
-    defaultValue: 'View detail',
-  });
-  const extraFields = [
-    {
-      key: 'department',
-      label: t('rfp:fields.department', { defaultValue: 'Department' }),
-      value: translateRfpEnum(t, 'department', rfp.department),
-    },
-    {
-      key: 'submissionStartDate',
-      label: t('rfp:fields.submissionStartDate', {
-        defaultValue: 'Submission Start Date',
-      }),
-      value: formatAppDate(rfp.submissionStartDate),
-    },
-    {
-      key: 'submissionDeadline',
-      label: t('rfp:fields.submissionDeadline', {
-        defaultValue: 'Submission Deadline',
-      }),
-      value: formatAppDate(rfp.submissionDeadline),
-    },
-    {
-      key: 'requestor',
-      label: t('rfp:fields.requestor', { defaultValue: 'Requestor' }),
-      value: rfp.requesterName || '—',
-    },
-    {
-      key: 'invited',
-      label: t('rfp:fields.invited', { defaultValue: 'Vendors' }),
-      value: String(rfp.invitedVendorCount),
-    },
-  ];
-  const hasExtra = extraFields.length > 0;
-
-  const goDetail = () =>
-    void navigate({
-      to: '/rfp-management/$rfpId',
-      params: { rfpId: rfp.id },
-      search: detailSearch,
-    });
-
-  return (
-    <Card className={`${listEntityCardShell} ${rail}`}>
-      <div className="flex h-full min-h-0 flex-col">
-        <div
-          className="flex min-h-0 flex-1 cursor-pointer flex-col gap-2 p-3 pb-2 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 sm:px-4 sm:pt-3 [&_*]:cursor-pointer"
-          role="link"
-          tabIndex={0}
-          aria-label={detailLabel}
-          onClick={goDetail}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              goDetail();
-            }
-          }}
-        >
-          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <p
-                className="min-w-0 truncate font-mono text-xs text-brand-muted"
-                title={rfp.rfpNumber ?? undefined}
-              >
-                {rfp.rfpNumber ?? '—'}
-              </p>
-              <RfpStatusBadge status={rfp.status} />
-            </div>
-          </div>
-
-          <div className="min-h-0 flex-1">
-            <div className={listEntityPrimaryGrid4}>
-              <ListEntityFieldCell
-                label={t('rfp:fields.rfpName', { defaultValue: 'RFP Name' })}
-                value={
-                  rfp.rfpName ||
-                  t('rfp:list.untitled', { defaultValue: 'Untitled RFP' })
-                }
-              />
-              <ListEntityFieldCell
-                label={t('rfp:fields.rfpCategory', {
-                  defaultValue: 'RFP Category',
-                })}
-                value={translateRfpEnum(t, 'category', rfp.category)}
-              />
-              <ListEntityFieldCell
-                label={t('rfp:fields.rfpType', { defaultValue: 'RFP Type' })}
-                value={translateRfpEnum(t, 'type', rfp.rfpType)}
-              />
-              <ListEntityFieldCell
-                label={t('rfp:fields.priority', { defaultValue: 'Priority' })}
-                value={translateRfpEnum(t, 'priority', rfp.priority)}
-              />
-            </div>
-
-            {expanded && hasExtra ? (
-              <div className="mt-2 max-h-40 min-h-0 shrink-0 overflow-y-auto border-t border-brand-border pt-2">
-                <div className={listEntityExtraGrid4}>
-                  {extraFields.map((field) => (
-                    <ListEntityFieldCell
-                      key={field.key}
-                      label={field.label}
-                      value={field.value}
-                    />
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="mt-auto flex shrink-0 gap-2 border-t border-brand-border px-3 py-2 sm:h-10 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-4 sm:py-0">
-          <p className="flex min-w-0 flex-col gap-0.5 text-xs text-brand-muted sm:flex-row sm:items-center sm:gap-3">
-            <span className="truncate">
-              {t('contracts:createdAt', { defaultValue: 'Created At' })}:{' '}
-              {formatAppDate(rfp.createdAt)}
-            </span>
-            <span
-              className="hidden h-3 w-px shrink-0 bg-brand-border sm:block"
-              aria-hidden
-            />
-            <span className="truncate">
-              {t('contracts:createdBy', { defaultValue: 'Created By' })}:{' '}
-              {rfp.requesterName || '—'}
-            </span>
-          </p>
-          <div className="flex h-8 shrink-0 items-center justify-end gap-1.5">
-            {hasExtra ? (
-              <button
-                type="button"
-                aria-label={expandLabel}
-                title={expandLabel}
-                aria-expanded={expanded}
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-brand-border bg-brand-hover text-brand-ink/80 transition hover:bg-brand-hover"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setExpanded((v) => !v);
-                }}
-              >
-                {expanded ? (
-                  <ChevronUpIcon className="h-4 w-4" aria-hidden />
-                ) : (
-                  <ChevronDownIcon className="h-4 w-4" aria-hidden />
-                )}
-              </button>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </Card>
   );
 }
